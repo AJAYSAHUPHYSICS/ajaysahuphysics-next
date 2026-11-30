@@ -1,25 +1,32 @@
 // ─────────────────────────────────────────────────────────────────
-// Withdrawing cloud-copy consent (owner decision J, option B, 2026-11-27).
+// Withdrawing cloud-copy consent (owner decision J, option B, 2026-11-27;
+// confirmation O-6 and order O-4, 2026-11-30).
 //
-// The account page calls withdrawCloudCopy(), passing the consent rows to record:
+// Nothing is sent before the student confirms. planConsentSave() tells the
+// account page whether a save would record a cloud-copy refusal; if it would,
+// the page shows WITHDRAW_CONFIRM first. "Keep my cloud copy" cancels the
+// whole save: no request at all, so no other choice is saved either.
+//
+// After "Delete my cloud copy", withdrawCloudCopy():
 //   1. begin_cloud_withdrawal(): its own database transaction, BEFORE anything
 //      else. It turns sync off, sets the durable withdrawal marker and replaces
 //      the cloud generation, so even if everything after it fails, an old grant
 //      can't turn sync back on (migration 20261127000000);
-//   1b. the page's consent rows, including the withdrawal (a new 'cloud-sync'
-//      row with granted = false);
-//   2. withdraw_cloud_copies(): ONE transaction that turns sync off, makes sure
-//      the withdrawal is on record, and deletes this student's rows in the six
-//      cloud-copy tables. An upload already in flight either commits first (and
-//      is deleted) or is refused;
-//   3. only when the server CONFIRMS step 2: this device's sync record (which
-//      cloud rows it last agreed on) is cleared with unlinkDevice(), so a later
-//      re-enable starts fresh instead of reading the deleted copy as
-//      "cloud-incomplete". Study progress in this browser is never touched.
+//   2. withdraw_cloud_copies(): ONE transaction that turns sync off, deletes
+//      this student's rows in the six cloud-copy tables and then records the
+//      withdrawal (so its counts are what it deleted). An upload already in
+//      flight either commits first (and is deleted) or is refused. Recording a
+//      withdrawal in any other way deletes the copy too (the database trigger);
+//   3. only when the server CONFIRMS step 2: the page's other changed choices
+//      (e.g. the privacy acknowledgement) are recorded, and this device's sync
+//      record forgets the deleted copy (forgetCloudCopy(): the account link
+//      stays, so a later sync here asks how to reconnect, O-7). Study progress
+//      in this browser is never touched.
 // The page never says the copy is deleted unless step 2 confirmed it.
 // ─────────────────────────────────────────────────────────────────
-import { unlinkDevice } from "@/lib/sync/engine";
+import { forgetCloudCopy } from "@/lib/sync/engine";
 import type { Storage } from "@/lib/sync/adapters";
+import type { ConsentInsert } from "@/lib/account/profile-consent";
 
 /** The six cloud-copy tables, exactly as withdraw_cloud_copies() reports them. */
 export const CLOUD_COPY_TABLES = ["bookmarks", "checklist_items", "revision_rounds", "mistakes", "goals", "streaks"] as const;
@@ -35,6 +42,43 @@ export type WithdrawalResult =
   | { status: "uploads-off-not-deleted" }
   /** Neither step was confirmed (e.g. offline). */
   | { status: "not-confirmed" };
+
+/**
+ * The page's other changed choices, saved only after a confirmed deletion:
+ * "none" (there were none), "saved", "failed" (sent, refused or unanswered),
+ * "not-saved" (not sent, because the deletion wasn't confirmed).
+ */
+export type OtherChoices = "none" | "saved" | "failed" | "not-saved";
+
+// ── O-6: the confirmation (owner-approved wording, 2026-11-30) ───────
+export const WITHDRAW_CONFIRM = {
+  title: "Delete the copy stored with your account?",
+  body: "Turning off cloud-copy consent deletes any copy of your study progress stored with your account. This can't be undone. Your progress saved in this browser stays here.",
+  confirm: "Delete my cloud copy",
+  cancel: "Keep my cloud copy",
+} as const;
+/** After "Keep my cloud copy": nothing was sent. (Owner-reviewed and approved wording, Stage 3, 2026-11-30.) */
+export const WITHDRAW_CANCELLED_NOTICE = "No changes were saved. Your cloud-copy setting and other choices remain unchanged.";
+/** Appended when the page's other choices weren't recorded. */
+export const OTHER_CHOICES_NOT_SAVED = " Some of your other choices weren't recorded; please save them again.";
+
+export type ConsentSavePlan =
+  | { kind: "nothing" }
+  /** No cloud-copy refusal: the rows are recorded directly. */
+  | { kind: "record"; rows: ConsentInsert[] }
+  /**
+   * The save would record a cloud-copy refusal, which deletes any copy stored with the account (the database
+   * does this for every refusal of the current notice version, O-3): confirm first. otherRows are the rest.
+   */
+  | { kind: "confirm-withdrawal"; otherRows: ConsentInsert[] };
+
+/** What a save of these changed rows (from consentChanges()) needs. Never decided from a cached "was it granted?". */
+export function planConsentSave(rows: ConsentInsert[]): ConsentSavePlan {
+  if (rows.length === 0) return { kind: "nothing" };
+  const refusal = (r: ConsentInsert) => r.kind === "cloud-sync" && !r.granted;
+  if (!rows.some(refusal)) return { kind: "record", rows };
+  return { kind: "confirm-withdrawal", otherRows: rows.filter((r) => !refusal(r)) };
+}
 
 async function call(client: WithdrawalClient, fn: "begin_cloud_withdrawal" | "withdraw_cloud_copies"): Promise<RpcResult> {
   try {
@@ -56,32 +100,29 @@ export function confirmedDeletion(data: unknown): Extract<WithdrawalResult, { st
 }
 
 /**
- * Withdraws: begin_cloud_withdrawal() FIRST (uploads off, marker set), then `record` (the app's own
- * consent rows, including the withdrawal; it runs whatever step 1 returned, and its failure doesn't stop
- * the deletion, because withdraw_cloud_copies() records the withdrawal itself), then the deletion.
- * The retry ("Delete my cloud copy") calls this without `record`.
+ * Runs a CONFIRMED withdrawal: begin_cloud_withdrawal(), then withdraw_cloud_copies() (deletes, then records
+ * the withdrawal), then, only if the deletion is confirmed, `saveOthers` (the page's other changed choices).
+ * The retry ("Delete my cloud copy") calls this without `saveOthers`.
  */
 export async function withdrawCloudCopy(
   client: WithdrawalClient,
-  storage: Storage & { removeItem?(key: string): void },
-  record?: () => PromiseLike<{ error: unknown }>,
-): Promise<WithdrawalResult & { recordError: unknown }> {
+  storage: Storage,
+  saveOthers?: () => PromiseLike<{ error: unknown }>,
+): Promise<WithdrawalResult & { otherChoices: OtherChoices }> {
   const off = await call(client, "begin_cloud_withdrawal");
-  let recordError: unknown = null;
-  if (record) {
-    try {
-      recordError = (await record()).error ?? null;
-    } catch (e) {
-      recordError = e;
-    }
-  }
   const del = await call(client, "withdraw_cloud_copies");
   const confirmed = del.error ? null : confirmedDeletion(del.data);
-  if (confirmed) {
-    unlinkDevice(storage); // only the sync record; progress stays in this browser
-    return { ...confirmed, recordError };
+  if (!confirmed) return { status: off.error ? "not-confirmed" : "uploads-off-not-deleted", otherChoices: saveOthers ? "not-saved" : "none" };
+  forgetCloudCopy(storage); // only the sync record's base; progress stays in this browser
+  let otherChoices: OtherChoices = "none";
+  if (saveOthers) {
+    try {
+      otherChoices = (await saveOthers()).error ? "failed" : "saved";
+    } catch {
+      otherChoices = "failed";
+    }
   }
-  return { status: off.error ? "not-confirmed" : "uploads-off-not-deleted", recordError };
+  return { ...confirmed, otherChoices };
 }
 
 /**
@@ -111,6 +152,11 @@ export function withdrawalNotice(r: WithdrawalResult): string {
     case "not-confirmed":
       return "We couldn't confirm that cloud copies are off, and we couldn't delete the copy stored with your account. Nothing in this browser was changed. Use “Delete my cloud copy” to try again.";
   }
+}
+
+/** The whole notice after a confirmed withdrawal attempt, including whether the page's other choices were recorded. */
+export function withdrawalSaveNotice(r: WithdrawalResult & { otherChoices: OtherChoices }): string {
+  return withdrawalNotice(r) + (r.otherChoices === "failed" || r.otherChoices === "not-saved" ? OTHER_CHOICES_NOT_SAVED : "");
 }
 
 /** Shown when cloud copies can't be turned back on until the student records a fresh cloud-copy consent. */

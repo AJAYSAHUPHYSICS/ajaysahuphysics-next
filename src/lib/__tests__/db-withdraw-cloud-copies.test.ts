@@ -109,7 +109,7 @@ describe("the migration: objects, privileges and triggers", () => {
 
   it("the functions that touch other rows are security definer with an empty search_path; the upload guard runs as the caller", async () => {
     await as("postgres");
-    for (const fn of ["withdraw_cloud_copies()", "begin_cloud_withdrawal()", "atlas_upload_lock()", "atlas_withdrawal_guard()"]) {
+    for (const fn of ["withdraw_cloud_copies()", "begin_cloud_withdrawal()", "atlas_upload_lock()", "atlas_withdrawal_guard()", "atlas_delete_cloud_copy(uuid)", "atlas_cloud_withdrawal()"]) {
       expect(await one<string>("select prosecdef::text as d, array_to_string(proconfig, ',') as c from pg_proc where oid = $1::regprocedure", [`public.${fn}`]), fn).toEqual({ d: "true", c: 'search_path=""' });
     }
     expect(await one<string>("select prosecdef::text as d, array_to_string(proconfig, ',') as c from pg_proc where oid = 'public.atlas_upload_guard()'::regprocedure")).toEqual({ d: "false", c: 'search_path=""' });
@@ -130,6 +130,13 @@ describe("the migration: objects, privileges and triggers", () => {
       expect(await can("anon", fn), fn).toBe(false);
       expect(await isPublic(fn), fn).toBe(false);
     }
+    // F-01: the deletion helper and the withdrawal trigger function, for no client and not the server role either.
+    for (const fn of ["atlas_delete_cloud_copy(uuid)", "atlas_cloud_withdrawal()"]) {
+      for (const role of ["authenticated", "anon", "service_role"]) expect(await can(role, fn), `${role} ${fn}`).toBe(false);
+      expect(await isPublic(fn), fn).toBe(false);
+    }
+    await as("authenticated", S);
+    expect(await fails("select public.atlas_delete_cloud_copy($1)", [O])).toMatch(/permission denied/);
   });
 
   it("no function takes a user id, so a client can't name another student", async () => {
@@ -150,11 +157,36 @@ describe("the migration: objects, privileges and triggers", () => {
     expect(p.t).toBe(1 | 2 | 16); // row-level BEFORE UPDATE
   });
 
-  it("the lock is FOR SHARE on the caller's own profile row; the withdrawal's first statement locks that row before any deletion", () => {
+  it("the lock is FOR SHARE on the caller's own profile row; the withdrawal locks that row first, then deletes, then records (O-4)", () => {
     expect(MIGRATION).toMatch(/select p\.sync_enabled into ok from public\.profiles p where p\.user_id = auth\.uid\(\) for share;/);
-    const body = MIGRATION.slice(MIGRATION.indexOf("create function public.withdraw_cloud_copies()"));
-    expect(body.indexOf("update public.profiles set sync_enabled = false, cloud_copy_withdrawn_at = now() where user_id = me;")).toBeLessThan(body.indexOf("delete from public.bookmarks"));
+    const start = MIGRATION.indexOf("create function public.withdraw_cloud_copies()");
+    const body = MIGRATION.slice(start, MIGRATION.indexOf("end $$;", start));
+    const lock = body.indexOf("update public.profiles set sync_enabled = false, cloud_copy_withdrawn_at = now(), cloud_generation = gen_random_uuid() where user_id = me;");
+    const del = body.indexOf("deleted := public.atlas_delete_cloud_copy(me);");
+    const rec = body.indexOf("insert into public.consents");
+    expect(lock).toBeGreaterThan(0); // never vacuous: each statement must be found
+    expect(del).toBeGreaterThan(lock);
+    expect(rec).toBeGreaterThan(del);
     expect(MIGRATION).toMatch(/if current_user = 'authenticated' and not public\.atlas_upload_lock\(\) then/);
+  });
+
+  it("F-01: consents_cloud_withdrawal is a row-level AFTER INSERT trigger for cloud-copy refusals only", async () => {
+    await as("postgres");
+    const t = await one<string>("select tgtype::int as t, tgfoid::regprocedure::text as f, pg_get_triggerdef(oid) as d from pg_trigger where tgrelid = 'public.consents'::regclass and tgname = 'consents_cloud_withdrawal'");
+    expect(t.t).toBe(1 | 4); // row-level, INSERT, not BEFORE (bit 2 clear)
+    expect(t.f).toBe("atlas_cloud_withdrawal()");
+    expect(t.d).toMatch(/WHEN \(\(\(new\.kind = 'cloud-sync'::text\) AND \(NOT new\.granted\)\)\)/);
+  });
+
+  it("F-01: the consent cap locks the profile row first, before its advisory lock (one lock order)", () => {
+    const body = MIGRATION.slice(MIGRATION.indexOf("create function public.atlas_consent_cap()"), MIGRATION.indexOf("drop trigger consents_cap on public.consents;"));
+    const begin = body.indexOf("\nbegin");
+    const profileLock = body.indexOf("perform 1 from public.profiles p where p.user_id = new.user_id for no key update;");
+    const advisory = body.indexOf("perform pg_advisory_xact_lock(");
+    expect(begin).toBeGreaterThan(0);
+    expect(profileLock).toBeGreaterThan(begin);
+    expect(body.slice(begin + "\nbegin".length, profileLock).trim()).toBe(""); // the very first statement
+    expect(advisory).toBeGreaterThan(profileLock);
   });
 
   it("students can't write the withdrawal marker", async () => {
@@ -261,32 +293,233 @@ describe("a withdrawal", () => {
   });
 });
 
-describe("a failed deletion", () => {
-  it("rolls back completely (no partial deletion); the marker from begin_cloud_withdrawal() keeps uploads off; the retry succeeds", async () => {
-    const before = await cloudRows(S);
-    expect(Object.values(before).every((n) => n >= 1)).toBe(true);
+describe("a failed deletion (owner decision O-2: no withdrawal is on record while the copy remains)", () => {
+  const consentsOf = async (sub: string) => { await as("postgres"); return count("select count(*)::int as n from public.consents where user_id = $1", [sub]); };
+  const refuseDeletes = async () => {
     await as("postgres");
     await db.exec("create function public.test_refuse_delete() returns trigger language plpgsql as $$ begin raise exception 'simulated failure'; end $$");
     await db.exec("create trigger test_refuse_delete before delete on public.mistakes for each row execute function public.test_refuse_delete()");
+  };
+  const allowDeletes = async () => {
+    await as("postgres");
+    await db.exec("drop trigger if exists test_refuse_delete on public.mistakes; drop function if exists public.test_refuse_delete()");
+  };
+
+  it("a directly recorded withdrawal whose deletion fails is not recorded either: history, copy and sync state unchanged", async () => {
+    const before = await cloudRows(S);
+    expect(Object.values(before).every((n) => n >= 1)).toBe(true);
+    const n = await consentsOf(S);
+    await refuseDeletes();
     try {
-      // The app's order: record the withdrawal, begin_cloud_withdrawal(), then withdraw_cloud_copies().
       await as("authenticated", S);
-      await grant("cloud-sync", false);
+      expect(await fails("insert into public.consents (kind, version, granted) values ('cloud-sync', $1, false)", [VERSION])).toMatch(/simulated failure/);
+      expect(await cloudRows(S)).toEqual(before); // bookmarks etc. were deleted before mistakes: all rolled back
+      expect(await consentsOf(S)).toBe(n); // and the withdrawal row with them
+      expect(await profile(S)).toEqual({ sync_enabled: true, marker: null }); // nothing half-done
+    } finally {
+      await allowDeletes();
+    }
+  });
+
+  it("the app's order: begin_cloud_withdrawal() stops uploads; withdraw_cloud_copies() rolls back completely; the retry deletes and records", async () => {
+    const before = await cloudRows(S);
+    const n = await consentsOf(S);
+    await refuseDeletes();
+    try {
+      await as("authenticated", S);
       expect((await one<boolean>("select public.begin_cloud_withdrawal() as ok")).ok).toBe(true);
       expect(await fails("select public.withdraw_cloud_copies()")).toMatch(/simulated failure/);
-      expect(await cloudRows(S)).toEqual(before); // bookmarks etc. were deleted before mistakes: all rolled back
+      expect(await cloudRows(S)).toEqual(before);
+      expect(await consentsOf(S)).toBe(n); // not recorded: the deletion failed
       expect((await profile(S)).sync_enabled).toBe(false);
       expect((await profile(S)).marker).not.toBeNull();
       await as("authenticated", S);
       expect(await syncAllowed()).toBe(false);
-      expect(allRefused(await upload(S, "s3"))).toBe(true);
+      expect(allRefused(await upload(S, "s3"))).toBe(true); // uploads stay stopped
+      await as("authenticated", S);
+      expect(await fails("select public.enable_sync()")).toMatch(/cloud-copy-withdrawn/); // and the old grant can't restart them
     } finally {
-      await as("postgres");
-      await db.exec("drop trigger test_refuse_delete on public.mistakes; drop function public.test_refuse_delete()");
+      await allowDeletes();
     }
     await as("authenticated", S);
-    expect((await withdraw()).deleted).toEqual(before);
+    expect(await withdraw()).toEqual({ withdrawn: true, withdrawal_recorded: true, deleted: before });
     expect(await cloudRows(S)).toEqual(ZERO);
+    expect(await consentsOf(S)).toBe(n + 1);
+  });
+});
+
+describe("F-01: recording a cloud-copy withdrawal deletes the cloud copy in the same transaction (owner decisions O-1..O-3)", () => {
+  let k = 0;
+  const ONE_EACH = Object.fromEntries(CLOUD_COPY_TABLES.map((t) => [t, 1]));
+  const gen = async (sub: string) => { await as("postgres"); return (await one<string>("select cloud_generation::text as g from public.profiles where user_id = $1", [sub])).g; };
+  const consentsOf = async (sub: string) => { await as("postgres"); return count("select count(*)::int as n from public.consents where user_id = $1", [sub]); };
+  const latestCloud = async (sub: string) => { await as("postgres"); return (await one<boolean>("select granted as g from public.consents where user_id = $1 and kind = 'cloud-sync' and version = $2 order by recorded_at desc, id desc limit 1", [sub, VERSION]))?.g ?? null; };
+  const markerOf = async (sub: string) => (await profile(sub)).marker;
+  /** A new student, syncing, with one row in each of the six tables. */
+  async function fresh(tag: string) {
+    k += 1;
+    const sub = `00000000-0000-4000-8000-000000000f${k.toString(16).padStart(2, "0")}`;
+    await as("postgres");
+    await db.query("insert into auth.users (id, email) values ($1, $2)", [sub, `f01-${k}@example.test`]);
+    await syncingStudent(sub, tag);
+    expect(await cloudRows(sub), "SETUP").toEqual(ONE_EACH);
+    return sub;
+  }
+  /** The withdrawal row ONLY, recorded directly by the student (no begin_cloud_withdrawal, no withdraw_cloud_copies). */
+  const recordWithdrawal = async (sub: string) => { await as("authenticated", sub); return fails("insert into public.consents (kind, version, granted) values ('cloud-sync', $1, false)", [VERSION]); };
+
+  let X = "";
+  it("1. a direct withdrawal (no app sequence, no RPC) deletes the copy, turns sync off, sets the marker and replaces the generation", async () => {
+    X = await fresh("x1");
+    const g0 = await gen(X);
+    const other = await cloudRows(O);
+    expect(await recordWithdrawal(X)).toBe("");
+    expect(await cloudRows(X)).toEqual(ZERO);
+    expect((await profile(X)).sync_enabled).toBe(false);
+    expect(await markerOf(X)).not.toBeNull();
+    expect(await gen(X)).not.toBe(g0);
+    expect(await latestCloud(X)).toBe(false);
+    expect(await cloudRows(O)).toEqual(other); // only that student's copy
+  });
+
+  it("2. the client is gone after recording: a fresh grant alone resumes nothing; only enable_sync() after it does; nothing deleted comes back", async () => {
+    await as("authenticated", X);
+    expect(await syncAllowed()).toBe(false);
+    await grant("cloud-sync");
+    expect(await syncAllowed()).toBe(false); // sync_enabled is off, so the grant alone is not enough
+    expect(allRefused(await upload(X, "x2"))).toBe(true);
+    expect(await cloudRows(X)).toEqual(ZERO);
+    await as("authenticated", X);
+    expect(await enableSync()).toBe("enabled");
+    expect(await markerOf(X)).toBeNull();
+    expect(allStored(await upload(X, "x3"))).toBe(true);
+    await as("postgres");
+    expect(await count("select count(*)::int as n from public.goals where user_id = $1 and goal_type = 'goal-x1'", [X])).toBe(0); // the withdrawn row stays gone
+  });
+
+  it("3. recording and deleting are one transaction: rolled back together, nothing changes", async () => {
+    const Y = await fresh("y1");
+    const g0 = await gen(Y);
+    const n = await consentsOf(Y);
+    await db.exec("begin");
+    try {
+      expect(await recordWithdrawal(Y)).toBe("");
+      expect(await cloudRows(Y)).toEqual(ZERO); // inside the transaction: already deleted
+    } finally {
+      await db.exec("rollback");
+    }
+    expect(await cloudRows(Y)).toEqual(ONE_EACH);
+    expect(await consentsOf(Y)).toBe(n);
+    expect(await profile(Y)).toEqual({ sync_enabled: true, marker: null });
+    expect(await gen(Y)).toBe(g0);
+  });
+
+  it("4. the app's sequence cut short (begin_cloud_withdrawal, the page's rows, then the browser is gone) leaves no copy", async () => {
+    const Z = await fresh("z1");
+    await as("authenticated", Z);
+    expect((await one<boolean>("select public.begin_cloud_withdrawal() as ok")).ok).toBe(true);
+    expect(await recordWithdrawal(Z)).toBe("");
+    expect(await cloudRows(Z)).toEqual(ZERO);
+    expect((await profile(Z)).sync_enabled).toBe(false);
+    // 9 (repeat): recording it again is skipped, and changes no marker, generation or row.
+    const g1 = await gen(Z);
+    const m1 = await markerOf(Z);
+    const n = await consentsOf(Z);
+    expect(await recordWithdrawal(Z)).toBe("");
+    expect(await consentsOf(Z)).toBe(n);
+    expect(await gen(Z)).toBe(g1);
+    expect(await markerOf(Z)).toBe(m1);
+  });
+
+  it("5. a stale page's save (a privacy grant plus a cloud-copy 'first refusal' while the latest decision is a grant) deletes the copy", async () => {
+    const W = await fresh("w1");
+    await as("authenticated", W);
+    await db.query("insert into public.consents (kind, version, granted) values ('privacy', $1, true), ('cloud-sync', $1, false)", [VERSION]);
+    expect(await cloudRows(W)).toEqual(ZERO);
+    expect((await profile(W)).sync_enabled).toBe(false);
+    expect(await markerOf(W)).not.toBeNull();
+  });
+
+  it("6. every role: a withdrawal recorded by the server role, or by the owner, deletes that student's copy and only theirs", async () => {
+    const A = await fresh("a1");
+    const B = await fresh("b1");
+    const other = await cloudRows(O);
+    await as("postgres");
+    await db.exec("set role service_role");
+    await db.query("insert into public.consents (user_id, kind, version, granted, method) values ($1, 'cloud-sync', $2, false, 'self')", [A, VERSION]);
+    expect(await cloudRows(A)).toEqual(ZERO);
+    expect(await cloudRows(B)).toEqual(ONE_EACH);
+    await as("postgres");
+    await db.query("insert into public.consents (user_id, kind, version, granted) values ($1, 'cloud-sync', $2, false)", [B, VERSION]);
+    expect(await cloudRows(B)).toEqual(ZERO);
+    expect((await profile(B)).sync_enabled).toBe(false);
+    expect(await cloudRows(O)).toEqual(other);
+  });
+
+  it("7. a first refusal of the CURRENT notice version deletes an existing copy too (O-3)", async () => {
+    k += 1;
+    const R = `00000000-0000-4000-8000-000000000f${k.toString(16).padStart(2, "0")}`;
+    await as("postgres");
+    await db.query("insert into auth.users (id, email) values ($1, 'f01-first@example.test')", [R]);
+    await as("authenticated", R);
+    await db.query("insert into public.profiles (display_name) values ('R')");
+    // A copy left from earlier (e.g. under a previous notice version), with no decision for the current one.
+    await as("postgres");
+    await db.query("insert into public.goals (user_id, goal_type, activated_at) values ($1, 'earlier', now())", [R]);
+    await db.query("insert into public.streaks (user_id, current_days, longest_days) values ($1, 1, 1)", [R]);
+    expect(await latestCloud(R)).toBeNull();
+    expect(await recordWithdrawal(R)).toBe(""); // rule c: recorded
+    expect(await latestCloud(R)).toBe(false);
+    expect(await cloudRows(R)).toEqual(ZERO);
+    expect(await markerOf(R)).not.toBeNull();
+  });
+
+  it("8. a refusal for any other notice version deletes nothing, sets no marker and leaves sync on (O-3)", async () => {
+    const D = await fresh("d1");
+    const g0 = await gen(D);
+    await as("authenticated", D);
+    expect(await fails("insert into public.consents (kind, version, granted) values ('cloud-sync', 'an-older-version', false)")).toBe(""); // recorded (below the threshold)
+    expect(await cloudRows(D)).toEqual(ONE_EACH);
+    expect(await profile(D)).toEqual({ sync_enabled: true, marker: null });
+    expect(await gen(D)).toBe(g0);
+    expect(allStored(await upload(D, "d2"))).toBe(true);
+  });
+
+  it("10. a withdrawal and a grant in ONE statement: the copy is deleted and sync is off; that grant isn't newer than the withdrawal, so enable_sync() waits for a later grant", async () => {
+    const E = await fresh("e1");
+    await as("authenticated", E);
+    await db.query("insert into public.consents (kind, version, granted) values ('cloud-sync', $1, false), ('cloud-sync', $1, true)", [VERSION]);
+    expect(await cloudRows(E)).toEqual(ZERO);
+    expect(await latestCloud(E)).toBe(true); // same recorded_at, higher id
+    await as("authenticated", E);
+    expect(await syncAllowed()).toBe(false);
+    expect(await fails("select public.enable_sync()")).toMatch(/cloud-copy-withdrawn/);
+    await grant("cloud-sync"); // a later, separate grant
+    expect(await enableSync()).toBe("enabled");
+  });
+
+  it("11. at the 200-row threshold with the 20-change allowance used up, a direct withdrawal is still recorded and still deletes", async () => {
+    const T = await fresh("t1");
+    await as("postgres");
+    await db.exec("alter table public.consents disable trigger consents_cap"); // test setup only
+    await db.query("insert into public.consents (user_id, kind, version, granted, recorded_at) select $1, 'privacy', 'old-version', true, now() - interval '2 days' from generate_series(1, 200)", [T]);
+    await db.query("insert into public.consents (user_id, kind, version, granted, recorded_at) select $1, 'terms', 'burst', g % 2 = 1, now() - interval '1 hour' + g * interval '1 second' from generate_series(1, 20) g", [T]);
+    await db.exec("alter table public.consents enable trigger consents_cap");
+    const n = await consentsOf(T);
+    expect(await recordWithdrawal(T)).toBe("");
+    expect(await consentsOf(T)).toBe(n + 1);
+    expect(await cloudRows(T)).toEqual(ZERO);
+  });
+
+  it("12. withdraw_cloud_copies() reports what it deleted (it deletes before recording, O-4); a later RPC after a direct withdrawal reports nothing left", async () => {
+    const G = await fresh("g1");
+    await as("authenticated", G);
+    expect((await one<boolean>("select public.begin_cloud_withdrawal() as ok")).ok).toBe(true);
+    expect(await withdraw()).toEqual({ withdrawn: true, withdrawal_recorded: true, deleted: ONE_EACH });
+    const H = await fresh("h1");
+    expect(await recordWithdrawal(H)).toBe("");
+    await as("authenticated", H);
+    expect(await withdraw()).toEqual({ withdrawn: true, withdrawal_recorded: true, deleted: ZERO });
   });
 });
 
@@ -305,9 +538,9 @@ describe("issue A: fail-closed withdrawal state, and the consent history cap", (
     await syncingStudent(C, "c1");
     await fill(C, 200);
     before = await history(C);
-    // The app's order: record the withdrawal, begin_cloud_withdrawal(), withdraw_cloud_copies().
+    // The order approved for the app (O-4): begin_cloud_withdrawal(), then withdraw_cloud_copies(), which
+    // deletes and then records the withdrawal itself (the cap doesn't refuse it).
     await as("authenticated", C);
-    await grant("cloud-sync", false); // not refused by the cap
     expect((await one<boolean>("select public.begin_cloud_withdrawal() as ok")).ok).toBe(true);
     const r = await withdraw();
     expect(r.withdrawal_recorded).toBe(true);
@@ -604,7 +837,7 @@ describe("a student's first refusal is always recorded (owner decision 2026-11-2
     expect(await insert(below, "privacy", false, "made-up-1")).toBe(""); // below the threshold, as before
   });
 
-  it("6. structure: the per-student advisory lock is taken first, before any count (concurrency: see db-withdraw-concurrency)", () => {
+  it("6. structure: the per-student advisory lock is taken before any count, right after the profile lock (concurrency: see db-withdraw-concurrency)", () => {
     const body = MIGRATION.slice(MIGRATION.indexOf("create function public.atlas_consent_cap()"), MIGRATION.indexOf("drop trigger consents_cap on public.consents;"));
     const lock = body.indexOf("perform pg_advisory_xact_lock(hashtextextended('atlas-consents:' || new.user_id::text, 0));");
     expect(lock).toBeGreaterThan(0);
@@ -745,9 +978,11 @@ describe("issue B: uploads and withdrawals, both orderings (one session; see the
 describe("rollback", () => {
   it("withdraw_cloud_copies_down.sql removes what the migration added, restores what it changed, and the migration re-applies", async () => {
     await as("postgres");
-    const NEW = ["withdraw_cloud_copies", "begin_cloud_withdrawal", "atlas_upload_lock", "atlas_upload_guard", "atlas_withdrawal_guard", "atlas_consent_cap"];
+    const NEW = ["withdraw_cloud_copies", "begin_cloud_withdrawal", "atlas_upload_lock", "atlas_upload_guard", "atlas_withdrawal_guard", "atlas_consent_cap", "atlas_delete_cloud_copy", "atlas_cloud_withdrawal"];
     const others = await count("select count(*)::int as n from pg_proc where pronamespace = 'public'::regnamespace and not (proname = any($1))", [NEW]);
-    const otherTriggers = await count("select count(*)::int as n from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relnamespace = 'public'::regnamespace and not t.tgisinternal and t.tgname not like '%upload_guard' and t.tgname <> 'profiles_withdrawal_guard'");
+    const otherTriggers = await count("select count(*)::int as n from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relnamespace = 'public'::regnamespace and not t.tgisinternal and t.tgname not like '%upload_guard' and t.tgname not in ('profiles_withdrawal_guard', 'consents_cloud_withdrawal')");
+    const withdrawalTrigger = () => count("select count(*)::int as n from pg_trigger where tgrelid = 'public.consents'::regclass and tgname = 'consents_cloud_withdrawal'");
+    expect(await withdrawalTrigger()).toBe(1);
     const consentsBefore = await count("select count(*)::int as n from public.consents");
     const snapshot = async () => (await db.query("select id::int as id, user_id::text as u, kind, version, granted, method, recorded_at::text as at from public.consents order by id")).rows;
     const historyBefore = await snapshot();
@@ -759,6 +994,7 @@ describe("rollback", () => {
     expect(await count("select count(*)::int as n from pg_proc where pronamespace = 'public'::regnamespace")).toBe(others);
     expect(await count("select count(*)::int as n from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relnamespace = 'public'::regnamespace and not t.tgisinternal")).toBe(otherTriggers);
     expect(await count("select count(*)::int as n from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name in ('cloud_copy_withdrawn_at', 'cloud_generation')")).toBe(0);
+    expect(await withdrawalTrigger()).toBe(0);
     // Restored: the flat cap and the earlier purge / request definitions. History kept.
     // NOT reopened: students still can't choose recorded_at (20261126100000 is separate).
     expect(await capFn()).toBe("atlas_row_cap()");
@@ -774,11 +1010,12 @@ describe("rollback", () => {
     expect(await snapshot()).toEqual(historyBefore); // re-applying changes no row either
     expect(await count("select count(*)::int as n from pg_proc where proname = any($1)", [NEW])).toBe(NEW.length);
     expect(await capFn()).toBe("atlas_consent_cap()");
+    expect(await withdrawalTrigger()).toBe(1);
     expect(await src("public.purge_user_data(uuid)")).toMatch(/for update/);
     expect(await count("select count(*)::int as n from public.profiles where cloud_generation is null")).toBe(0); // existing profiles get one
   });
 
   it("the full rollback drops the functions too (the triggers and the column go with the tables)", () => {
-    expect(read("supabase", "rollback", "student_accounts_down.sql")).toMatch(/drop function if exists public\.withdraw_cloud_copies\(\), public\.begin_cloud_withdrawal\(\),\s+public\.atlas_upload_lock\(\), public\.atlas_upload_guard\(\), public\.atlas_withdrawal_guard\(\), public\.atlas_consent_cap\(\);/);
+    expect(read("supabase", "rollback", "student_accounts_down.sql")).toMatch(/drop function if exists public\.withdraw_cloud_copies\(\), public\.begin_cloud_withdrawal\(\),\s+public\.atlas_upload_lock\(\), public\.atlas_upload_guard\(\), public\.atlas_withdrawal_guard\(\), public\.atlas_consent_cap\(\),\s+public\.atlas_cloud_withdrawal\(\), public\.atlas_delete_cloud_copy\(uuid\);/);
   });
 });

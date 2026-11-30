@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase-client";
 import { useSession } from "@/lib/auth/use-session";
@@ -9,14 +9,18 @@ import { downloadJson, exportDeviceData, removeDeviceData } from "@/lib/account/
 import { accountControl } from "@/lib/auth/accounts-ui";
 import { DELETION_NOTE, RATE_LIMITED_NOTE, canSubmitDeletion, deletionAvailability, isDeletionDisabledError, isRateLimitedError } from "@/lib/account/deletion-availability";
 import { CLOUD_SYNC_ENABLED } from "@/lib/sync/policy";
-import { readMeta, syncOnce, type SyncResult } from "@/lib/sync/engine";
+import { readMeta, syncOnce, type ReconnectChoice, type SyncResult } from "@/lib/sync/engine";
 import { supabaseRemote } from "@/lib/sync/supabase-remote";
 import FrameGuard from "@/components/FrameGuard";
-import { CONSENT_LIMIT_NOTICE, isConsentLimitError, reactivationNotice, withdrawCloudCopy, withdrawalNotice, withdrawalOutcome } from "@/lib/account/cloud-withdrawal";
+import {
+  CONSENT_LIMIT_NOTICE, WITHDRAW_CANCELLED_NOTICE, WITHDRAW_CONFIRM,
+  isConsentLimitError, planConsentSave, reactivationNotice, withdrawCloudCopy, withdrawalOutcome, withdrawalSaveNotice,
+} from "@/lib/account/cloud-withdrawal";
+import { RECONNECT, backupBeforeReplace } from "@/lib/account/reconnect";
 import {
   EXAM_TARGETS, PROFILE_COLUMNS, SELF_CONSENT_KINDS,
   consentChanges, consentsComplete, currentConsents, profileRow,
-  type ConsentRecord, type ConsentState, type ProfileInput, type SelfConsentKind,
+  type ConsentInsert, type ConsentRecord, type ConsentState, type ProfileInput, type SelfConsentKind,
 } from "@/lib/account/profile-consent";
 
 const EXAM_LABELS: Record<(typeof EXAM_TARGETS)[number], string> = { boards: "Board exams", neet: "NEET", "jee-main": "JEE Main", "jee-advanced": "JEE Advanced" };
@@ -50,9 +54,10 @@ const ENABLE_REASONS: Record<string, string> = {
 function syncMessage(r: SyncResult): string {
   switch (r.status) {
     case "disabled": return "Cloud copies aren't available yet.";
-    case "needs-link-confirmation": return r.reason === "cloud-copy-replaced"
-      ? `The copy stored with your account was deleted since this device last synced. This device still has ${r.localRecords} saved items, and nothing on it was removed. Confirm below to add them to your account again.`
-      : `This device has ${r.localRecords} saved items. Confirm below to add them to your account.`;
+    case "needs-link-confirmation": return `This device has ${r.localRecords} saved items. Confirm below to add them to your account.`;
+    // O-7: a device whose cloud copy was deleted is never merged automatically; the student chooses below.
+    case "needs-reconnect-choice": return r.cloud === "empty" ? RECONNECT.empty.message(r.localRecords) : RECONNECT.exists.message(r.localRecords, r.cloudRecords);
+    case "local-changed": return RECONNECT.localChangedNotice;
     case "linked-to-another-account": return "This device's progress is linked to a different account. Nothing was synced.";
     case "not-allowed": return "Cloud copies aren't on for this account yet (they need a verified email address and your consent). Nothing was synced, and nothing on this device was changed.";
     case "cloud-incomplete": return "We couldn't read your full cloud copy, so nothing was synced and nothing on this device was changed. Try again later.";
@@ -77,6 +82,18 @@ export default function AccountClient() {
   const [consents, setConsents] = useState<ConsentState>(NO_CONSENTS);
   const [wanted, setWanted] = useState<Record<SelfConsentKind, boolean>>({ privacy: false, "cloud-sync": false });
   const [retryWithdrawal, setRetryWithdrawal] = useState(false);
+  // O-6: a pending cloud-copy deletion, waiting for the student's confirmation. otherRows: the save's other
+  // changed choices (empty for "Delete my cloud copy"). Nothing has been sent while this is set.
+  const [pendingWithdrawal, setPendingWithdrawal] = useState<{ otherRows: ConsentInsert[] } | null>(null);
+  const keepCopyRef = useRef<HTMLButtonElement>(null);
+  // O-7: this device's cloud copy was deleted; the student chooses how to reconnect (never merged automatically).
+  const [reconnect, setReconnect] = useState<Extract<SyncResult, { status: "needs-reconnect-choice" }> | null>(null);
+  const [reconnectConfirm, setReconnectConfirm] = useState<"upload" | "replace" | null>(null);
+
+  // The confirmation opens with the safe choice focused.
+  useEffect(() => {
+    if (pendingWithdrawal) keepCopyRef.current?.focus();
+  }, [pendingWithdrawal]);
 
   const userId = session.status === "signed-in" ? session.session.user.id : null;
   // Profile and consents only matter for cloud copies, so they stay dormant with the code switch off.
@@ -145,22 +162,15 @@ export default function AccountClient() {
 
   async function saveConsents() {
     if (!supabase || !userId) return;
-    const rows = consentChanges(consents, wanted);
-    if (!rows.length) return setNotice("Nothing changed.");
-    // Withdrawing a granted cloud-copy consent also deletes the cloud copy (decision J).
-    const withdrawing = consents["cloud-sync"] === true && rows.some((r) => r.kind === "cloud-sync" && !r.granted);
+    const plan = planConsentSave(consentChanges(consents, wanted));
+    if (plan.kind === "nothing") return setNotice("Nothing changed.");
+    // O-6: a cloud-copy refusal deletes any copy stored with the account, so nothing is sent until the
+    // student confirms (confirmWithdrawal), and "Keep my cloud copy" cancels the whole save.
+    if (plan.kind === "confirm-withdrawal") return setPendingWithdrawal({ otherRows: plan.otherRows });
     setBusy(true);
-    // A withdrawal turns uploads off FIRST (begin_cloud_withdrawal), then records these rows, then deletes
-    // the copy; the deletion goes ahead even if recording failed, because withdraw_cloud_copies() records it too.
-    const client = supabase;
-    const insert = () => client.from("consents").insert(rows);
-    const withdrawal = withdrawing ? await withdrawCloudCopy(supabase, window.localStorage, insert) : null;
-    const error = withdrawal ? withdrawal.recordError : (await insert()).error;
+    const { error } = await supabase.from("consents").insert(plan.rows);
     setBusy(false);
-    if (withdrawal) {
-      setRetryWithdrawal(withdrawalOutcome(withdrawal) === "deletion-failed-retry");
-      setNotice(withdrawalNotice(withdrawal) + (error ? " Some of your other choices weren't recorded; please save them again." : ""));
-    } else if (error) {
+    if (error) {
       setNotice(isConsentLimitError(error) ? CONSENT_LIMIT_NOTICE : "We couldn't record your choices. Please try again.");
     } else {
       setNotice("Your choices are recorded."); // only after the server accepted the rows
@@ -168,14 +178,33 @@ export default function AccountClient() {
     await reloadAccountRecords();
   }
 
-  /** Retry, or delete a copy left behind: same steps as a withdrawal; never touches this browser's progress. */
-  async function deleteCloudCopy() {
-    if (!supabase || !userId) return;
+  /** "Delete my cloud copy": retry, or delete a copy left behind. Same confirmation, same steps. */
+  function deleteCloudCopy() {
+    setPendingWithdrawal({ otherRows: [] });
+  }
+
+  /** "Keep my cloud copy": nothing is sent, so nothing at all is saved. */
+  function keepCloudCopy() {
+    setPendingWithdrawal(null);
+    setNotice(WITHDRAW_CANCELLED_NOTICE);
+  }
+
+  /**
+   * After "Delete my cloud copy": begin_cloud_withdrawal(), then withdraw_cloud_copies() (deletes, then records
+   * the withdrawal), then, only once the deletion is confirmed, the save's other choices. Never touches this
+   * browser's progress; claims deletion only on the server's confirmation.
+   */
+  async function confirmWithdrawal() {
+    const pending = pendingWithdrawal;
+    if (!supabase || !userId || !pending) return;
+    setPendingWithdrawal(null);
     setBusy(true);
-    const r = await withdrawCloudCopy(supabase, window.localStorage);
+    const client = supabase;
+    const others = pending.otherRows.length ? () => client.from("consents").insert(pending.otherRows) : undefined;
+    const r = await withdrawCloudCopy(supabase, window.localStorage, others);
     setBusy(false);
     setRetryWithdrawal(withdrawalOutcome(r) === "deletion-failed-retry");
-    setNotice(withdrawalNotice(r));
+    setNotice(withdrawalSaveNotice(r));
     await reloadAccountRecords();
   }
 
@@ -210,14 +239,31 @@ export default function AccountClient() {
     setNotice(removed.length ? "This device's progress was removed. Reload any open pages to see the change." : "There was nothing saved on this device.");
   }
 
-  async function runSync(confirmLink = false) {
+  async function runSync(opts: { confirmLink?: boolean; reconnect?: ReconnectChoice } = {}) {
     if (!supabase || !userId) return;
     setBusy(true);
-    const r = await syncOnce({ remote: supabaseRemote(supabase, userId), userId, storage: window.localStorage, confirmLink });
+    const r = await syncOnce({ remote: supabaseRemote(supabase, userId), userId, storage: window.localStorage, ...opts });
     setBusy(false);
     setNeedsLink(r.status === "needs-link-confirmation");
-    setNotice(syncMessage(r));
+    setReconnect(r.status === "needs-reconnect-choice" ? r : null);
+    setReconnectConfirm(null);
+    setNotice(r.status === "ok" && opts.reconnect?.choice === "use-cloud-copy" ? RECONNECT.replacedNotice : syncMessage(r));
     if (r.status === "ok") setLastSynced(Date.now());
+  }
+
+  /** O-7 "Keep cloud sync off on this device" / "Keep this device's local progress and remain unlinked": nothing is called. */
+  function keepDeviceAsIs() {
+    const cloud = reconnect?.cloud;
+    setReconnect(null);
+    setReconnectConfirm(null);
+    setNotice(cloud === "exists" ? RECONNECT.exists.keptNotice : RECONNECT.empty.keptNotice);
+  }
+
+  /** O-7 "Replace…", after its confirmation: the backup is downloaded first, read with the snapshot the engine checks. */
+  function replaceWithCloudCopy() {
+    const { localSnapshot, backup, filename } = backupBeforeReplace(window.localStorage);
+    downloadJson(filename, backup);
+    return runSync({ reconnect: { choice: "use-cloud-copy", localSnapshot } });
   }
 
   async function enableSync() {
@@ -326,14 +372,24 @@ export default function AccountClient() {
           <div className="mt-4 space-y-2">
             {SELF_CONSENT_KINDS.map((k) => (
               <label key={k} className="flex items-start gap-2 text-sm text-navy">
-                <input type="checkbox" className="mt-1" checked={wanted[k]} onChange={(e) => setWanted({ ...wanted, [k]: e.target.checked })} />
+                <input type="checkbox" className="mt-1" checked={wanted[k]} disabled={pendingWithdrawal !== null} onChange={(e) => setWanted({ ...wanted, [k]: e.target.checked })} />
                 <span>{CONSENT_LABELS[k]}</span>
               </label>
             ))}
           </div>
-          <button type="button" className={`mt-4 ${btn}`} disabled={busy} onClick={saveConsents}>Save my choices</button>
+          <button type="button" className={`mt-4 ${btn}`} disabled={busy || pendingWithdrawal !== null} onClick={saveConsents}>Save my choices</button>
           {consents["cloud-sync"] === false || retryWithdrawal ? (
-            <button type="button" className={`mt-4 ml-2 ${btnOutline}`} disabled={busy} onClick={deleteCloudCopy}>Delete my cloud copy</button>
+            <button type="button" className={`mt-4 ml-2 ${btnOutline}`} disabled={busy || pendingWithdrawal !== null} onClick={deleteCloudCopy}>Delete my cloud copy</button>
+          ) : null}
+          {pendingWithdrawal ? (
+            <div role="alertdialog" aria-labelledby="withdraw-title" aria-describedby="withdraw-body" className="mt-4 rounded-md border border-red-700/30 bg-red-50/50 p-4">
+              <h3 id="withdraw-title" className="font-semibold text-navy">{WITHDRAW_CONFIRM.title}</h3>
+              <p id="withdraw-body" className="mt-1 text-sm text-slate">{WITHDRAW_CONFIRM.body}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" className={btnDanger} disabled={busy} onClick={confirmWithdrawal}>{WITHDRAW_CONFIRM.confirm}</button>
+                <button type="button" ref={keepCopyRef} className={btnOutline} disabled={busy} onClick={keepCloudCopy}>{WITHDRAW_CONFIRM.cancel}</button>
+              </div>
+            </div>
           ) : null}
           {!consentsComplete(consents) ? <p className="mt-2 text-xs text-slate" role="note">Cloud copies need both.</p> : null}
         </section>
@@ -353,10 +409,41 @@ export default function AccountClient() {
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" className={btnOutline} disabled={busy} onClick={enableSync}>Turn on cloud copies</button>
             <button type="button" className={btnOutline} disabled={busy} onClick={disableSync}>Turn off cloud copies</button>
-            <button type="button" className={btn} disabled={busy} onClick={() => runSync(false)}>Sync now</button>
-            {needsLink ? <button type="button" className={btnOutline} disabled={busy} onClick={() => runSync(true)}>Add this device&apos;s progress to my account</button> : null}
+            <button type="button" className={btn} disabled={busy} onClick={() => runSync()}>Sync now</button>
+            {needsLink ? <button type="button" className={btnOutline} disabled={busy} onClick={() => runSync({ confirmLink: true })}>Add this device&apos;s progress to my account</button> : null}
           </div>
         )}
+        {reconnect ? (
+          <div className="mt-4 rounded-md border border-navy/15 p-4" role="group" aria-label="Reconnect this device">
+            {reconnectConfirm === null ? (
+              <div className="flex flex-wrap gap-2">
+                {reconnect.cloud === "empty" ? (
+                  <>
+                    <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm("upload")}>{RECONNECT.empty.use}</button>
+                    <button type="button" className={btnOutline} disabled={busy} onClick={keepDeviceAsIs}>{RECONNECT.empty.keep}</button>
+                  </>
+                ) : (
+                  <>
+                    <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm("replace")}>{RECONNECT.exists.replace}</button>
+                    <button type="button" className={btnOutline} disabled={busy} onClick={keepDeviceAsIs}>{RECONNECT.exists.keep}</button>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div role="alertdialog" aria-labelledby="reconnect-confirm">
+                <p id="reconnect-confirm" className="text-sm text-navy">{reconnectConfirm === "upload" ? RECONNECT.empty.useConfirm(reconnect.localRecords) : RECONNECT.exists.replaceConfirm}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {reconnectConfirm === "upload" ? (
+                    <button type="button" className={btn} disabled={busy} onClick={() => runSync({ reconnect: { choice: "use-this-device" } })}>{RECONNECT.empty.useConfirmButton}</button>
+                  ) : (
+                    <button type="button" className={btnDanger} disabled={busy} onClick={replaceWithCloudCopy}>{RECONNECT.exists.replaceConfirmButton}</button>
+                  )}
+                  <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm(null)}>{RECONNECT.cancel}</button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null}
         <p className="mt-3 text-xs text-slate">Never copied online: your activity log, searches, reading position and recently viewed pages. See the <Link href="/privacy" className="underline hover:text-navy">privacy notice</Link>.</p>
       </section>
 

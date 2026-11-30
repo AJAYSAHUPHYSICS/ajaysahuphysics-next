@@ -32,7 +32,7 @@ const ROOT = path.resolve(__dirname, "..", "..", "..");
 const read = (...p: string[]) => readFileSync(path.join(ROOT, ...p), "utf8");
 const files = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort();
 
-type Result = { rows: Record<string, unknown>[] };
+type Result = { rows: Record<string, unknown>[]; rowCount?: number | null };
 type Client = { connect(): Promise<void>; end(): Promise<void>; query(sql: string, params?: unknown[]): Promise<Result> };
 type PgModule = { Client: new (opts: { connectionString: string }) => Client };
 
@@ -346,6 +346,208 @@ describe.runIf(LOCAL)("concurrency (real PostgreSQL, separate sessions): uploads
       expect(await cloudRows(sub), `ROW REMAINED (request first: ${requestFirst})`).toEqual(ZERO);
       expect(await profileExists(sub), "PROFILE REMAINED").toBe(false);
     }
+  });
+
+  // ── F-01: a withdrawal recorded DIRECTLY (no RPC) deletes the copy; one lock order (profile first) ──
+  /** The withdrawal row only, as a direct API request would send it (no begin_cloud_withdrawal, no withdraw_cloud_copies). */
+  const directWithdrawal = (s: Session) => s.q("insert into public.consents (kind, version, granted) values ('cloud-sync', $1, false)", [VERSION]);
+  const syncState = async (sub: string) => {
+    const p = (await owner.q("select sync_enabled as s, cloud_copy_withdrawn_at is not null as m from public.profiles where user_id = $1", [sub])).rows[0] as { s: boolean; m: boolean } | undefined;
+    return p ? { sync_enabled: p.s, marker: p.m } : null;
+  };
+  /** The student's cloud-copy decisions for the current version, oldest first: G = grant, W = withdrawal. */
+  const cloudHistory = async (sub: string) =>
+    ((await owner.q("select coalesce(string_agg(case when granted then 'G' else 'W' end, '' order by recorded_at, id), '') as h from public.consents where user_id = $1 and kind = 'cloud-sync' and version = $2", [sub, VERSION])).rows[0].h as string);
+
+  it("11. upload first, then a DIRECT withdrawal: the withdrawal waits, then deletes the committed upload and turns sync off", async () => {
+    const sub = await syncingStudent();
+    const U = await asStudent(sub);
+    const D = await asStudent(sub);
+    await U.q("begin");
+    await uploadAll(U, "in-flight");
+    const d = background(directWithdrawal(D));
+    await blockedBy(D, U, d);
+    await U.q("commit");
+    await d.result;
+    expect(await cloudRows(sub), "ROW REMAINED (direct withdrawal)").toEqual(ZERO);
+    expect(await syncState(sub)).toEqual({ sync_enabled: false, marker: true });
+    expect(await cloudHistory(sub)).toBe("GW");
+  });
+
+  it("12. a DIRECT withdrawal first: the waiting upload (snapshot from before the commit) is refused, insert and upsert", async () => {
+    for (const statement of [
+      "insert into public.goals (goal_type, activated_at) values ('in-flight', now())",
+      "insert into public.streaks (current_days, longest_days) values (9, 9) on conflict (user_id) do update set current_days = 9",
+    ]) {
+      const sub = await syncingStudent();
+      const U = await asStudent(sub);
+      const D = await asStudent(sub);
+      await D.q("begin");
+      await directWithdrawal(D);
+      await U.q("begin");
+      await U.q("select 1"); // U's transaction starts before the withdrawal commits
+      const u = background(U.q(statement));
+      await blockedBy(U, D, u);
+      await D.q("commit");
+      await expect(u.result, "UPLOAD NOT REFUSED").rejects.toMatchObject({ code: "42501" });
+      await U.q("rollback");
+      expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
+    }
+  });
+
+  it("13. deadlock regression: a direct withdrawal and withdraw_cloud_copies(), in both orders: no deadlock, one withdrawal row, nothing remains", async () => {
+    // (a) The RPC holds the profile row first (its first statement), the direct insert arrives, then the RPC
+    //     goes on to its own consent insert. With the advisory lock taken before the profile lock, the direct
+    //     insert would hold the advisory lock and wait for the profile: 40P01. Profile first: it holds nothing.
+    {
+      const sub = await syncingStudent();
+      const W = await asStudent(sub);
+      const D = await asStudent(sub);
+      await W.q("begin");
+      await W.q("select 1 from public.profiles where user_id = auth.uid() for no key update"); // = withdraw_cloud_copies() step a
+      const d = background(directWithdrawal(D));
+      await blockedBy(D, W, d);
+      const r = await withdraw(W); // its consent insert takes the advisory lock: must not wait for D
+      await W.q("commit");
+      await d.result; // skipped: the latest decision is now a withdrawal
+      expect(total(r.deleted), "ROW REMAINED").toBe(6);
+      expect(r.withdrawal_recorded).toBe(true);
+      expect(await cloudHistory(sub), "DUPLICATE ROW").toBe("GW");
+      expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
+    }
+    // (b) The direct insert first (profile, advisory lock, row, deletion), the RPC waits at the profile.
+    {
+      const sub = await syncingStudent();
+      const W = await asStudent(sub);
+      const D = await asStudent(sub);
+      await D.q("begin");
+      await directWithdrawal(D);
+      await W.q("begin");
+      const w = background(withdraw(W));
+      await blockedBy(W, D, w);
+      await D.q("commit");
+      const r = await w.result;
+      await W.q("commit");
+      expect(r).toEqual({ withdrawn: true, withdrawal_recorded: true, deleted: ZERO }); // the direct insert deleted it all
+      expect(await cloudHistory(sub), "DUPLICATE ROW").toBe("GW");
+      expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
+    }
+  });
+
+  it("14. two direct withdrawals at the same moment (two tabs): the second waits and is skipped; no deadlock", async () => {
+    const sub = await syncingStudent();
+    const A = await asStudent(sub);
+    const B = await asStudent(sub);
+    await A.q("begin");
+    await directWithdrawal(A);
+    const b = background(directWithdrawal(B));
+    await blockedBy(B, A, b);
+    await A.q("commit");
+    expect((await b.result).rowCount, "DUPLICATE ROW").toBe(0);
+    expect(await cloudHistory(sub), "DUPLICATE ROW").toBe("GW");
+    expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
+  });
+
+  it("15. a direct withdrawal and the account purge, in both orders: no deadlock, nothing remains", async () => {
+    for (const withdrawalFirst of [true, false]) {
+      const sub = await syncingStudent();
+      const D = await asStudent(sub);
+      const P = await asServer();
+      const [first, second] = withdrawalFirst ? [D, P] : [P, D];
+      await first.q("begin");
+      await (withdrawalFirst ? directWithdrawal(D) : purge(P, sub));
+      await second.q("begin");
+      const s = background<unknown>(withdrawalFirst ? purge(P, sub) : directWithdrawal(D));
+      await blockedBy(second, first, s);
+      await first.q("commit");
+      await s.result;
+      await second.q("commit");
+      expect(await cloudRows(sub), `ROW REMAINED (withdrawal first: ${withdrawalFirst})`).toEqual(ZERO);
+      expect(await profileExists(sub), "PROFILE REMAINED").toBe(false);
+    }
+  });
+
+  it("16. a direct withdrawal and a deletion request, in both orders: no deadlock; sync off; nothing remains", async () => {
+    for (const withdrawalFirst of [true, false]) {
+      const sub = await syncingStudent();
+      const D = await asStudent(sub);
+      const R = await asStudent(sub);
+      const request = () => R.q("select public.request_account_deletion() as at");
+      const [first, second] = withdrawalFirst ? [D, R] : [R, D];
+      await first.q("begin");
+      await (withdrawalFirst ? directWithdrawal(D) : request());
+      await second.q("begin");
+      const s = background<unknown>(withdrawalFirst ? request() : directWithdrawal(D));
+      await blockedBy(second, first, s);
+      await first.q("commit");
+      await s.result;
+      await second.q("commit");
+      expect(await cloudRows(sub), `ROW REMAINED (withdrawal first: ${withdrawalFirst})`).toEqual(ZERO);
+      expect((await syncState(sub))?.sync_enabled).toBe(false);
+      expect(Number((await owner.q("select count(*)::int as n from public.deletion_requests where user_id = $1", [sub])).rows[0].n)).toBe(1);
+    }
+  });
+
+  it("17. an upload in flight while a direct withdrawal and the purge both wait: all finish, nothing remains", async () => {
+    const sub = await syncingStudent();
+    const U = await asStudent(sub);
+    const D = await asStudent(sub);
+    const P = await asServer();
+    await U.q("begin");
+    await uploadAll(U, "in-flight");
+    await D.q("begin");
+    const d = background(directWithdrawal(D));
+    await blockedBy(D, U, d);
+    await P.q("begin");
+    const p = background(purge(P, sub));
+    await blockedBy(P, [U, D], p);
+    await U.q("commit");
+    await d.result; // first in the lock queue
+    expect(p.done, "NOT BLOCKED: purge finished before the withdrawal committed").toBe(false); // the purge now waits for the withdrawal
+    await D.q("commit");
+    // The withdrawal's deletion is committed; the purge's (still open) isn't visible to the owner yet.
+    expect(await cloudRows(sub), "ROW REMAINED (in-flight rows not deleted by the direct withdrawal)").toEqual(ZERO);
+    await p.result;
+    await P.q("commit");
+    expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
+    expect(await profileExists(sub), "PROFILE REMAINED").toBe(false);
+  });
+
+  it("18. a fresh grant racing a direct withdrawal: recorded after it, but uploads stay refused until enable_sync()", async () => {
+    const sub = await syncingStudent();
+    const D = await asStudent(sub);
+    const G = await asStudent(sub);
+    await D.q("begin");
+    await directWithdrawal(D);
+    const g = background(G.q("insert into public.consents (kind, version, granted) values ('cloud-sync', $1, true)", [VERSION]));
+    await blockedBy(G, D, g); // waits at the profile row
+    await D.q("commit");
+    await g.result;
+    expect(await cloudHistory(sub)).toBe("GWG");
+    expect(await syncState(sub)).toEqual({ sync_enabled: false, marker: true });
+    await expect(G.q("insert into public.goals (goal_type, activated_at) values ('after-race', now())"), "UPLOAD NOT REFUSED").rejects.toMatchObject({ code: "42501" });
+    expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
+    expect((await G.q("select public.enable_sync() as r")).rows[0].r).toBe("enabled");
+    await G.q("insert into public.goals (goal_type, activated_at) values ('after-enable', now())");
+  });
+
+  it("19. lock mode: a session already holding the profile FOR SHARE records a consent while a direct withdrawal waits: no deadlock", async () => {
+    // Deterministic stand-in for two consent inserts that both pass their profile lock before either one
+    // updates the profile. With FOR SHARE in the cap, the withdrawal would also get the row, take the advisory
+    // lock and then wait to upgrade for its profile update, while this session waits for that advisory lock:
+    // 40P01. With FOR NO KEY UPDATE the withdrawal waits at the profile holding nothing.
+    const sub = await syncingStudent();
+    const G = await asStudent(sub);
+    const D = await asStudent(sub);
+    await G.q("begin");
+    await G.q("select 1 from public.profiles where user_id = auth.uid() for share");
+    const d = background(directWithdrawal(D));
+    await blockedBy(D, G, d);
+    await G.q("insert into public.consents (kind, version, granted) values ('privacy', $1, true)", [VERSION]);
+    await G.q("commit");
+    await d.result;
+    expect(await cloudHistory(sub)).toBe("GW");
+    expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
   });
 
   // ── The consent allowance under concurrency (owner decision 2026-11-28) ──

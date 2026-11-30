@@ -9,6 +9,8 @@
 --     atlas_upload_guard() and atlas_upload_lock();
 --   * the trigger profiles_withdrawal_guard and atlas_withdrawal_guard();
 --   * withdraw_cloud_copies() and begin_cloud_withdrawal();
+--   * the trigger consents_cloud_withdrawal, its function
+--     atlas_cloud_withdrawal() and the helper atlas_delete_cloud_copy(uuid);
 --   * the columns profiles.cloud_copy_withdrawn_at and profiles.cloud_generation;
 --   * the consent cap: consents_cap goes back to the flat atlas_row_cap('200')
 --     and atlas_consent_cap() is dropped;
@@ -20,7 +22,11 @@
 -- meanwhile (including any above 200) stay. It CANNOT restore cloud copies
 -- that were already deleted (by design, they're gone).
 --
--- READ FIRST, it weakens five safeguards:
+-- READ FIRST, it weakens six safeguards:
+--   * Without consents_cloud_withdrawal, recording a cloud-copy withdrawal no
+--     longer deletes the cloud copy by itself: only an app that also calls a
+--     deletion would remove it, and a fresh grant could resume uploads over a
+--     copy that was never deleted (audit finding F-01).
 --   * Dropping cloud_copy_withdrawn_at removes the fail-closed withdrawal
 --     state. A student whose withdrawal row couldn't be recorded would again
 --     pass the consent checks with an OLD grant. Before running this, check:
@@ -61,8 +67,12 @@ drop function if exists public.atlas_upload_lock();
 drop trigger if exists profiles_withdrawal_guard on public.profiles;
 drop function if exists public.atlas_withdrawal_guard();
 
+drop trigger if exists consents_cloud_withdrawal on public.consents;
+drop function if exists public.atlas_cloud_withdrawal();
+
 drop function if exists public.withdraw_cloud_copies();
 drop function if exists public.begin_cloud_withdrawal();
+drop function if exists public.atlas_delete_cloud_copy(uuid);
 
 alter table public.profiles drop column if exists cloud_copy_withdrawn_at;
 alter table public.profiles drop column if exists cloud_generation;

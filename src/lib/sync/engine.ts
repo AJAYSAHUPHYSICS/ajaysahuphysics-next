@@ -28,13 +28,28 @@
 // read every missing record as "deleted in the cloud" and delete its own
 // copy. So the base is tied to profiles.cloud_generation, a random id the
 // database replaces on every such deletion. If it differs from the one the
-// base was saved with, the base is discarded and the pass is a first sync:
-// it asks before linking again, then combines and never deletes local data.
+// base was saved with, the base is discarded.
 // The generation is read again after the pull; if it changed meanwhile the
 // pass stops and writes nothing.
+//
+// Reconnecting after a deleted cloud copy (owner decision O-7, 2026-11-30).
+// A device whose base belongs to another generation, and which has progress,
+// is NEVER merged automatically. The pass reads the cloud (writing nothing)
+// and returns "needs-reconnect-choice":
+//   * cloud "empty" (the first device back): the student may use this
+//     device's progress as the new cloud copy ({ choice: "use-this-device" },
+//     re-checked as still empty just before uploading), or keep sync off on
+//     this device (nothing to call: the pass simply isn't run again);
+//   * cloud "exists" (another device made a new copy): the student may
+//     replace this device's progress with the cloud copy ({ choice:
+//     "use-cloud-copy", localSnapshot }, only if the device still holds
+//     exactly the snapshot taken with the backup), or keep this device's
+//     progress and stay unlinked (again: nothing is called).
+// Neither choice combines records: an upload goes only into an empty copy,
+// and a replacement writes only the cloud copy's records to the device.
 // ─────────────────────────────────────────────────────────────────
 import { ADAPTERS, type Adapter, type Row, type Storage } from "./adapters";
-import { threeWayMerge } from "./merge";
+import { fingerprint, threeWayMerge } from "./merge";
 import { CLOUD_SYNC_ENABLED, SYNC_META_KEY } from "./policy";
 
 export interface RemoteStore {
@@ -56,16 +71,30 @@ export type SyncMeta = {
   /** Account this device's progress is linked to. */
   accountId: string;
   lastSyncedAt: number | null;
-  /** The cloud generation the base below belongs to (absent in metas written before it existed: treated as different). */
+  /** The cloud generation the base below belongs to (absent: none, or written before it existed; treated as different). */
   cloudGeneration?: string;
   /** Per store: record key → fingerprint both sides agreed on. */
   base: Record<string, Record<string, string>>;
 };
 
+/** The student's explicit answer to "needs-reconnect-choice" (O-7). The two "keep" answers call nothing. */
+export type ReconnectChoice =
+  | { choice: "use-this-device" }
+  /** localSnapshot: the raw value of every synced store when the backup was made (key → raw, or null if absent). */
+  | { choice: "use-cloud-copy"; localSnapshot: Record<string, string | null> };
+
 export type SyncResult =
   | { status: "disabled" }
-  /** reason "cloud-copy-replaced": the cloud copy was deleted since this device last synced (e.g. consent withdrawn). */
-  | { status: "needs-link-confirmation"; localRecords: number; reason: "first-sync" | "cloud-copy-replaced" }
+  /** A device never linked to this account, with progress: asks before its first sync. */
+  | { status: "needs-link-confirmation"; localRecords: number; reason: "first-sync" }
+  /**
+   * The cloud copy this device last synced with was deleted (a withdrawal), and this device has progress.
+   * Nothing was written anywhere. "empty": the account has no cloud copy now; "exists": another device made one.
+   */
+  | { status: "needs-reconnect-choice"; cloud: "empty"; localRecords: number }
+  | { status: "needs-reconnect-choice"; cloud: "exists"; localRecords: number; cloudRecords: number }
+  /** "use-cloud-copy": this device's progress no longer matches the backup snapshot; nothing was replaced. */
+  | { status: "local-changed" }
   | { status: "linked-to-another-account" }
   /** The database didn't explicitly allow sync (e.g. an unverified email address). Nothing read or written. */
   | { status: "not-allowed" }
@@ -87,12 +116,34 @@ function countLocal(storage: Storage): number {
   return ADAPTERS.reduce((n, a) => n + (a as Adapter<unknown>).read(storage.getItem(a.key)).size, 0);
 }
 
+/** One table's rows, and this device's store as read right after that table's pull (as before O-7). */
+type Pulled = { adapter: Adapter<unknown>; rows: Row[]; rawBefore: string | null };
+/** Live records (not tombstones) in a pull, by key. */
+function liveRecords(p: Pulled): Map<string, unknown> {
+  const out = new Map<string, unknown>();
+  for (const r of p.rows) {
+    const rec = p.adapter.fromRow(r);
+    if (rec !== null) out.set(p.adapter.rowKey(r), rec);
+  }
+  return out;
+}
+const fingerprints = (records: Map<string, unknown>) => Object.fromEntries([...records].map(([k, v]) => [k, fingerprint(v)]));
+const sameRecords = (a: Map<string, unknown>, b: Map<string, unknown>) =>
+  a.size === b.size && [...a].every(([k, v]) => b.has(k) && fingerprint(b.get(k)) === fingerprint(v));
+/**
+ * "No streak": the app's own reader (lib/study-streak.ts) treats a stored null as its empty streak, and the
+ * adapter reads it as no record. Used when the device's progress is replaced by a cloud copy without a streak.
+ */
+const NO_STREAK = "null";
+
 export async function syncOnce(opts: {
   remote: RemoteStore;
   userId: string;
   storage: Storage;
-  /** The student explicitly agreed to link this device's progress to this account. */
+  /** The student explicitly agreed to link this (never linked) device's progress to this account. */
   confirmLink?: boolean;
+  /** The student's explicit answer to "needs-reconnect-choice" (O-7); never inferred. */
+  reconnect?: ReconnectChoice;
   /** Test hook; production uses the policy constant. */
   enabled?: boolean;
   now?: () => number;
@@ -122,27 +173,49 @@ export async function syncOnce(opts: {
   } catch (e) {
     return { status: "error", stage: "pull", message: (e as Error).message };
   }
-  // The base counts only for the generation it was saved with; otherwise this is a first sync.
+  // The base counts only for the generation it was saved with.
   const replaced = meta !== null && meta.cloudGeneration !== generation;
   const agreedBase: SyncMeta["base"] = replaced ? {} : (meta?.base ?? {});
-  if ((!meta || replaced) && !opts.confirmLink) {
-    const n = countLocal(storage);
-    if (n > 0) return { status: "needs-link-confirmation", localRecords: n, reason: replaced ? "cloud-copy-replaced" : "first-sync" };
+  const localRecords = countLocal(storage);
+  if (!meta && !opts.confirmLink && localRecords > 0) return { status: "needs-link-confirmation", localRecords, reason: "first-sync" };
+  // O-7: an old device with progress never merges into a replaced copy; the student chooses.
+  const reconnecting = replaced && localRecords > 0;
+
+  const pullAll = async (): Promise<Pulled[] | Extract<SyncResult, { status: "error" }>> => {
+    const out: Pulled[] = [];
+    for (const a of ADAPTERS as readonly Adapter<unknown>[]) {
+      try {
+        const rows = await remote.pull(a.table);
+        out.push({ adapter: a, rows, rawBefore: storage.getItem(a.key) });
+      } catch (e) {
+        return { status: "error", stage: "pull", message: (e as Error).message };
+      }
+    }
+    return out;
+  };
+  const choiceFor = (pulled: Pulled[]): Extract<SyncResult, { status: "needs-reconnect-choice" }> => {
+    const anyRow = pulled.some((p) => p.rows.length > 0);
+    if (!anyRow) return { status: "needs-reconnect-choice", cloud: "empty", localRecords };
+    return { status: "needs-reconnect-choice", cloud: "exists", localRecords, cloudRecords: pulled.reduce((n, p) => n + liveRecords(p).size, 0) };
+  };
+
+  const pulled = await pullAll();
+  if (!Array.isArray(pulled)) return pulled;
+  if (reconnecting) {
+    const situation = choiceFor(pulled);
+    // Only the answer that fits what the cloud holds NOW is acted on; otherwise the student is asked again.
+    const fits = (situation.cloud === "empty" && opts.reconnect?.choice === "use-this-device") || (situation.cloud === "exists" && opts.reconnect?.choice === "use-cloud-copy");
+    if (!fits) return situation;
   }
 
-  type Plan = { adapter: Adapter<unknown>; rawBefore: string | null; outcome: ReturnType<typeof threeWayMerge<unknown>>; remoteRows: Map<string, Row> };
+  type Plan = { adapter: Adapter<unknown>; rawBefore: string | null; outcome: ReturnType<typeof threeWayMerge<unknown>>; remoteRows: Map<string, Row>; remoteLive: Map<string, unknown> };
   const plans: Plan[] = [];
-  for (const a of ADAPTERS as readonly Adapter<unknown>[]) {
-    let rows: Row[];
-    try {
-      rows = await remote.pull(a.table);
-    } catch (e) {
-      return { status: "error", stage: "pull", message: (e as Error).message };
-    }
+  for (const p of pulled) {
+    const a = p.adapter;
     const remoteMap = new Map<string, unknown>();
     const remoteDeleted = new Set<string>();
     const remoteRows = new Map<string, Row>();
-    for (const r of rows) {
+    for (const r of p.rows) {
       const k = a.rowKey(r);
       remoteRows.set(k, r);
       const rec = a.fromRow(r);
@@ -155,7 +228,7 @@ export async function syncOnce(opts: {
     const agreed = Object.keys(agreedBase[a.key] ?? {}); // the generation-checked base (B1)
     const missing = agreed.filter((k) => !remoteRows.has(k)).length;
     if (missing > 0) return { status: "cloud-incomplete", table: a.table, missing };
-    const rawBefore = storage.getItem(a.key);
+    const rawBefore = p.rawBefore;
     const outcome = threeWayMerge({
       base: new Map(Object.entries(agreedBase[a.key] ?? {})),
       local: a.read(rawBefore),
@@ -163,7 +236,7 @@ export async function syncOnce(opts: {
       remoteDeleted,
       combine: a.combine,
     });
-    plans.push({ adapter: a, rawBefore, outcome, remoteRows });
+    plans.push({ adapter: a, rawBefore, outcome, remoteRows, remoteLive: remoteMap });
   }
 
   // The cloud copy must still be the one the merges were computed against.
@@ -171,6 +244,51 @@ export async function syncOnce(opts: {
     if ((await readGeneration()) !== generation) return { status: "error", stage: "pull", message: "the cloud copy changed during this sync" };
   } catch (e) {
     return { status: "error", stage: "pull", message: (e as Error).message };
+  }
+
+  const saveMeta = (base: SyncMeta["base"]) => {
+    const nextMeta: SyncMeta = { version: 1, accountId: userId, lastSyncedAt: (opts.now ?? Date.now)(), cloudGeneration: generation, base };
+    storage.setItem(SYNC_META_KEY, JSON.stringify(nextMeta));
+  };
+
+  // ── O-7 "Replace this device's local progress with the cloud copy" ──
+  // Nothing is pushed. Every check comes first, then every write, with no await in between.
+  if (reconnecting && opts.reconnect?.choice === "use-cloud-copy") {
+    const snapshot = opts.reconnect.localSnapshot;
+    for (const p of plans) {
+      const current = storage.getItem(p.adapter.key);
+      // The device must still hold exactly what the backup holds, and what this pass read.
+      if (!Object.prototype.hasOwnProperty.call(snapshot, p.adapter.key) || snapshot[p.adapter.key] !== current || current !== p.rawBefore) return { status: "local-changed" };
+    }
+    const writes: [string, string][] = [];
+    const base: SyncMeta["base"] = {};
+    let changedLocal = 0;
+    for (const p of plans) {
+      const a = p.adapter;
+      // The streak adapter keeps the old value when given no record, so "no streak in the copy" is written explicitly.
+      const noStreak = a.key === "atlas:study-streak" && p.remoteLive.size === 0 && p.rawBefore !== null;
+      const next = noStreak ? NO_STREAK : a.write(p.remoteLive, p.rawBefore);
+      const nowOnDevice = a.read(next);
+      // Afterwards the device's syncable records ARE the cloud copy, exactly; otherwise nothing is replaced.
+      if (!sameRecords(nowOnDevice, p.remoteLive)) return { status: "error", stage: "pull", message: `can't replace ${a.key} exactly` };
+      const before = a.read(p.rawBefore);
+      for (const k of new Set([...before.keys(), ...nowOnDevice.keys()])) {
+        if (!before.has(k) || !nowOnDevice.has(k) || fingerprint(before.get(k)) !== fingerprint(nowOnDevice.get(k))) changedLocal++;
+      }
+      const untouched = p.rawBefore === null && p.remoteLive.size === 0; // never create a store just to empty it
+      if (!untouched && next !== p.rawBefore) writes.push([a.key, next]);
+      base[a.key] = untouched ? {} : fingerprints(nowOnDevice);
+    }
+    for (const [k, v] of writes) storage.setItem(k, v);
+    saveMeta(base);
+    return { status: "ok", pushed: 0, deletedRemote: 0, changedLocal, conflicts: 0, skippedStores: [] };
+  }
+
+  // ── O-7 "Use this device's progress as the new cloud copy": only into a copy that is STILL empty ──
+  if (reconnecting) {
+    const again = await pullAll();
+    if (!Array.isArray(again)) return again;
+    if (again.some((p) => p.rows.length > 0)) return choiceFor(again); // another device was faster: ask again
   }
 
   let pushed = 0;
@@ -211,8 +329,7 @@ export async function syncOnce(opts: {
     base[p.adapter.key] = Object.fromEntries(p.outcome.nextBase);
   }
 
-  const nextMeta: SyncMeta = { version: 1, accountId: userId, lastSyncedAt: (opts.now ?? Date.now)(), cloudGeneration: generation, base };
-  storage.setItem(SYNC_META_KEY, JSON.stringify(nextMeta));
+  saveMeta(base);
   return { status: "ok", pushed, deletedRemote, changedLocal, conflicts: plans.reduce((n, p) => n + p.outcome.conflicts.length, 0), skippedStores };
 }
 
@@ -223,4 +340,17 @@ export async function syncOnce(opts: {
 export function unlinkDevice(storage: Storage & { removeItem?(key: string): void }): void {
   if (storage.removeItem) storage.removeItem(SYNC_META_KEY);
   else storage.setItem(SYNC_META_KEY, "null");
+}
+
+/**
+ * After this device's own withdrawal was confirmed: the cloud copy its base described is gone. Keeps the
+ * account link, drops the base and the generation, so a later sync on this device is a reconnection and
+ * asks the student (O-7) instead of linking afresh, which would combine with any new cloud copy.
+ * Study progress is never touched. No sync record (never synced here): nothing to do.
+ */
+export function forgetCloudCopy(storage: Storage): void {
+  const meta = readMeta(storage);
+  if (!meta) return;
+  const next: SyncMeta = { version: 1, accountId: meta.accountId, lastSyncedAt: meta.lastSyncedAt, base: {} };
+  storage.setItem(SYNC_META_KEY, JSON.stringify(next));
 }

@@ -2,23 +2,40 @@
 -- Withdrawing cloud-copy consent deletes the cloud copy (owner decision J,
 -- option B, 2026-11-27), fail-closed and safe against in-flight uploads.
 --
+-- 0. THE GUARANTEE (audit finding F-01, owner decisions O-1..O-3, 2026-11-30):
+--    recording a cloud-copy refusal deletes the cloud copy IN THE SAME
+--    TRANSACTION, whoever records it and however (the account page, a direct
+--    API request, the server role, the owner). Trigger consents_cloud_withdrawal
+--    (section 7) fires on every recorded 'cloud-sync' row with granted = false
+--    for the CURRENT notice version (app_config 'consent_version'), including a
+--    first refusal; refusals for any other version change nothing. It turns
+--    sync off, sets the withdrawal marker, replaces the cloud generation and
+--    deletes the six tables' rows. If the deletion fails, the row isn't
+--    recorded either (owner decision O-2): no withdrawal is ever on record
+--    while a cloud copy remains. A browser crash, a lost connection or an
+--    unfinished app sequence can't leave a copy behind, and none can come back
+--    without a fresh consent AND enable_sync() (section 2).
+--
 -- 1. public.withdraw_cloud_copies(), called by the signed-in student, does all
 --    of this in ONE transaction:
 --      a. locks the student's profile row and turns cloud copies off
 --         (sync_enabled = false), and sets the durable withdrawal marker
 --         profiles.cloud_copy_withdrawn_at = now();
---      b. records the withdrawal: if the latest 'cloud-sync' decision for the
+--      b. deletes every row the student owns in the six cloud-copy tables:
+--         bookmarks, checklist_items, revision_rounds, mistakes, goals, streaks
+--         (BEFORE recording, owner decision O-4, so the counts it reports are
+--         what this call deleted);
+--      c. records the withdrawal: if the latest 'cloud-sync' decision for the
 --         current notice version is a grant, it appends a 'cloud-sync' row with
---         granted = false (method 'self'). The consent cap (section 4) never
---         refuses that row. If the insert still fails for any other reason,
---         the call goes ahead and reports "withdrawal_recorded": false; the
---         marker keeps sync blocked;
---      c. deletes every row the student owns in the six cloud-copy tables:
---         bookmarks, checklist_items, revision_rounds, mistakes, goals, streaks.
+--         granted = false (method 'self'); the trigger in section 7 then finds
+--         nothing left to delete. The consent cap (section 4) never refuses
+--         that row. If the insert still fails for any other reason, the
+--         deletion above stands and the call reports
+--         "withdrawal_recorded": false; the marker keeps sync blocked.
 --    It returns {"withdrawn": true, "withdrawal_recorded": <bool>,
 --    "deleted": {<table>: <rows>, ...}}, where withdrawal_recorded is true when
 --    the consent history now shows no current cloud-copy grant (whether the
---    app recorded the withdrawal just before, or this call appended it).
+--    withdrawal was recorded before, or this call appended it).
 --    The app calls public.begin_cloud_withdrawal() FIRST, as its own
 --    transaction: it turns sync off and sets the marker, so even if this call
 --    then fails, an old grant can't turn sync back on.
@@ -58,9 +75,10 @@
 --    Students can't choose recorded_at since 20261126100000, a separate
 --    migration.
 --
--- 5. Lock order (owner review, task 3): account deletion (purge_user_data,
---    request_account_deletion) now also locks the profile row first, like
---    uploads and withdrawals, so none of them can deadlock with another.
+-- 5. Lock order (owner review, task 3; F-01): account deletion (purge_user_data,
+--    request_account_deletion) and every consent insert (the cap, section 4)
+--    now also lock the profile row first, like uploads and withdrawals, so
+--    none of them can deadlock with another.
 --
 -- 6. Cloud generation (owner review B1): profiles.cloud_generation, a random
 --    id replaced whenever the database deletes the cloud copy outright, so a
@@ -86,7 +104,10 @@
 -- atlas_upload_lock() for authenticated only (the upload guard runs as the
 -- uploading student and calls the lock);
 -- revoked from PUBLIC and anon. Trigger functions: revoked from PUBLIC, anon
--- and authenticated (triggers don't need EXECUTE). purge_user_data and
+-- and authenticated (triggers don't need EXECUTE). The internal deletion
+-- helper atlas_delete_cloud_copy(uuid) and the trigger function
+-- atlas_cloud_withdrawal(): revoked from PUBLIC, anon, authenticated AND
+-- service_role (the server key deletes nothing directly). purge_user_data and
 -- request_account_deletion keep their existing EXECUTE grants. Nothing is
 -- granted to students beyond EXECUTE on the three functions above; they can't
 -- write either new profiles column (no column privilege).
@@ -180,13 +201,32 @@ begin
   return found;
 end $$;
 
+-- The one list of cloud-copy tables, deleted for one student; returns the rows deleted per table.
+-- Internal: called only by withdraw_cloud_copies() and the withdrawal trigger (section 7), never by a
+-- client or the server role (no EXECUTE). Its caller holds the student's profile row lock already.
+create function public.atlas_delete_cloud_copy(target uuid) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  c integer;
+  deleted jsonb := '{}'::jsonb;
+begin
+  -- Each statement takes a fresh snapshot, so it also sees uploads that committed while the caller
+  -- waited for the profile lock.
+  delete from public.bookmarks       where user_id = target; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('bookmarks', c);
+  delete from public.checklist_items where user_id = target; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('checklist_items', c);
+  delete from public.revision_rounds where user_id = target; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('revision_rounds', c);
+  delete from public.mistakes        where user_id = target; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('mistakes', c);
+  delete from public.goals           where user_id = target; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('goals', c);
+  delete from public.streaks         where user_id = target; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('streaks', c);
+  return deleted;
+end $$;
+
 create function public.withdraw_cloud_copies() returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
   recorded boolean := false;
-  c integer;
-  deleted jsonb := '{}'::jsonb;
+  deleted jsonb;
 begin
   if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
 
@@ -194,9 +234,13 @@ begin
   --    and replace the cloud generation (the deletion below leaves no tombstones).
   update public.profiles set sync_enabled = false, cloud_copy_withdrawn_at = now(), cloud_generation = gen_random_uuid() where user_id = me;
 
-  -- b. Record the withdrawal (no second row if the latest decision already is one, e.g. the app
-  --    recorded it just before this call). The cap never refuses it (section 4); any other failure
-  --    is caught, and the marker above still blocks sync.
+  -- b. Delete the cloud copy BEFORE recording (owner decision O-4): only this student's rows, only the
+  --    six tables, so the counts are what this call deleted.
+  deleted := public.atlas_delete_cloud_copy(me);
+
+  -- c. Record the withdrawal (no second row if the latest decision already is one). The cap never refuses
+  --    it (section 4); the trigger (section 7) runs again and finds nothing left. Any other failure is
+  --    caught: the deletion stands, and the marker above still blocks sync.
   if public.latest_consent('cloud-sync') then
     begin
       insert into public.consents (user_id, kind, version, granted)
@@ -207,15 +251,6 @@ begin
   end if;
   -- "withdrawal_recorded": the consent history now shows no current cloud-copy grant.
   recorded := not public.latest_consent('cloud-sync');
-
-  -- c. Delete the cloud copy: only this student's rows, only the six tables. Each statement sees uploads
-  --    that committed while (a) waited.
-  delete from public.bookmarks       where user_id = me; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('bookmarks', c);
-  delete from public.checklist_items where user_id = me; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('checklist_items', c);
-  delete from public.revision_rounds where user_id = me; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('revision_rounds', c);
-  delete from public.mistakes        where user_id = me; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('mistakes', c);
-  delete from public.goals           where user_id = me; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('goals', c);
-  delete from public.streaks         where user_id = me; get diagnostics c = row_count; deleted := deleted || jsonb_build_object('streaks', c);
 
   return jsonb_build_object('withdrawn', true, 'withdrawal_recorded', recorded, 'deleted', deleted);
 end $$;
@@ -267,12 +302,19 @@ end $$;
 -- Growth past 200 is bounded: at most daily_allowance grants a day, each
 -- genuine withdrawal needs a grant before it, and at most one first refusal
 -- per kind for the current version.
--- Concurrency: every insert first takes a per-student transaction advisory
--- lock and holds it until commit, and every count below is a fresh read
--- taken after the lock (this function is volatile), so a concurrent insert
--- for the same student waits and then sees the committed row: two inserts
--- can't both use the last allowance, or both record a "first" refusal. It is
--- the last lock taken on any path, so it can't join a deadlock cycle.
+-- Concurrency: every insert first locks the student's profile row (FOR NO
+-- KEY UPDATE; no row, no lock), then takes a per-student transaction advisory
+-- lock, and holds both until commit. Every count below is a fresh read taken
+-- after the locks (this function is volatile), so a concurrent insert for
+-- the same student waits and then sees the committed row: two inserts can't
+-- both use the last allowance, or both record a "first" refusal.
+-- Lock order (F-01): the profile row comes FIRST, as on every other path
+-- (section 5), because a recorded withdrawal goes on to update that row and
+-- delete study rows (section 7). Taking the advisory lock first would let a
+-- direct withdrawal (advisory lock, then profile) deadlock with
+-- withdraw_cloud_copies() (profile, then advisory lock). FOR NO KEY UPDATE,
+-- not FOR SHARE, so the trigger's later profile update never needs a lock
+-- upgrade (two FOR SHARE holders both upgrading would deadlock).
 create function public.atlas_consent_cap() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -283,6 +325,7 @@ declare
   total integer;
   recent integer;
 begin
+  perform 1 from public.profiles p where p.user_id = new.user_id for no key update; -- profile first (F-01)
   perform pg_advisory_xact_lock(hashtextextended('atlas-consents:' || new.user_id::text, 0));
   select c.granted into latest from public.consents c
    where c.user_id = new.user_id and c.kind = new.kind and c.version = new.version
@@ -316,12 +359,38 @@ create trigger consents_cap before insert on public.consents
 -- (Students can't choose consents.recorded_at: 20261126100000, a separate
 -- migration, so a rollback of this one can't reopen it.)
 
+-- ── 7. Recording a withdrawal deletes the cloud copy (F-01) ─────────
+-- Fires AFTER each recorded 'cloud-sync' refusal, in the inserting
+-- transaction: a row the cap skipped (a repeat, rule a) or refused fires
+-- nothing. Acts only for the CURRENT notice version (owner decision O-3: a
+-- first refusal of the current version counts too; other versions never
+-- affect sync). For the row's student (NEW.user_id, so every role is
+-- covered, not only the signed-in student): sync off, the marker set, a new
+-- cloud generation, and the six tables emptied. The profile row is already
+-- locked by the cap, so this takes no new lock before the study rows. Any
+-- error here aborts the insert itself (owner decision O-2): the withdrawal
+-- is never on record while the copy remains.
+create function public.atlas_cloud_withdrawal() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.version is distinct from (select a.value from public.app_config a where a.key = 'consent_version') then
+    return null;
+  end if;
+  update public.profiles set sync_enabled = false, cloud_copy_withdrawn_at = now(), cloud_generation = gen_random_uuid()
+   where user_id = new.user_id;
+  perform public.atlas_delete_cloud_copy(new.user_id);
+  return null;
+end $$;
+create trigger consents_cloud_withdrawal after insert on public.consents
+  for each row when (new.kind = 'cloud-sync' and not new.granted) execute function public.atlas_cloud_withdrawal();
+
 -- ── 5. One lock order: the profile row first ────────────────────────
 -- Every path that writes a student's study data or consents takes that
 -- student's profile row before anything else: uploads (FOR SHARE, the guard
 -- above), begin_cloud_withdrawal(), withdraw_cloud_copies(), enable_sync(),
--- disable_sync() (their first or only row lock is the profile UPDATE), and now
--- account deletion. Before this, purge_user_data() locked the deletion
+-- disable_sync() (their first or only row lock is the profile UPDATE), every
+-- consent insert (the cap, section 4, before its advisory lock; a recorded
+-- withdrawal then deletes study rows, section 7), and now account deletion. Before this, purge_user_data() locked the deletion
 -- request and the study rows first and the profile last, so an upload holding
 -- the profile lock while writing a row the purge had already locked could
 -- deadlock with it; request_account_deletion() locked the deletion request
@@ -386,3 +455,5 @@ grant execute on function public.atlas_upload_lock() to authenticated;
 revoke execute on function public.atlas_upload_guard() from public, anon, authenticated;
 revoke execute on function public.atlas_withdrawal_guard() from public, anon, authenticated;
 revoke execute on function public.atlas_consent_cap() from public, anon, authenticated;
+revoke execute on function public.atlas_delete_cloud_copy(uuid) from public, anon, authenticated, service_role;
+revoke execute on function public.atlas_cloud_withdrawal() from public, anon, authenticated, service_role;

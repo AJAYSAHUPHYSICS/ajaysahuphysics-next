@@ -2,7 +2,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ADAPTERS, fromQuestionRef, mistakesAdapter, toQuestionRef, type Row, type Storage } from "@/lib/sync/adapters";
-import { readMeta, syncOnce, unlinkDevice, type RemoteStore } from "@/lib/sync/engine";
+import { forgetCloudCopy, readMeta, syncOnce, unlinkDevice, type RemoteStore } from "@/lib/sync/engine";
+import { backupBeforeReplace } from "@/lib/account/reconnect";
 import { fingerprint, stableStringify, threeWayMerge } from "@/lib/sync/merge";
 import { CLOUD_SYNC_ENABLED, LOCAL_ONLY_KEYS, SYNCED_KEYS, SYNC_META_KEY } from "@/lib/sync/policy";
 import { supabaseRemote } from "@/lib/sync/supabase-remote";
@@ -311,18 +312,32 @@ describe("a cloud copy deleted outright (withdrawal, then re-consent): owner rev
     return { cloud, b, before };
   }
 
-  it("device B with an old base asks before linking again, and changes nothing until confirmed", async () => {
+  // ── Owner decision O-7 (2026-11-30): no automatic merge after a deleted copy; the student chooses. ──
+  const USE_THIS = { reconnect: { choice: "use-this-device" as const } };
+  const useCloud = (s: MemStorage) => ({ reconnect: { choice: "use-cloud-copy" as const, localSnapshot: backupBeforeReplace(s).localSnapshot } });
+  /** After a withdrawal, device A (never linked here) makes the new cloud copy: one goal. */
+  async function newCopyFromA(cloud: MemCloud) {
+    const a = new MemStorage({ "atlas:goals": { "weekly-pyq": T0 + day } });
+    expect((await run(a, cloud)).status).toBe("ok");
+    return a;
+  }
+  const untouched = (b: MemStorage, before: Map<string, string>) => expect(b.data).toEqual(before);
+
+  it("first device back (cloud empty): asks, writes nothing anywhere; confirmLink alone never uploads", async () => {
     const { cloud, b, before } = await staleDeviceB();
-    const r = await syncOnce({ storage: b, remote: cloud, userId: U1, enabled: true, now: () => T0 });
-    expect(r).toEqual({ status: "needs-link-confirmation", localRecords: expect.any(Number), reason: "cloud-copy-replaced" });
-    expect(b.data).toEqual(before);
-    expect(cloud.tables.size).toBe(0);
+    for (const extra of [{ confirmLink: false }, { confirmLink: true }]) {
+      const r = await syncOnce({ storage: b, remote: cloud, userId: U1, enabled: true, now: () => T0, ...extra });
+      expect(r).toEqual({ status: "needs-reconnect-choice", cloud: "empty", localRecords: expect.any(Number) });
+      untouched(b, before);
+      expect(cloud.pushes).toBe(6); // only device B's first sync, before the withdrawal
+      expect(cloud.tables.size).toBe(0);
+    }
   });
 
-  it("confirmed: keeps EVERY local record (byte-identical) and re-uploads it", async () => {
+  it("first device, 'Use this device's progress as the new cloud copy': uploads it as-is; local stores byte-identical", async () => {
     const { cloud, b, before } = await staleDeviceB();
-    const r = await run(b, cloud);
-    expect(r).toMatchObject({ status: "ok", deletedRemote: 0, changedLocal: 0 });
+    const r = await run(b, cloud, U1, USE_THIS);
+    expect(r).toMatchObject({ status: "ok", deletedRemote: 0, changedLocal: 0, conflicts: 0 });
     for (const k of SYNCED) expect(b.data.get(k), k).toBe(before.get(k));
     expect(cloud.live("bookmarks")).toHaveLength(1);
     expect(cloud.live("checklist_items")).toHaveLength(2);
@@ -333,24 +348,134 @@ describe("a cloud copy deleted outright (withdrawal, then re-consent): owner rev
     expect(readMeta(b)?.cloudGeneration).toBe("gen-2");
   });
 
-  it("when another device re-uploaded first, B keeps its own records and combines with the new copy", async () => {
+  it("first device, 'Keep cloud sync off on this device': nothing is called, and every later pass asks again (no merge, ever)", async () => {
     const { cloud, b, before } = await staleDeviceB();
-    const a = new MemStorage({ "atlas:goals": { "weekly-pyq": T0 + day } }); // device A, after re-consent
-    expect((await run(a, cloud)).status).toBe("ok");
-    expect((await run(b, cloud)).status).toBe("ok");
-    expect(b.json("atlas:bookmarks")).toEqual(JSON.parse(before.get("atlas:bookmarks")!));
-    expect(b.json("atlas:mistakes")).toEqual(JSON.parse(before.get("atlas:mistakes")!));
-    expect(b.json("atlas:goals")).toEqual({ "daily-dpp": T0, "weekly-pyq": T0 + day });
-    expect(cloud.live("goals")).toHaveLength(2);
+    expect((await run(b, cloud)).status).toBe("needs-reconnect-choice"); // the student chose "keep": nothing more is called
+    await newCopyFromA(cloud); // later, another device makes a new copy
+    for (let i = 0; i < 2; i++) expect(await run(b, cloud)).toMatchObject({ status: "needs-reconnect-choice", cloud: "exists" });
+    untouched(b, before);
+    expect(cloud.live("goals").map((g) => g.goal_type)).toEqual(["weekly-pyq"]); // nothing of B's was uploaded
   });
 
-  it("a sync record written before generations existed is treated as another generation", async () => {
+  it("'use this device' only into a copy that is STILL empty: another device uploading first means asking again, nothing pushed", async () => {
+    const { cloud, b, before } = await staleDeviceB();
+    let raced = false;
+    cloud.afterPull = (t) => {
+      if (t === "streaks" && !raced) { // after B's first read of the empty copy, another device uploads
+        raced = true;
+        cloud.tables.set("goals", new Map([["weekly-pyq", { goal_type: "weekly-pyq", activated_at: new Date(T0).toISOString(), deleted_at: null }]]));
+      }
+    };
+    const pushes = cloud.pushes;
+    expect(await run(b, cloud, U1, USE_THIS)).toEqual({ status: "needs-reconnect-choice", cloud: "exists", localRecords: expect.any(Number), cloudRecords: 1 });
+    expect(cloud.pushes).toBe(pushes);
+    untouched(b, before);
+  });
+
+  it("an answer that no longer fits is never acted on: 'use this device' with a copy present, 'use the cloud copy' with none", async () => {
+    const { cloud, b, before } = await staleDeviceB();
+    expect(await run(b, cloud, U1, useCloud(b))).toMatchObject({ status: "needs-reconnect-choice", cloud: "empty" }); // never empties the device
+    untouched(b, before);
+    await newCopyFromA(cloud);
+    const pushes = cloud.pushes;
+    expect(await run(b, cloud, U1, USE_THIS)).toMatchObject({ status: "needs-reconnect-choice", cloud: "exists" });
+    expect(cloud.pushes).toBe(pushes);
+    untouched(b, before);
+  });
+
+  it("second device (a new copy exists): asks with both counts; nothing merged, nothing written", async () => {
+    const { cloud, b, before } = await staleDeviceB();
+    await newCopyFromA(cloud);
+    const pushes = cloud.pushes;
+    const r = await syncOnce({ storage: b, remote: cloud, userId: U1, enabled: true, confirmLink: true });
+    expect(r).toEqual({ status: "needs-reconnect-choice", cloud: "exists", localRecords: expect.any(Number), cloudRecords: 1 });
+    expect(cloud.pushes).toBe(pushes);
+    untouched(b, before);
+  });
+
+  it("second device, 'Replace this device's local progress with the cloud copy': the device holds exactly the cloud copy; nothing is pushed; local-only data untouched", async () => {
+    const { cloud, b, before } = await staleDeviceB();
+    await newCopyFromA(cloud);
+    const pushes = cloud.pushes;
+    const r = await run(b, cloud, U1, useCloud(b));
+    expect(r).toMatchObject({ status: "ok", pushed: 0, deletedRemote: 0 });
+    expect(cloud.pushes).toBe(pushes);
+    for (const a of ADAPTERS) {
+      const cloudLive = new Map(cloud.live(a.table).map((row) => [a.rowKey(row), a.fromRow(row)]));
+      const device = (a as (typeof ADAPTERS)[number]).read(b.data.get(a.key) ?? null) as Map<string, unknown>;
+      expect([...device.keys()].sort(), a.key).toEqual([...cloudLive.keys()].sort());
+    }
+    expect(b.data.get("atlas:study-streak")).toBe("null"); // none in the copy: the app's own empty streak
+    expect(b.json("atlas:goals")).toEqual({ "weekly-pyq": T0 + day });
+    // Entries the cloud can't hold stay on the device (here: the old-browser mistake id), as on every sync.
+    expect(b.json("atlas:mistakes").map((m: { id: string }) => m.id)).toEqual(["1763000000000-k3j2h"]);
+    for (const k of ["atlas:activity-log", "atlas:recent-searches", "atlas:reading-progress"]) expect(b.data.get(k), k).toBe(before.get(k));
+    expect(readMeta(b)?.cloudGeneration).toBe("gen-2");
+    // From now on an ordinary sync: nothing stale goes up, nothing changes.
+    expect(await run(b, cloud)).toMatchObject({ status: "ok", pushed: 0, deletedRemote: 0, changedLocal: 0 });
+    expect(cloud.pushes).toBe(pushes);
+  });
+
+  it("'replace' never overwrites progress the backup doesn't hold: a snapshot that differs, or a store changed after it, replaces nothing", async () => {
+    const { cloud, b, before } = await staleDeviceB();
+    await newCopyFromA(cloud);
+    const stale = useCloud(b);
+    b.setItem("atlas:goals", JSON.stringify({ "daily-dpp": T0, "new-after-backup": T0 + 2 * day })); // changed after the backup
+    const changed = new Map(b.data);
+    expect(await run(b, cloud, U1, stale)).toEqual({ status: "local-changed" });
+    expect(b.data).toEqual(changed);
+    // A snapshot without every synced store is not a backup of them either.
+    const partial = { reconnect: { choice: "use-cloud-copy" as const, localSnapshot: { "atlas:goals": b.data.get("atlas:goals") ?? null } } };
+    expect(await run(b, cloud, U1, partial)).toEqual({ status: "local-changed" });
+    expect(b.data).toEqual(changed);
+    expect(before.get("atlas:goals")).not.toBe(changed.get("atlas:goals"));
+  });
+
+  it("no stale record comes back: a bookmark deleted on another device before the withdrawal is never re-uploaded by an old device", async () => {
+    const { cloud, b } = await staleDeviceB(); // B still holds the bookmark
+    await newCopyFromA(cloud); // the new copy, without it
+    // "Keep this device's local progress and remain unlinked", then repeated syncs, with or without confirmLink:
+    for (const extra of [{}, { confirmLink: true }, { confirmLink: false }]) expect((await run(b, cloud, U1, extra)).status).toBe("needs-reconnect-choice");
+    expect(cloud.live("bookmarks")).toHaveLength(0);
+    // "Replace…": the bookmark leaves this device (it is in the backup), and is never uploaded.
+    await run(b, cloud, U1, useCloud(b));
+    expect(b.json("atlas:bookmarks")).toEqual([]);
+    await run(b, cloud);
+    expect(cloud.live("bookmarks")).toHaveLength(0);
+  });
+
+  it("the device that withdrew (forgetCloudCopy): keeps its account link, so it reconnects by choice, never by linking afresh", async () => {
+    const { cloud, b, before } = await staleDeviceB();
+    forgetCloudCopy(b);
+    expect(readMeta(b)).toEqual({ version: 1, accountId: U1, lastSyncedAt: T0, base: {} });
+    for (const k of SYNCED) expect(b.data.get(k), k).toBe(before.get(k));
+    expect(await run(b, cloud)).toMatchObject({ status: "needs-reconnect-choice", cloud: "empty" });
+    await newCopyFromA(cloud);
+    expect(await run(b, cloud)).toMatchObject({ status: "needs-reconnect-choice", cloud: "exists" }); // confirmLink is no merge
+    expect(cloud.live("goals")).toHaveLength(1);
+    // Never synced on this device: nothing to forget.
+    const fresh = new MemStorage();
+    forgetCloudCopy(fresh);
+    expect(fresh.data.size).toBe(0);
+  });
+
+  it("a device with nothing to lose (no local progress) simply receives the new copy", async () => {
+    const { cloud } = await staleDeviceB();
+    await newCopyFromA(cloud);
+    const empty = new MemStorage({ [SYNC_META_KEY]: JSON.stringify({ version: 1, accountId: U1, lastSyncedAt: T0, cloudGeneration: "gen-1", base: {} }) });
+    expect(await run(empty, cloud)).toMatchObject({ status: "ok", pushed: 0 });
+    expect(empty.json("atlas:goals")).toEqual({ "weekly-pyq": T0 + day });
+  });
+
+  it("a sync record written before generations existed is treated as another generation (asks, no merge)", async () => {
     const { cloud, b, before } = await staleDeviceB();
     const meta = readMeta(b)!;
     delete meta.cloudGeneration;
     b.setItem(SYNC_META_KEY, JSON.stringify(meta));
-    expect((await syncOnce({ storage: b, remote: cloud, userId: U1, enabled: true })).status).toBe("needs-link-confirmation");
-    expect((await run(b, cloud)).status).toBe("ok");
+    const withMeta = new Map(b.data);
+    expect((await run(b, cloud)).status).toBe("needs-reconnect-choice");
+    expect(b.data).toEqual(withMeta);
+    expect((await run(b, cloud, U1, USE_THIS)).status).toBe("ok");
     for (const k of SYNCED) expect(b.data.get(k), k).toBe(before.get(k));
   });
 

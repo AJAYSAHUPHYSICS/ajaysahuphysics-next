@@ -120,7 +120,8 @@ drop table if exists public.bookmarks, public.checklist_items, public.revision_r
 -- cloud_generation) and its consent-cap trigger went with the tables above;
 -- 20261126100000's column grants went with consents.
 drop function if exists public.withdraw_cloud_copies(), public.begin_cloud_withdrawal(),
-  public.atlas_upload_lock(), public.atlas_upload_guard(), public.atlas_withdrawal_guard(), public.atlas_consent_cap();
+  public.atlas_upload_lock(), public.atlas_upload_guard(), public.atlas_withdrawal_guard(), public.atlas_consent_cap(),
+  public.atlas_cloud_withdrawal(), public.atlas_delete_cloud_copy(uuid);
 
 drop function if exists public.enable_sync(), public.disable_sync(), public.export_my_data(),
   public.request_account_deletion(), public.purge_user_data(uuid), public.sync_allowed(),

@@ -192,32 +192,86 @@ describe("account page wiring", () => {
     expect(src).toMatch(/\{accountRecords \? \(\s*<section className=\{card\} aria-labelledby="acct-consent"/);
   });
 
-  it("writes profiles only from profileRow() and consents only from consentChanges()", () => {
+  /** The body of one function in the page, up to the next top-level function. */
+  const fn = (name: string) => {
+    const start = src.search(new RegExp(`\\n  (async )?function ${name}\\(`));
+    expect(start, name).toBeGreaterThan(0);
+    const next = src.slice(start + 1).search(/\n  (async )?function |\n  return \(/);
+    return src.slice(start, start + 1 + next);
+  };
+
+  it("writes profiles only from profileRow() and consents only from consentChanges(), via planConsentSave()", () => {
     expect(src).toMatch(/from\("profiles"\)\.update\(r\.row\)/);
     expect(src).toMatch(/from\("profiles"\)\.insert\(r\.row\)/);
-    expect(src).toMatch(/const rows = consentChanges\(consents, wanted\);[\s\S]*from\("consents"\)\.insert\(rows\)/);
-    expect(src.match(/from\("(profiles|consents)"\)\.(insert|update|upsert)/g)).toHaveLength(3);
+    expect(fn("saveConsents")).toMatch(/const plan = planConsentSave\(consentChanges\(consents, wanted\)\);/);
+    expect(fn("saveConsents")).toMatch(/from\("consents"\)\.insert\(plan\.rows\)/);
+    expect(fn("confirmWithdrawal")).toMatch(/client\.from\("consents"\)\.insert\(pending\.otherRows\)/);
+    expect(src.match(/from\("(profiles|consents)"\)\.(insert|update|upsert)/g)).toHaveLength(4);
   });
 
   it("students can turn cloud copies off; withdrawing the cloud-copy consent turns them off AND deletes the cloud copy (decision J)", () => {
     expect(src.match(/rpc\("disable_sync"\)/g)?.length).toBe(1); // "Turn off cloud copies" keeps the copy
     expect(src).toMatch(/onClick=\{disableSync\}>Turn off cloud copies</);
-    // A withdrawal is detected only when a granted cloud-copy consent is withdrawn. withdrawCloudCopy() then runs
-    // begin_cloud_withdrawal() BEFORE it records the rows (it is handed the insert), then deletes the copy.
-    // Without a withdrawal, the rows are inserted directly.
-    expect(src).toMatch(/const withdrawing = consents\["cloud-sync"\] === true && rows\.some\(\(r\) => r\.kind === "cloud-sync" && !r\.granted\);/);
-    expect(src).toMatch(/const insert = \(\) => client\.from\("consents"\)\.insert\(rows\);\s*const withdrawal = withdrawing \? await withdrawCloudCopy\(supabase, window\.localStorage, insert\) : null;\s*const error = withdrawal \? withdrawal\.recordError : \(await insert\(\)\)\.error;/);
-    expect(src.slice(src.indexOf("async function saveConsents"), src.indexOf("async function deleteCloudCopy")).match(/insert\(\)/g)).toHaveLength(1); // never twice
-    // The notice comes only from withdrawalNotice(), which claims deletion only on the server's confirmation.
-    expect(src).toMatch(/setNotice\(withdrawalNotice\(withdrawal\)/);
-    expect(src).toMatch(/setNotice\(withdrawalNotice\(r\)\)/);
+    // After confirmation: begin_cloud_withdrawal(), withdraw_cloud_copies(), then the other choices (withdrawCloudCopy).
+    expect(fn("confirmWithdrawal")).toMatch(/const r = await withdrawCloudCopy\(supabase, window\.localStorage, others\);/);
+    // The notice comes only from withdrawalSaveNotice(), which claims deletion only on the server's confirmation.
+    expect(fn("confirmWithdrawal")).toMatch(/setNotice\(withdrawalSaveNotice\(r\)\);/);
     // A retry is always offered after an unconfirmed deletion, and whenever the latest decision is a withdrawal.
-    expect(src).toMatch(/setRetryWithdrawal\(withdrawalOutcome\(withdrawal\) === "deletion-failed-retry"\)/);
-    expect(src).toMatch(/setRetryWithdrawal\(withdrawalOutcome\(r\) === "deletion-failed-retry"\)/);
+    expect(fn("confirmWithdrawal")).toMatch(/setRetryWithdrawal\(withdrawalOutcome\(r\) === "deletion-failed-retry"\)/);
     expect(src).toMatch(/\{consents\["cloud-sync"\] === false \|\| retryWithdrawal \? \(\s*<button[^>]*onClick=\{deleteCloudCopy\}>Delete my cloud copy<\/button>/);
     // Never the browser's progress: no device-data removal anywhere in the withdrawal path.
     const withdrawalCode = src.slice(src.indexOf("async function saveConsents"), src.indexOf("async function disableSync"));
     expect(withdrawalCode).not.toMatch(/removeDeviceData|localStorage\.(removeItem|clear|setItem)/);
+  });
+
+  it("O-6: a save that would record a cloud-copy refusal sends nothing until confirmed; 'Keep my cloud copy' cancels the whole save", () => {
+    const save = fn("saveConsents");
+    const gate = save.indexOf('if (plan.kind === "confirm-withdrawal") return setPendingWithdrawal({ otherRows: plan.otherRows });');
+    expect(gate).toBeGreaterThan(0);
+    expect(gate, "the confirmation gate comes before any request").toBeLessThan(save.search(/await /));
+    // "Delete my cloud copy" (the retry) asks the same question; neither it nor "Keep" sends anything.
+    expect(fn("deleteCloudCopy")).toMatch(/setPendingWithdrawal\(\{ otherRows: \[\] \}\);/);
+    for (const name of ["deleteCloudCopy", "keepCloudCopy"]) expect(fn(name), name).not.toMatch(/await|supabase|insert|rpc|withdrawCloudCopy/);
+    expect(fn("keepCloudCopy")).toMatch(/setPendingWithdrawal\(null\);\s*setNotice\(WITHDRAW_CANCELLED_NOTICE\);/);
+    // The confirmation: the approved texts, both choices, the safe one focused when it opens.
+    expect(src).toMatch(/role="alertdialog" aria-labelledby="withdraw-title" aria-describedby="withdraw-body"/);
+    expect(src).toMatch(/<h3 id="withdraw-title"[^>]*>\{WITHDRAW_CONFIRM\.title\}<\/h3>/);
+    expect(src).toMatch(/<p id="withdraw-body"[^>]*>\{WITHDRAW_CONFIRM\.body\}<\/p>/);
+    expect(src).toMatch(/onClick=\{confirmWithdrawal\}>\{WITHDRAW_CONFIRM\.confirm\}</);
+    expect(src).toMatch(/ref=\{keepCopyRef\}[^>]*onClick=\{keepCloudCopy\}>\{WITHDRAW_CONFIRM\.cancel\}</);
+    expect(src).toMatch(/if \(pendingWithdrawal\) keepCopyRef\.current\?\.focus\(\);/);
+    // While it is open the choices can't change and nothing else can be saved.
+    expect(src).toMatch(/checked=\{wanted\[k\]\} disabled=\{pendingWithdrawal !== null\}/);
+    expect(src).toMatch(/disabled=\{busy \|\| pendingWithdrawal !== null\} onClick=\{saveConsents\}/);
+    // confirmWithdrawal() is reachable only from the confirmation's own button.
+    expect(src.match(/onClick=\{confirmWithdrawal\}/g)).toHaveLength(1);
+    expect(src.match(/(?<!function )confirmWithdrawal\(\)/g)).toBeNull(); // never called from code, only by that button
+  });
+
+  it("O-7: an old device reconnects only by an explicit, confirmed choice; 'keep' calls nothing", () => {
+    expect(fn("runSync")).toMatch(/setReconnect\(r\.status === "needs-reconnect-choice" \? r : null\);/);
+    // The four approved choices, two per situation.
+    expect(src).toMatch(/onClick=\{\(\) => setReconnectConfirm\("upload"\)\}>\{RECONNECT\.empty\.use\}</);
+    expect(src).toMatch(/onClick=\{keepDeviceAsIs\}>\{RECONNECT\.empty\.keep\}</);
+    expect(src).toMatch(/onClick=\{\(\) => setReconnectConfirm\("replace"\)\}>\{RECONNECT\.exists\.replace\}</);
+    expect(src).toMatch(/onClick=\{keepDeviceAsIs\}>\{RECONNECT\.exists\.keep\}</);
+    // Uploading and replacing happen only from the confirmation step's buttons.
+    expect(src.match(/choice: "use-this-device"/g)).toHaveLength(1);
+    expect(src).toMatch(/\{reconnectConfirm === "upload" \? \(\s*<button[^>]*onClick=\{\(\) => runSync\(\{ reconnect: \{ choice: "use-this-device" \} \}\)\}>\{RECONNECT\.empty\.useConfirmButton\}</);
+    expect(src.match(/onClick=\{replaceWithCloudCopy\}/g)).toHaveLength(1);
+    expect(src).toMatch(/onClick=\{replaceWithCloudCopy\}>\{RECONNECT\.exists\.replaceConfirmButton\}</);
+    // The backup is downloaded first, read with the snapshot the engine checks.
+    const replace = fn("replaceWithCloudCopy");
+    const backup = replace.indexOf("const { localSnapshot, backup, filename } = backupBeforeReplace(window.localStorage);");
+    const download = replace.indexOf("downloadJson(filename, backup);");
+    const sync = replace.indexOf('runSync({ reconnect: { choice: "use-cloud-copy", localSnapshot } })');
+    expect(backup).toBeGreaterThan(0);
+    expect(download).toBeGreaterThan(backup);
+    expect(sync).toBeGreaterThan(download);
+    // "Keep" calls nothing and changes nothing on the device.
+    expect(fn("keepDeviceAsIs")).not.toMatch(/await|runSync|syncOnce|supabase|localStorage/);
+    // The first-link button is only for a never-linked device: confirmLink is never sent with a reconnect choice.
+    expect(src).not.toMatch(/confirmLink: true, reconnect|reconnect: [^}]*confirmLink/);
   });
 
   it("distinguishes the error states, and claims success only after the server confirmed it (owner review, task 4)", () => {
@@ -226,9 +280,9 @@ describe("account page wiring", () => {
     // A consent change refused by the daily allowance gets its own message.
     expect(src).toMatch(/isConsentLimitError\(error\) \? CONSENT_LIMIT_NOTICE : "We couldn't record your choices\. Please try again\."/);
     // "Your choices are recorded." only on the branch where the insert returned no error.
-    expect(src).toMatch(/\} else if \(error\) \{[\s\S]*?\} else \{\s*setNotice\("Your choices are recorded\."\);/);
+    expect(src).toMatch(/if \(error\) \{[\s\S]*?\} else \{\s*setNotice\("Your choices are recorded\."\);/);
     // Every notice in the withdrawal and enable paths is set after its server call returned.
-    const paths: [string, string][] = [["async function saveConsents", "async function deleteCloudCopy"], ["async function deleteCloudCopy", "async function disableSync"], ["async function enableSync", "async function deleteAccount"]];
+    const paths: [string, string][] = [["async function saveConsents", "function deleteCloudCopy"], ["async function confirmWithdrawal", "async function disableSync"], ["async function enableSync", "async function deleteAccount"]];
     for (const [from, to] of paths) {
       const code = src.slice(src.indexOf(from), src.indexOf(to));
       const firstAwait = code.search(/await (supabase|withdrawCloudCopy)/);

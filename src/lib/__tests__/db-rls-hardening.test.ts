@@ -78,12 +78,17 @@ describe("H-1: the gate is re-checked on every write", () => {
     expect(await addGoal("after-restore")).toBe("");
   });
 
-  it("consent withdrawal blocks further writes until consent is given again", async () => {
+  it("consent withdrawal blocks further writes until consent is given again (and, for cloud copies, sync is turned on again)", async () => {
     await as("authenticated", S);
     await consent("cloud-sync", false);
     expect(await allowed()).toBe(false);
     expect(await addGoal("after-withdrawal")).toMatch(/row-level security/);
     await consent("cloud-sync", true);
+    // A recorded cloud-copy withdrawal deletes the copy and turns sync off in the same transaction
+    // (audit finding F-01, migration 20261127000000): the fresh consent alone restarts nothing;
+    // enable_sync() after it does.
+    expect(await allowed()).toBe(false);
+    expect(await enable()).toBe("enabled");
     expect(await allowed()).toBe(true);
     await consent("privacy", false);
     expect(await addGoal("no-privacy")).toMatch(/row-level security/);

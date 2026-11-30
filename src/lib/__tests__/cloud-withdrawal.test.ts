@@ -1,19 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { CLOUD_COPY_TABLES, CONSENT_LIMIT_NOTICE, FRESH_CONSENT_NOTICE, confirmedDeletion, isConsentLimitError, isWithdrawnError, reactivationNotice, withdrawCloudCopy, withdrawalNotice, withdrawalOutcome, type WithdrawalClient } from "@/lib/account/cloud-withdrawal";
+import {
+  CLOUD_COPY_TABLES, CONSENT_LIMIT_NOTICE, FRESH_CONSENT_NOTICE, OTHER_CHOICES_NOT_SAVED, WITHDRAW_CANCELLED_NOTICE, WITHDRAW_CONFIRM,
+  confirmedDeletion, isConsentLimitError, isWithdrawnError, planConsentSave, reactivationNotice, withdrawCloudCopy, withdrawalNotice,
+  withdrawalOutcome, withdrawalSaveNotice, type WithdrawalClient,
+} from "@/lib/account/cloud-withdrawal";
+import { CONSENT_VERSION, consentChanges } from "@/lib/account/profile-consent";
 import { ADAPTERS } from "@/lib/sync/adapters";
+import { readMeta } from "@/lib/sync/engine";
 import { SYNC_META_KEY } from "@/lib/sync/policy";
 
-// Withdrawing cloud-copy consent (decision J, option B): the client side.
-// The database side (withdraw_cloud_copies()) is in db-withdraw-cloud-copies.test.ts.
+// Withdrawing cloud-copy consent (decision J, option B; confirmation O-6 and order O-4): the client side.
+// The database side (withdraw_cloud_copies() and the withdrawal trigger) is in db-withdraw-cloud-copies.test.ts.
 
 const DELETED = { withdrawn: true, withdrawal_recorded: true, deleted: { bookmarks: 2, checklist_items: 1, revision_rounds: 0, mistakes: 3, goals: 1, streaks: 1 } };
+const META = { version: 1, accountId: "u1", lastSyncedAt: 1, cloudGeneration: "gen-1", base: { "atlas:goals": { k: "f" } } };
 
 /** A browser's storage holding progress in every study store, plus a sync record. */
 function browser() {
   const items = new Map<string, string>();
   for (const a of ADAPTERS) items.set(a.key, JSON.stringify({ marker: `progress in ${a.key}` }));
   items.set("unrelated:setting", "keep");
-  items.set(SYNC_META_KEY, JSON.stringify({ version: 1, accountId: "u1", lastSyncedAt: 1, base: { x: { k: "f" } } }));
+  items.set(SYNC_META_KEY, JSON.stringify(META));
   const before = new Map(items);
   const storage = {
     getItem: (k: string) => items.get(k) ?? null,
@@ -42,41 +49,103 @@ const studyKeysUnchanged = (b: ReturnType<typeof browser>) => {
   expect(b.items.get("unrelated:setting")).toBe("keep");
 };
 
-describe("withdrawCloudCopy", () => {
-  it("turns uploads off and sets the durable withdrawal marker first (begin_cloud_withdrawal), then asks the server to delete the copy", async () => {
-    const s = server({ withdraw_cloud_copies: { data: DELETED } });
-    await withdrawCloudCopy(s.client, browser().storage);
-    expect(s.calls).toEqual(["begin_cloud_withdrawal", "withdraw_cloud_copies"]);
+describe("O-6: nothing is sent before the student confirms", () => {
+  const rows = (current: Parameters<typeof consentChanges>[0], wanted: Parameters<typeof consentChanges>[1]) => planConsentSave(consentChanges(current, wanted));
+
+  it("the confirmation wording is exactly the owner-approved text", () => {
+    expect(WITHDRAW_CONFIRM).toEqual({
+      title: "Delete the copy stored with your account?",
+      body: "Turning off cloud-copy consent deletes any copy of your study progress stored with your account. This can't be undone. Your progress saved in this browser stays here.",
+      confirm: "Delete my cloud copy",
+      cancel: "Keep my cloud copy",
+    });
   });
 
-  it("on the server's confirmation: reports the counts, clears only this device's sync record, keeps every study store", async () => {
+  it("a save that would record a cloud-copy refusal needs confirmation; the other choices wait with it", () => {
+    expect(rows({ privacy: true, "cloud-sync": true }, { privacy: true, "cloud-sync": false })).toEqual({ kind: "confirm-withdrawal", otherRows: [] });
+    expect(rows({ privacy: false, "cloud-sync": true }, { privacy: true, "cloud-sync": false })).toEqual({
+      kind: "confirm-withdrawal",
+      otherRows: [{ kind: "privacy", version: CONSENT_VERSION, granted: true }],
+    });
+  });
+
+  it("decided from the rows, never from a cached 'was it granted?': a stale page (cached undecided) still confirms", () => {
+    // A tab loaded before another tab granted consent sends a "first refusal" that the database records as a
+    // withdrawal and that deletes the copy (O-3): never without confirmation.
+    expect(rows({ privacy: null, "cloud-sync": null }, { privacy: true, "cloud-sync": false }).kind).toBe("confirm-withdrawal");
+  });
+
+  it("no cloud-copy refusal, no confirmation: grants and the privacy acknowledgement alone are recorded directly (O-5)", () => {
+    expect(rows({ privacy: true, "cloud-sync": false }, { privacy: true, "cloud-sync": true })).toEqual({ kind: "record", rows: [{ kind: "cloud-sync", version: CONSENT_VERSION, granted: true }] });
+    expect(rows({ privacy: true, "cloud-sync": true }, { privacy: false, "cloud-sync": true })).toEqual({ kind: "record", rows: [{ kind: "privacy", version: CONSENT_VERSION, granted: false }] });
+    expect(rows({ privacy: true, "cloud-sync": true }, { privacy: true, "cloud-sync": true })).toEqual({ kind: "nothing" });
+  });
+
+  it("'Keep my cloud copy' has its own notice, which claims nothing was saved", () => {
+    expect(WITHDRAW_CANCELLED_NOTICE).toBe("No changes were saved. Your cloud-copy setting and other choices remain unchanged."); // owner-approved, 2026-11-30
+    expect(WITHDRAW_CANCELLED_NOTICE).not.toMatch(/deleted|recorded/);
+  });
+});
+
+describe("withdrawCloudCopy (after confirmation)", () => {
+  it("order: begin_cloud_withdrawal, then withdraw_cloud_copies (which deletes, then records), then the other choices", async () => {
+    const s = server({ withdraw_cloud_copies: { data: DELETED } });
+    const others = () => { s.calls.push("insert other consents"); return Promise.resolve({ error: null }); };
+    const r = await withdrawCloudCopy(s.client, browser().storage, others);
+    expect(s.calls).toEqual(["begin_cloud_withdrawal", "withdraw_cloud_copies", "insert other consents"]);
+    expect(r).toMatchObject({ status: "deleted", otherChoices: "saved" });
+  });
+
+  it("without other choices (the retry, or a refusal alone): just the two steps", async () => {
+    const s = server({ withdraw_cloud_copies: { data: DELETED } });
+    const r = await withdrawCloudCopy(s.client, browser().storage);
+    expect(s.calls).toEqual(["begin_cloud_withdrawal", "withdraw_cloud_copies"]);
+    expect(r).toEqual({ status: "deleted", deleted: DELETED.deleted, recorded: true, otherChoices: "none" });
+  });
+
+  it("on the server's confirmation: this device's sync record forgets the deleted copy but keeps the account link (O-7); every study store kept", async () => {
     const b = browser();
-    const r = await withdrawCloudCopy(server({ withdraw_cloud_copies: { data: DELETED } }).client, b.storage);
-    expect(r).toEqual({ status: "deleted", deleted: DELETED.deleted, recorded: true, recordError: null });
-    expect(b.items.has(SYNC_META_KEY)).toBe(false); // a re-enable starts fresh, not "cloud-incomplete"
+    await withdrawCloudCopy(server({ withdraw_cloud_copies: { data: DELETED } }).client, b.storage);
+    expect(readMeta(b.storage)).toEqual({ version: 1, accountId: "u1", lastSyncedAt: 1, base: {} });
     studyKeysUnchanged(b);
   });
 
-  it("if the deletion fails: no deletion is claimed, the browser is untouched (sync record included), uploads are reported off", async () => {
-    for (const failure of [{ error: { message: "boom" } }, "throw" as const]) {
+  it("if the deletion isn't confirmed: no deletion claimed, the other choices NOT sent, the browser untouched (sync record included)", async () => {
+    for (const failure of [{ error: { message: "boom" } }, "throw" as const, { data: { withdrawn: true } }]) {
       const b = browser();
-      const r = await withdrawCloudCopy(server({ withdraw_cloud_copies: failure }).client, b.storage);
-      expect(r).toEqual({ status: "uploads-off-not-deleted", recordError: null });
-      expect(b.items.get(SYNC_META_KEY)).toBe(b.before.get(SYNC_META_KEY));
-      studyKeysUnchanged(b);
+      const s = server({ withdraw_cloud_copies: failure });
+      let othersSent = false;
+      const r = await withdrawCloudCopy(s.client, b.storage, () => { othersSent = true; return Promise.resolve({ error: null }); });
+      expect(r).toEqual({ status: "uploads-off-not-deleted", otherChoices: "not-saved" });
+      expect(othersSent, "other choices were sent without a confirmed deletion").toBe(false);
+      expect(b.items).toEqual(b.before);
+      expect(withdrawalSaveNotice(r)).toMatch(/couldn't delete/);
+      expect(withdrawalSaveNotice(r)).not.toMatch(/is deleted/);
+      expect(withdrawalSaveNotice(r).endsWith(OTHER_CHOICES_NOT_SAVED)).toBe(true);
     }
   });
 
   it("if neither step is confirmed (offline): says so, and changes nothing in the browser", async () => {
     const b = browser();
     const r = await withdrawCloudCopy(server({ begin_cloud_withdrawal: "throw", withdraw_cloud_copies: "throw" }).client, b.storage);
-    expect(r).toEqual({ status: "not-confirmed", recordError: null });
+    expect(r).toEqual({ status: "not-confirmed", otherChoices: "none" });
     expect(b.items).toEqual(b.before);
   });
 
   it("the deletion alone is enough: withdraw_cloud_copies() turns sync off and sets the marker itself", async () => {
     const r = await withdrawCloudCopy(server({ begin_cloud_withdrawal: { error: { message: "x" } }, withdraw_cloud_copies: { data: DELETED } }).client, browser().storage);
     expect(r.status).toBe("deleted");
+  });
+
+  it("other choices that fail after a confirmed deletion: the deletion is still reported, and the student is told to save them again", async () => {
+    for (const fail of [() => Promise.resolve({ error: { code: "54000" } }), () => Promise.reject(new Error("offline"))]) {
+      const b = browser();
+      const r = await withdrawCloudCopy(server({ withdraw_cloud_copies: { data: DELETED } }).client, b.storage, fail);
+      expect(r).toMatchObject({ status: "deleted", otherChoices: "failed" });
+      expect(withdrawalSaveNotice(r)).toMatch(/^Cloud copies are off, and the copy stored with your account is deleted \(8 records\)\./);
+      expect(withdrawalSaveNotice(r).endsWith(OTHER_CHOICES_NOT_SAVED)).toBe(true);
+      studyKeysUnchanged(b);
+    }
   });
 
   it("anything but the documented confirmation is not a confirmation", async () => {
@@ -95,30 +164,6 @@ describe("withdrawCloudCopy", () => {
     }
   });
 
-  it("with the page's consent rows: begin_cloud_withdrawal() FIRST, then the rows, then the deletion", async () => {
-    const s = server({ withdraw_cloud_copies: { data: DELETED } });
-    const record = () => { s.calls.push("insert consents"); return Promise.resolve({ error: null }); };
-    const r = await withdrawCloudCopy(s.client, browser().storage, record);
-    expect(s.calls).toEqual(["begin_cloud_withdrawal", "insert consents", "withdraw_cloud_copies"]);
-    expect(r).toMatchObject({ status: "deleted", recordError: null });
-  });
-
-  it("the rows are still recorded if step 1 failed, and the deletion still runs if recording failed", async () => {
-    for (const recordFails of ["error", "throw"] as const) {
-      const s = server({ begin_cloud_withdrawal: "throw", withdraw_cloud_copies: { data: DELETED } });
-      const record = () => {
-        s.calls.push("insert consents");
-        return recordFails === "throw" ? Promise.reject(new Error("offline")) : Promise.resolve({ error: { code: "54000" } });
-      };
-      const b = browser();
-      const r = await withdrawCloudCopy(s.client, b.storage, record);
-      expect(s.calls).toEqual(["begin_cloud_withdrawal", "insert consents", "withdraw_cloud_copies"]);
-      expect(r.status).toBe("deleted");
-      expect(r.recordError).toBeTruthy();
-      studyKeysUnchanged(b);
-    }
-  });
-
   it("covers exactly the six cloud-copy tables", () => {
     expect([...CLOUD_COPY_TABLES]).toEqual(["bookmarks", "checklist_items", "revision_rounds", "mistakes", "goals", "streaks"]);
   });
@@ -131,6 +176,7 @@ describe("withdrawalNotice", () => {
     );
     const one = { bookmarks: 1, checklist_items: 0, revision_rounds: 0, mistakes: 0, goals: 0, streaks: 0 };
     expect(withdrawalNotice({ status: "deleted", deleted: one, recorded: true })).toContain("(1 record)");
+    expect(withdrawalSaveNotice({ status: "deleted", deleted: one, recorded: true, otherChoices: "saved" })).toBe(withdrawalNotice({ status: "deleted", deleted: one, recorded: true }));
   });
 
   it("when the withdrawal couldn't be added to the consent history, says so", () => {
