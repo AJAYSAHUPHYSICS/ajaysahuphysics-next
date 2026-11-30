@@ -10,7 +10,11 @@ const ROOT = path.resolve(__dirname, "..", "..", "..");
 const read = (...p: string[]) => readFileSync(path.join(ROOT, ...p), "utf8");
 const FILE = "20261126100000_consent_recorded_at_server_only.sql";
 const WITHDRAW = "20261127000000_withdraw_cloud_copies.sql";
-const files = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort();
+// This suite exercises migrations 8 and 9 and their rollbacks, so it applies the migrations through
+// migration 9 (20261127000000). Migration 10 (20261130120000_seed_cloud_copy.sql) touches no consent object;
+// the full newest-first rollback procedure, including it, is tested in db-rollback.test.ts.
+const THROUGH_MIGRATION_9 = (f: string) => f.slice(0, 14) <= "20261127000000";
+const files = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).filter(THROUGH_MIGRATION_9).sort();
 const S = "00000000-0000-4000-8000-0000000000f1";
 
 let db: PGlite;

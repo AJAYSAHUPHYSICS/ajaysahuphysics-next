@@ -18,7 +18,12 @@ const FIX_INDEX_AFTER = 6;
 // Added after AGE; independent of this gate (owner decision J, 2026-11-27).
 const CONSENT_TS = "20261126100000_consent_recorded_at_server_only.sql";
 const WITHDRAW = "20261127000000_withdraw_cloud_copies.sql";
-const files = readdirSync(DIR).filter((f) => f.endsWith(".sql")).sort();
+// Direct student writes to the cloud tables exist only up to migration 9 (20261127000000). Migration 10
+// (20261130120000_seed_cloud_copy.sql) revokes them and routes every write through seed_cloud_copy() and
+// push_cloud_rows(). This suite verifies the direct-write defences, which stay in place as defence in depth,
+// so it applies the migrations through migration 9; db-seed-cloud-copy.test.ts covers migration 10.
+const THROUGH_MIGRATION_9 = (f: string) => f.slice(0, 14) <= "20261127000000";
+const files = readdirSync(DIR).filter((f) => f.endsWith(".sql")).filter(THROUGH_MIGRATION_9).sort();
 const read = (...p: string[]) => readFileSync(path.join(ROOT, ...p), "utf8");
 const STUDY = ["bookmarks", "checklist_items", "revision_rounds", "mistakes", "goals", "streaks"] as const;
 

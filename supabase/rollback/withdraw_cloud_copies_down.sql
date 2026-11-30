@@ -43,16 +43,24 @@
 --     detects it and aborts one; a retry succeeds).
 --
 -- Deploy an app version without the withdrawal flow first, or together with it.
--- Step 1 of the full rollback procedure (student_accounts_down.sql): this is
--- the newest migration, so roll it back FIRST. The older rollbacks
+-- Step 2 of the full rollback procedure (student_accounts_down.sql). It
+-- refuses to run while 20261130120000 is applied (newest first): roll that
+-- back first with seed_cloud_copy_down.sql. The older rollbacks
 -- (consent_recorded_at_server_only_down.sql, remove_age_restrictions_down.sql,
--- verified_email_down.sql) refuse to run while it is still applied.
+-- verified_email_down.sql) refuse to run while this migration is still applied.
 --
 -- Afterwards, remove the migration's row from the CLI history:
 --   delete from supabase_migrations.schema_migrations where version = '20261127000000';
 -- Tested in src/lib/__tests__/db-withdraw-cloud-copies.test.ts.
 -- ═══════════════════════════════════════════════════════════════════
 begin;
+
+do $$
+begin
+  if to_regprocedure('public.seed_cloud_copy(uuid, uuid, jsonb)') is not null then
+    raise exception 'Roll back 20261130120000 first: run supabase/rollback/seed_cloud_copy_down.sql, then this script.';
+  end if;
+end $$;
 
 do $$
 declare t text;

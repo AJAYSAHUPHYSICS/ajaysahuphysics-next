@@ -30,7 +30,12 @@ const LOCAL = LOCAL_URL.test(URL_ENV);
 const REQUIRED = process.env.ATLAS_REQUIRE_PG === "1";
 const ROOT = path.resolve(__dirname, "..", "..", "..");
 const read = (...p: string[]) => readFileSync(path.join(ROOT, ...p), "utf8");
-const files = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort();
+// Direct student writes to the cloud tables exist only up to migration 9 (20261127000000). Migration 10
+// (20261130120000_seed_cloud_copy.sql) revokes them and routes every write through seed_cloud_copy() and
+// push_cloud_rows(). These two-session scenarios exercise migration 9's direct-write path, so they apply the
+// migrations through migration 9. Real-PostgreSQL scenarios for migration 10 belong to Stage 4C.
+const THROUGH_MIGRATION_9 = (f: string) => f.slice(0, 14) <= "20261127000000";
+const files = readdirSync(path.join(ROOT, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).filter(THROUGH_MIGRATION_9).sort();
 
 type Result = { rows: Record<string, unknown>[]; rowCount?: number | null };
 type Client = { connect(): Promise<void>; end(): Promise<void>; query(sql: string, params?: unknown[]): Promise<Result> };
