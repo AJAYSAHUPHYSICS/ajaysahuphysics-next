@@ -1,15 +1,23 @@
 name: DB concurrency
 
-# Real two-session PostgreSQL tests for the decision J migrations
-# (src/lib/__tests__/db-withdraw-concurrency.test.ts): uploads, withdrawals,
-# account deletion and the consent allowance racing each other. PGlite has one
-# session, so these need a real server: a DISPOSABLE PostgreSQL 17 service
-# container that exists only for this job and is discarded with it.
+# Real multi-session PostgreSQL tests for the decision J migrations. Two suites:
+#   * src/lib/__tests__/db-withdraw-concurrency.test.ts: migrations 1-9, the F-01
+#     scenarios (uploads, withdrawals, account deletion and the consent allowance
+#     racing each other);
+#   * src/lib/__tests__/db-seed-concurrency.test.ts: migrations 1-10, the same
+#     F-01 scenarios through migration 10's seed_cloud_copy() and
+#     push_cloud_rows(), plus the seeding races (Stage 4C).
+# PGlite has one session, so these need a real server: DISPOSABLE PostgreSQL 17
+# service containers that exist only for this job and are discarded with it.
+# Each suite gets its OWN container: the test auth shim creates the cluster-wide
+# roles anon, authenticated and service_role, so two suites can't share a cluster.
 #
 # Not a required check (owner decision, 2026-11-28). Read-only permissions, no
-# repository secrets, never deploys, never contacts Supabase: the test refuses
+# repository secrets, never deploys, never contacts Supabase: each test refuses
 # any ATLAS_TEST_PG_URL that isn't on localhost or 127.0.0.1, and
 # ATLAS_REQUIRE_PG makes it fail (instead of skipping) if the database isn't set.
+# Either suite failing fails the job; the second suite runs even if the first
+# failed, so both results are always visible.
 
 on:
   pull_request:
@@ -28,8 +36,9 @@ jobs:
   db-concurrency:
     name: db-concurrency
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     services:
+      # Migration 9 suite (db-withdraw-concurrency.test.ts).
       postgres:
         image: postgres:17
         env:
@@ -42,8 +51,21 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
+      # Migration 10 suite (db-seed-concurrency.test.ts): a separate cluster.
+      postgres_seed:
+        image: postgres:17
+        env:
+          # The password of a throwaway container on the runner, not a secret.
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     env:
-      ATLAS_TEST_PG_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+      # Each suite's step sets ATLAS_TEST_PG_URL to its own container.
       ATLAS_REQUIRE_PG: "1"
     steps:
       - name: Checkout
@@ -58,5 +80,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Real two-session concurrency tests
+      - name: Migration 9 F-01 concurrency (db-withdraw-concurrency.test.ts, PostgreSQL 17 on port 5432)
+        env:
+          ATLAS_TEST_PG_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
         run: npx vitest run src/lib/__tests__/db-withdraw-concurrency.test.ts
+
+      - name: Migration 10 seed concurrency (db-seed-concurrency.test.ts, PostgreSQL 17 on port 5433)
+        # Runs even if the first suite failed, so both results are visible; either failure fails the job.
+        if: ${{ !cancelled() }}
+        env:
+          ATLAS_TEST_PG_URL: postgres://postgres:postgres@127.0.0.1:5433/postgres
+        run: npx vitest run src/lib/__tests__/db-seed-concurrency.test.ts
