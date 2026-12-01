@@ -12,6 +12,11 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // ─────────────────────────────────────────────────────────────────
 
 const ROOT = path.resolve(__dirname, "..", "..", "..");
+// Direct student writes to the cloud tables exist only up to migration 9 (20261127000000). Migration 10
+// (20261130120000_seed_cloud_copy.sql) revokes them and routes every write through seed_cloud_copy() and
+// push_cloud_rows(). This suite verifies the direct-write defences, which stay in place as defence in depth,
+// so it applies the migrations through migration 9; db-seed-cloud-copy.test.ts covers migration 10.
+const THROUGH_MIGRATION_9 = (f: string) => f.slice(0, 14) <= "20261127000000";
 const A = "00000000-0000-4000-8000-00000000000a";
 const B = "00000000-0000-4000-8000-00000000000b";
 const MID = "11111111-1111-4111-8111-111111111111";
@@ -43,7 +48,7 @@ async function consentAll(version = "2026-11-draft") {
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(readFileSync(path.join(ROOT, "supabase", "tests", "supabase-auth-shim.sql"), "utf8"));
-  for (const f of readdirSync(path.join(ROOT, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).sort()) {
+  for (const f of readdirSync(path.join(ROOT, "supabase", "migrations")).filter((f) => f.endsWith(".sql")).filter(THROUGH_MIGRATION_9).sort()) {
     await db.exec(readFileSync(path.join(ROOT, "supabase", "migrations", f), "utf8"));
   }
   await db.query("insert into auth.users (id, email) values ($1, 'a@example.test'), ($2, 'b@example.test')", [A, B]);

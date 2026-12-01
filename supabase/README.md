@@ -6,34 +6,50 @@
 | Path | What |
 |---|---|
 | `migrations/20261120000000_student_accounts.sql` | Profiles, append-only consents, study tables (bookmarks, checklist items, revision rounds, mistakes, goals, streaks), deletion requests and a PII-free deletion log. Row Level Security on every table; database-side consent gate; per-student row limits; export and deletion functions. |
-| `migrations/20261121000000_service_role_grants.sql` | Least privilege for the server role: SELECT on the Atlas tables, UPDATE of `app_config.value`, INSERT into `consents` (the verified parental-consent process). No table is created. |
+| `migrations/20261121000000_service_role_grants.sql` | Least privilege for the server role: SELECT on the Atlas tables, UPDATE of `app_config.value`, INSERT into `consents` (granted for a planned verified parental-consent process; since `20261126000000` constraint `consents_no_parental` refuses any `parental` consent or `parent-verified` method from every role, this one included, and no such process exists). No table is created. |
 | `migrations/20261122000000_account_deletion_gate.sql` | The server-side deletion gate: `app_config` key `account_deletion_enabled`, created `'false'`; `account_deletion_enabled()`, true only for exactly `'true'` (a missing row or any other value is off); `request_account_deletion()` replaced so it refuses with `deletion-disabled` while the gate is off. |
 | `migrations/20261122010000_deletion_rate_limit.sql` | Per-user deletion rate limits: the `deletion_rate` table (RLS on, no client access, server role read-only) and `deletion_rate_wait()` (server role only); `request_account_deletion()` replaced again, adding 5 calls per hour after the sign-in and gate checks. |
 | `migrations/20261123000000_deletion_log_sequence_privilege.sql` | Least privilege (T-14): removes every client privilege on `deletion_log_id_seq`. The blanket sequence grant in the first migration had given `authenticated` `USAGE` on it. **Applied to staging on 2026-11-23** (owner decision F); not applied in production |
 | `config.toml` | Only the `delete-account` function's `verify_jwt = false` pin. Never run `supabase config push` with it. |
 | `migrations/20261124000000_require_verified_email_for_sync.sql` | Cloud copies need a verified email address (owner decisions, 2026-11-23). An unverified account can neither **read** nor **write** its cloud-sync rows: the six study tables' SELECT policies require `email_verified()`, and their INSERT and UPDATE policies call `sync_allowed()`, which requires it. `enable_sync()` returns `email-not-verified`. Export and account deletion stay available. **Limitation:** existing Auth accounts are trusted as Supabase records them, and while "Confirm email" is off Supabase confirms new users automatically. So production "Confirm email" must be on before this is relied on. **Applied to staging on 2026-11-27**; not applied in production |
-| `migrations/20261126000000_remove_age_restrictions.sql` | **No age limit** (owner decision, 2026-11-26). `sync_allowed()` and `enable_sync()` lose every age rule: a profile, no pending deletion, a verified email, the current `privacy` and `cloud-sync` consents and the launch switch are all a student needs, at any age. The `terms` consent is no longer required (no Terms of Use document exists yet). `atlas_protect_profile()` no longer switches sync off for an age band; `parental_consent_verified()` is dropped; constraint `consents_no_parental` refuses any new `parental` consent or `parent-verified` method, from any role. `age_band` and `minor_sync_permitted` stay but nothing reads them. A product decision, not a statement of legal compliance. **Applied to staging on 2026-11-27**; not applied in production |
-| `rollback/verified_email_down.sql` | Non-destructive rollback of `20261124000000` only (restores both functions, drops `email_verified()`; tested in PGlite). Refuses to run while `20261126000000` is applied |
-| `rollback/remove_age_restrictions_down.sql` | Non-destructive rollback of `20261126000000` only: restores the four functions exactly as `20261124000000` left them and drops `consents_no_parental` (tested in PGlite). Run it **before** `verified_email_down.sql` |
-| `rollback/student_accounts_down.sql` | **Destructive** rollback of all seven migrations (owner approval only; tested in PGlite). |
+| `migrations/20261126000000_remove_age_restrictions.sql` | **No age limit** (owner decision, 2026-11-26). `sync_allowed()` and `enable_sync()` lose every age rule: a profile, no pending deletion, a verified email, the current `privacy` and `cloud-sync` consents and the launch switch are all a student needs, at any age. The `terms` consent is no longer required (no Terms of Use document exists yet). `atlas_protect_profile()` no longer switches sync off for an age band; `parental_consent_verified()` is dropped; constraint `consents_no_parental` refuses any new `parental` consent or `parent-verified` method, from any role. `age_band` and `minor_sync_permitted` stay, but no access rule or sync check uses either (the staging scripts still require `minor_sync_permitted` to be `'false'`). A product decision, not a statement of legal compliance. **Applied to staging on 2026-11-27**; not applied in production |
+| `migrations/20261126100000_consent_recorded_at_server_only.sql` | Students can no longer set `consents.recorded_at` (or `id`): they insert only `user_id, kind, version, granted, method`, the server role's columns. A narrowing only; existing rows are untouched. **Not applied anywhere** |
+| `migrations/20261127000000_withdraw_cloud_copies.sql` | Decision J: withdrawing cloud-copy consent deletes the six cloud tables' rows. The fail-closed withdrawal marker; the upload guard (profile row locked FOR SHARE); the consent cap (a current-version first refusal and a genuine withdrawal are always recorded; repeats are skipped; past 200 rows, fresh grants are limited to 20 genuine changes per rolling 24 hours); profile-first lock order for account deletion; `profiles.cloud_generation`. F-01 (2026-11-30): **recording** a cloud-copy refusal for the current notice version, by any role and any route, deletes the cloud copy in the same transaction (trigger `consents_cloud_withdrawal`); if the deletion fails, the refusal isn't recorded. `withdraw_cloud_copies()` deletes before it records. **Not applied anywhere** |
+| `migrations/20261130120000_seed_cloud_copy.sql` | Atomic cloud seeding and function-only cloud writes (owner decisions D1, D3a, D4, D5a, D8). `profiles.cloud_seeded_at` and `cloud_seed_id` (students read, never write). `seed_cloud_copy(expected_generation, seed_id, cloud_copy)` creates the whole cloud copy in one transaction, or nothing, so exactly one device can create it; a retry with the same `seed_id` is recognised. `push_cloud_rows(expected_generation, cloud_table, cloud_rows)` is the only ordinary write and is refused for a stale generation. Both lock the profile row first and check `sync_allowed()`. Payloads over 1 MB are refused (`payload-too-large`, provisional). Students lose INSERT and UPDATE on the six cloud tables (SELECT stays). Withdrawal clears the seed state. **Not applied anywhere. The current app doesn't call these functions (Stage 4D, not started): don't apply this migration to staging or production until Stage 4D is ready** (see "Migration 10 and Stage 4D" below) |
+| `rollback/seed_cloud_copy_down.sql` | Rollback of `20261130120000` only (**step 1** of the full procedure). Restores migration 9's function bodies exactly, gives students back INSERT and UPDATE on the six cloud tables, drops the two seed columns; keeps cloud copies, profiles and consents. **Refuses while cloud sync is switched on** (`adult_sync_permitted = 'true'`) and while a newer migration is recorded; **cloud sync must stay off after it** (decision D8) |
+| `rollback/withdraw_cloud_copies_down.sql` | Rollback of `20261127000000` only (**step 2**): restores the flat 200-row cap and the earlier `purge_user_data()` and `request_account_deletion()`; changes no consent row; doesn't touch `20261126100000`. **Refuses while `20261130120000` is applied** |
+| `rollback/consent_recorded_at_server_only_down.sql` | Rollback of `20261126100000` only (**step 3**): gives students back INSERT on every consents column. Refuses while `20261127000000` is applied |
+| `rollback/remove_age_restrictions_down.sql` | Non-destructive rollback of `20261126000000` only (**step 4**): restores the four functions exactly as `20261124000000` left them and drops `consents_no_parental` (tested in PGlite). Refuses while `20261126100000` or `20261127000000` is applied. Run it **before** `verified_email_down.sql` |
+| `rollback/verified_email_down.sql` | Non-destructive rollback of `20261124000000` only (**step 5**; restores both functions, drops `email_verified()`; tested in PGlite). Refuses to run while `20261126000000` is applied |
+| `rollback/student_accounts_down.sql` | **Destructive** rollback of all ten migrations (**rollback step 6**; owner approval only; tested in PGlite). Its header gives the full procedure, newest first: steps 1–5 are the five individual rollbacks above (each refuses while a newer migration is applied), step 6 is this file. It is also safe on its own, and its history cleanup covers all ten. `db-rollback.test.ts` checks that every migration file is covered and runs both paths. |
 | `functions/delete-account/` | Edge Function that deletes a student's account after they request it (service-role key stays in Supabase secrets). `handler.ts` is the tested core. |
 | `tests/supabase-auth-shim.sql` | **Test-only** stand-in for Supabase's `auth` schema and roles, so the migration can be tested in PGlite. Never apply it to a real project. |
 | `rollback/export_before_rollback.sql` | **Read-only** export of pending deletion requests and the deletion log, to run **before** any rollback (T-18). The rollback refuses to run while either table has rows unless it starts with the export's `ack` (`set atlas.rollback_exported = '<ack>';`). The ack is `v2:<pending>/<logged>:<sha256>`, a hash of every field of every exported row, so it must match the current **content**, not just the counts. The rollback locks both tables and recomputes it before any drop (`db-rollback-guard.test.ts`). The output holds user ids: store it privately and encrypted. |
 
 ## Safety switches (all off)
-- `app_config.adult_sync_permitted` is **the cloud-sync launch switch for every student** (its name is historical; there is no age limit since `20261126000000`). It stays `'false'` until the owner authorises activation (decision L), as its own production step. `app_config.minor_sync_permitted` is inert (nothing reads it) and stays `'false'`. Only the service role can change them.
+- `app_config.adult_sync_permitted` is **the cloud-sync launch switch for every student** (its name is historical; there is no age limit since `20261126000000`). It stays `'false'` until the owner authorises activation (decision L), as its own production step. `app_config.minor_sync_permitted` is inert in the database: no function reads it since `20261126000000` (rollback steps 4 and 5 would restore functions that do). It stays `'false'`. The staging release and verified-email checks stop before changing anything unless it is `'false'`, and the deletion-gate check fails its start and end checks if it isn't. Only the service role can change them.
 - `app_config.account_deletion_enabled` (the deletion gate) stays `'false'` until the staged verification in `docs/PHASE_2_RELEASE.md` section 9, C.3 and the owner's explicit approval. Only staging's `test:staging:deletion-gate` opens it, on staging only and for that run, and it always closes it again. Opening it never enables sync.
 - Students can't change any of these switches. A signed-in student's attempt to update `app_config` is **deliberately denied**: there is no client policy or grant, and `test:staging:release` checks this every run.
-- `CLOUD_SYNC_ENABLED` in `src/lib/sync/policy.ts` is `false`, so the site never sends study data.
+- `CLOUD_SYNC_ENABLED` in `src/lib/sync/policy.ts` is `false`, so the site never sends study data. `ACCOUNTS_UI_ENABLED` in `src/lib/auth/accounts-ui.ts` is `false`, so login is hidden. **Both must stay `false`**, and `adult_sync_permitted` `'false'`, until the owner authorises activation.
+
+### Migration 10 and Stage 4D
+- The sync engine still writes with direct upserts (`src/lib/sync/supabase-remote.ts`). Migration `20261130120000` revokes exactly those writes, and no app code calls `seed_cloud_copy()` or `push_cloud_rows()` yet. That client change is **Stage 4D, not started**.
+- So: **don't apply `20261130120000` to staging or production until Stage 4D is implemented and ready**, and never switch cloud sync on with only one of the two in place. With migration 10 and the current app, every upload is refused (42501): it fails closed, nothing is corrupted, but sync can't work. With Stage 4D and no migration 10, the functions don't exist.
+- Migrations 8 and 9 don't depend on Stage 4D.
 - There is no age-based rule and no parental-consent requirement (since `20261126000000`). No role can record a `parental` consent or use the `parent-verified` method.
 
 ## Tests (no Docker needed)
-`npx vitest run src/lib/__tests__/db-rls.test.ts` applies all seven migrations, in order, to an in-process Postgres (PGlite) and runs as `anon`, `authenticated` (with a JWT `sub`) and `service_role`. It checks:
+`npx vitest run src/lib/__tests__/db-rls.test.ts` applies migrations 1–9, in order (it exercises migration 9's direct student writes, so it's pinned before migration 10), to an in-process Postgres (PGlite) and runs as `anon`, `authenticated` (with a JWT `sub`) and `service_role`. It checks:
 - anonymous visitors get no access;
 - students are isolated from each other;
 - the consent gate can't be bypassed through direct API calls;
 - no age rule applies, and no parental consent can be recorded (also `db-no-age-restrictions.test.ts`);
-- limits, constraints, export, an idempotent deletion request, and a retry-safe purge.
+- limits, constraints, export, an idempotent deletion request, and a retry-safe purge;
+- withdrawal, the consent cap, lock order and the cloud generation (`db-withdraw-cloud-copies.test.ts`, `db-consent-recorded-at.test.ts`);
+- migration 10: seeding, pushing, privileges, payload limits and its rollback (`db-seed-cloud-copy.test.ts`, all ten migrations); the full rollback paths (`db-rollback.test.ts`);
+- real two-session races, against a disposable PostgreSQL 17 only (never Supabase), one fresh cluster per suite: `db-withdraw-concurrency.test.ts` (migrations 1–9) and `db-seed-concurrency.test.ts` (migrations 1–10: the F-01 scenarios through the new functions, plus the seeding races). Both run in the `db-concurrency` CI job; in `ci` they're skipped.
+
+None of this is a Supabase test: real PostgREST, JWTs, function owners, default privileges and request-size and timeout limits are only checked on staging (not yet done for migrations 8–10).
 
 ## Staging setup (owner actions, in order)
 The staging project is **`ajaysahuphysics-staging`** (Tokyo, `ap-northeast-1`, Free plan).
@@ -81,8 +97,13 @@ npx supabase@2.122.1 db push --linked                       # applies supabase/m
 5. **`20261123000000`** depends on `deletion_log` (from the first) and revokes client privileges on its sequence (T-14).
 6. **`20261124000000`** replaces `sync_allowed()` and `enable_sync()` (from the first) to require a verified email address.
 7. **`20261126000000`** depends on the sixth (`email_verified()`) and replaces `sync_allowed()`, `enable_sync()` and `atlas_protect_profile()` again, without any age rule; it drops `parental_consent_verified()`.
+8. **`20261126100000`** depends on `consents` (from the first).
+9. **`20261127000000`** depends on the first five; it replaces `purge_user_data()` and `request_account_deletion()` (from the fourth) and the `consents_cap` trigger. **Apply it before any app version that enables cloud sync:** the sync engine reads `profiles.cloud_generation`.
+10. **`20261130120000`** depends on the ninth; it redefines `begin_cloud_withdrawal()`, `withdraw_cloud_copies()` and `atlas_cloud_withdrawal()` and revokes students' direct cloud writes. **Only together with Stage 4D** (above). Because `db push` applies every pending migration, a staging or production push of migrations 8 and 9 before Stage 4D must come from a directory whose `supabase/migrations/` stops at the ninth, and its dry run must list exactly those.
 
-The CLI applies them in filename order. In production, apply them **one at a time, each separately approved**, consecutively in one maintenance window (`docs/PHASE_2_RELEASE.md` section 9, C.2.4), after deploying the gated `delete-account` function (step 5). Until the tables exist, it refuses every request and changes nothing. **Never apply the first two without the third and fourth:** that would create the account tables without the deletion gate and its rate limits. On staging, all seven are applied: the first five by 2026-11-23 (`20261123000000` after a fresh dry run), then `20261124000000` and `20261126000000` on 2026-11-27 after a dry run listing exactly those two; history matches local. Production: none applied.
+The CLI applies them in filename order. In production, apply them **one at a time, each separately approved**, consecutively in one maintenance window (`docs/PHASE_2_RELEASE.md` section 9, C.2.4), after deploying the gated `delete-account` function (`docs/PHASE_2_RELEASE.md` section 9, step 5, C.2.1). Until the tables exist, it refuses every request and changes nothing. **Never apply the first two without the third and fourth:** that would create the account tables without the deletion gate and its rate limits. On staging, all seven are applied: the first five by 2026-11-23 (`20261123000000` after a fresh dry run), then `20261124000000` and `20261126000000` on 2026-11-27 after a dry run listing exactly those two; history matches local. Production: none applied. The eighth, ninth and tenth (`20261126100000`, `20261127000000`, `20261130120000`) aren't applied anywhere.
+
+**Rollback order (newest first; each step owner-approved, with its own history cleanup):** 1 `seed_cloud_copy_down.sql`, 2 `withdraw_cloud_copies_down.sql`, 3 `consent_recorded_at_server_only_down.sql`, 4 `remove_age_restrictions_down.sql`, 5 `verified_email_down.sql`, 6 `student_accounts_down.sql` (destructive). This is the procedure in `rollback/student_accounts_down.sql`'s header; skip a step whose migration isn't applied.
 
 ### 5. Deploy the deletion function (staging)
 ```
@@ -116,12 +137,12 @@ npx supabase@2.122.1 secrets set --project-ref <staging-ref> ATLAS_ALLOWED_ORIGI
 ```
 npm run test:staging
 ```
-`supabase/staging/journey.staging.ts` runs the student journey against the **staging** project with two **synthetic** accounts. It is never part of `npm test` or CI.
+`supabase/staging/journey.staging.ts` runs the student journey against the **staging** project with two **synthetic** accounts. It is never part of `npm test` or CI. It writes to the cloud tables directly and expects success, so it would fail against `20261130120000` (students have no direct INSERT or UPDATE there); it hasn't been updated for that migration.
 
 **What it covers:**
 - anonymous denial;
 - generic sign-in errors, optional CAPTCHA rejection, session refresh;
-- the consent gate and the under-18 protections;
+- the consent gate and the under-18 protections (written before `20261126000000`, which removed every age rule; those checks are obsolete);
 - server-side validation and row limits;
 - real two-device sync: existing local formats unchanged, local-only stores never uploaded, idempotent repeats, conflict merging, tombstones, an interrupted upload, account switching, 600 + 300 records;
 - A-versus-B isolation (read, update, insert-as, delete);
@@ -137,7 +158,7 @@ npm run test:staging
 - Evidence goes to `staging-evidence/<run>.json` (git-ignored), with keys and tokens redacted.
 
 ### 8. Browser journey against staging
-With `npm run dev` running (staging values in `.env.development.local`, step 6):
+With `npm run dev` running (staging values in `.env.development.local`, setup step 6):
 ```
 npm run test:staging:browser
 ```
@@ -182,6 +203,7 @@ npm run test:staging:release
   - A-versus-B isolation;
   - export (own data only, documented shape);
   - deletion refusal with the gate off (request, function and sweep; nothing recorded).
+- **With migrations 8–10:** not yet run. Its upload checks expect a refusal with code 42501, which migration 10's revoked privileges also return, but it doesn't exercise `withdraw_cloud_copies()`, `seed_cloud_copy()` or `push_cloud_rows()`, and its anonymous-denial list predates them.
 - **Not verified, on purpose:**
   - cloud sync itself (two devices, merging, tombstones, interrupted uploads, account switching, large syncs), because it needs sync on;
   - the inbox checks below;
@@ -225,7 +247,7 @@ npm run test:staging:verified-email
 
 ### Manual staging checks (needs a real inbox)
 **Status: NOT VERIFIED.** No result has been recorded for any of the 7 checks below. They are required before the accounts UI is turned on (tracker E1).
-Use a test inbox you control, on `npm run dev` with the staging values in `.env.development.local` (step 6). Do these with that inbox:
+Use a test inbox you control, on `npm run dev` with the staging values in `.env.development.local` (setup step 6). Do these with that inbox:
 1. Sign up: the confirmation email arrives; its link opens `/auth/callback/`, signs you in, and the code disappears from the address bar.
 2. Open the same link again: you see the "link can't be used" message, not an error page.
 3. Open the link in another browser: you see the "open it in the browser where you signed up" message.
