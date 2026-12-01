@@ -6,10 +6,23 @@
 
 - The whole-project view, with evidence for every claim, is the master audit in #28 (a dated snapshot of 2026-11-25; it adds `docs/ATLAS_MASTER_PROJECT_AUDIT.md` once merged).
 
-Last updated 2026-11-28. No legal approval, production database change or production readiness is claimed anywhere in this file.
+Last updated 2026-12-01. No legal approval, production database change or production readiness is claimed anywhere in this file.
 
-## Live status (2026-11-25)
+## Live status (2026-11-25; updated 2026-12-01)
 **Overall: RELEASE-INCOMPLETE.** Phase 2 is the complete scope: student accounts, verified email, account management, cloud sync, security, privacy and deletion (owner decision H, reaffirmed 2026-11-25).
+
+**Update (2026-12-01).** Where the 2026-11-25 lines below disagree, this applies.
+- **Deployment:** `main` = production = `328e87a` (#25, merged 2026-11-27; deploy run `45952588959`, success). Before it: `b9527e2` (#29; run `45581909462`). No live-journey check is recorded for either.
+- **Migrations: ten.**
+  - Seven are on `main`; migrations 8–10 are in #30 (open).
+  - Staging: 1–7 applied (2026-11-27). Production: none in either project. Migrations 8–10 aren't applied anywhere.
+- **#30** (head `a9df9f5`, pushed; not merged):
+  - F-01 is fixed in code: a recorded withdrawal deletes the cloud copy in the same transaction (T-31);
+  - migration 10 adds atomic seeding and function-only cloud writes (Stages 4B, 4C, 4C.1; T-32).
+
+  GitHub Actions on `a9df9f5`: `ci`, `db-concurrency` (migration 9 suite 22/22, migration 10 suite 34/34), `e2e-firefox` and `e2e-webkit` all passed. **Nothing in #30 is verified on Supabase staging or in production.**
+- **Stage 4D** (the client for migration 10): **NOT STARTED** (T-33). **Gate: migration 10 must not be applied to staging or production until Stage 4D is implemented and ready.**
+- **Switches:** `CLOUD_SYNC_ENABLED = false`, `ACCOUNTS_UI_ENABLED = false`, and every `app_config` switch `'false'`. Cloud sync isn't production-ready.
 - **Deployment:** `main` = production = `b3f7168` (#26, this tracker's reconciliation, squash-merged 2026-11-25 07:45 UTC; deploy run `45570635616`, success, with both its `build` and `deploy` jobs). Before it: `b18b62e` (#27; deploy run `45378204301`, 2026-11-24).
   - #27 changed only the staging guard, its script and tests; #26 changed only `README.md` and two files in `docs/`. So no page changed in either.
   - The live journeys were last run after `0244587` (2026-11-23): seven tools 14/14, hidden login 15/15, 0 console errors, and no Supabase request reached production.
@@ -19,7 +32,7 @@ Last updated 2026-11-28. No legal approval, production database change or produc
 
   | Project | Ref | Role | Phase 2 schema |
   |---|---|---|---|
-  | Staging | `wtuifivaxnhdnfwjsayk` | Rehearsal, synthetic data only | Migrations 1–5 applied; migration 6 not applied (its dry run on 2026-11-24 listed only it) |
+  | Staging | `wtuifivaxnhdnfwjsayk` | Rehearsal, synthetic data only | Migrations 1–7 applied (6 and 7 on 2026-11-27; "Staging verification (2026-11-27)" below). Migrations 8–10 not applied |
   | Current production | `dykhwagloqxawgfkmjmc` | The project the live site's build points at | **None.** The owner's read-only inventory (2026-11-24) found an older legacy schema that isn't in git, with no application rows and no Storage objects. It has existing Auth accounts from before 2026-11-22; public sign-ups stay on (decision B) |
   | **New production** | `fuznyurpfqgjricivopd` | Destination for the Phase 2 database | **None.** The owner's read-only inventory (2026-11-24) found only the platform function `public.rls_auto_enable()` |
 
@@ -33,7 +46,7 @@ Statuses: COMPLETED · IN PROGRESS · BLOCKED · AWAITING OWNER APPROVAL · POST
 | T-01 | Release baseline: `main` = deployed | COMPLETED | — | — | `b3f7168` (#26) = deploy run `45570635616` (success, 2026-11-25); site reachable 2026-11-25. Before it: `b18b62e` (#27) = run `45378204301`; `0244587` = deployment `7995693613` | Re-check after every merge |
 | T-02 | Seven student tools, local-first | COMPLETED | — | — | Live 14/14 after the `0244587` deploy (2026-11-23); #27 and #26 changed no page. E2E 90/90 in Chrome, Edge, Firefox and WebKit on the combined tree of #19–#24 (2026-11-23) | — |
 | T-03 | Seven tools: browsers beyond Chrome | COMPLETED (engine level) | — | — | #23 merged (`86e3d59`). Firefox 157 and WebKit 27.2 at E2E 90/90; keyboard 22/22 and 15/15 (12 skipped: 5 H1, 7 Tab-to-link). Non-required `e2e-firefox` and `e2e-webkit` CI on every PR. **Not covered:** real Safari on macOS or iOS | — |
-| T-04 | Documentation reconciled with the release | IN PROGRESS | Owner (merge #28, this correction; #25 for `supabase/README.md`) | — | #19 merged (`0244587`). This tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, **merged** 2026-11-25 as `b3f7168`. Their status lines then still described #26 as open; this correction fixes that. **Still unmerged:** `supabase/README.md` (#25), the master audit (#28) and this correction | Merge them; COMPLETED only once merged |
+| T-04 | Documentation reconciled with the release | IN PROGRESS | Owner (merge #28 and #30) | — | **Update (2026-12-01):** #25 (with `supabase/README.md`) was merged on 2026-11-27. #30 reconciles this tracker, `PHASE_2_RELEASE.md`, `supabase/README.md` and `README.md` with migrations 8–10 (committed locally on 2026-12-01; not yet pushed). #19 merged (`0244587`). This tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, **merged** 2026-11-25 as `b3f7168`. Their status lines then still described #26 as open; a later tracker correction fixed that. *(Historical, 2026-11-25: `supabase/README.md` (#25) and the master audit (#28) were then still unmerged.)* **Current (2026-12-01):** #25 merged on 2026-11-27; **still unmerged:** #28 and #30, which carries this documentation reconciliation | Merge them; COMPLETED only once merged |
 | T-05 | Privacy notice: accurate statements | COMPLETED | — | — | #20 merged (`b238489`); live `/privacy` shows both corrected sentences, still a labelled draft, `noindex`, outside the sitemap | Update it for accounts and cloud sync before activation (T-24) |
 | T-06 | Legal review (F12) | POST-LAUNCH | Owner, counsel | — | Owner decision I: formal counsel review after launch. A dispatch-ready question set (L-1 to L-20) is held privately. **Not legally approved**; a known, owner-accepted risk | Engage counsel after launch |
 | T-07 | F10: read-only inventory tooling and procedure | COMPLETED | — | — | #21 merged (`6d39449`): `schema_inventory.sql` (10 tests); runbook 9, C.1a–C.1d. Read-only first line verified on staging | — |
@@ -43,7 +56,7 @@ Statuses: COMPLETED · IN PROGRESS · BLOCKED · AWAITING OWNER APPROVAL · POST
 | T-10 | F3: the **new production project's** Auth settings ("Confirm email" on; redirect URLs, Site URL, password minimum 10) | AWAITING OWNER APPROVAL | Owner | — | Decision K makes verification mandatory. **"Confirm email" must be on before #25 is merged and before any production migration**: while it's off, Supabase confirms new users automatically at sign-up, so "verified" wouldn't prove the address for new accounts. Changing the setting needs explicit authorisation | Authorise the F3 checklist (runbook 9, A.1); then read the setting back to verify it |
 | T-11 | Public sign-ups | COMPLETED (kept on, current project) | — | — | Owner decision B: keep public sign-ups enabled on the current project; no change made. The new project's sign-up setting is part of T-10 | — |
 | T-12 | `delete-account` function in the new project, with the gate off | AWAITING OWNER APPROVAL | Owner | T-10 | Not in the approval register: the Edge Function deployment, and the `ATLAS_DELETION_SWEEP_SECRET` secret. Neither production project has any Edge Function today. It must come **before** the migrations | Approve the deployment and the secret |
-| T-13 | Migrations in the new project: nine, each separately approved (below) | AWAITING OWNER APPROVAL (each) | Owner | T-10, T-12; #30 merged for the eighth and ninth | 0 of 9 in either production project. Staging: 7 of 9 (see "Staging verification (2026-11-27)"); the eighth and ninth (#30) aren't applied anywhere. A private approval package exists (it predates migrations 7–9) | Approve each, then run them consecutively in one window |
+| T-13 | Migrations in the new project: ten, each separately approved (below) | AWAITING OWNER APPROVAL (each) | Owner | T-10, T-12; #30 merged for the eighth to tenth; **T-33 (Stage 4D) ready for the tenth** | 0 of 10 in either production project. Staging: 7 of 10 (see "Staging verification (2026-11-27)"); the eighth to tenth (#30) aren't applied anywhere. A private approval package exists (it predates migrations 7–10) | Approve each, then run them consecutively in one window; without Stage 4D, stop after the ninth |
 | T-14 | Least privilege on `deletion_log_id_seq` | COMPLETED on staging · production in T-13 | — | — | #22 merged (`561cb22`). **Applied to staging 2026-11-23** (decision F): fresh dry run listed only it; only that grant changed; `nextval` as a student denied (42501); the deletion log is still written; consent inserts work; `test:staging:release` 63/63; staging left with 0 users and every switch `'false'` | Production with T-13 |
 | T-15 | Deletion sweep workflow configured | NOT STARTED | Owner (variables, secret) | T-13 | `deletion-sweep.yml` inert; 0 repository variables | Runbook 9, C.2.5 |
 | T-16 | Deletion verification: staging, gate open (stage 1) | COMPLETED | — | — | `test:staging:deletion-gate` 38/38 on 2026-11-22 | — |
@@ -53,18 +66,20 @@ Statuses: COMPLETED · IN PROGRESS · BLOCKED · AWAITING OWNER APPROVAL · POST
 | T-20 | F8: frame protection and security headers | AWAITING OWNER APPROVAL | Owner (hosting) | — | GitHub Pages sends only HSTS | Hosting decision, or the interim in-page guard |
 | T-21 | Accounts UI activation | BLOCKED | Engineering, then launch | T-10, T-13, T-22, T-24 | Decision H keeps it in scope; decision L authorises launch once the technical gates pass. `ACCOUNTS_UI_ENABLED = false` | Activate after the gates |
 | T-22 | E1: the 7 email checks | BLOCKED | Engineering (inbox) | T-10 | None recorded | Run on staging, then on production |
-| T-23 | Cloud sync for adults | BLOCKED | Engineering, then launch | T-10 ("Confirm email" on), T-13 (all nine migrations, including #25's and #30's), T-21 | Decision H. `CLOUD_SYNC_ENABLED = false`; switches `'false'`. Activation needs the `adult_sync_permitted` switch, a production database write. **Not blocked by T-23b** | Activate after these gates |
-| T-23b | **Cloud sync for under-18s** | **BLOCKED** (separately) | Owner (decision), engineering | A verified parental-consent process | `minor_sync_permitted` also requires `parental_consent_verified()`, which only a verified server process can satisfy, and **no such process exists**. Under-18 students aren't silently excluded: they keep their account, device progress, export and deletion, and `enable_sync()` tells them cloud copies aren't available for under-18s yet. **It doesn't block adult sync** (owner decision O) | A parental-consent proposal for owner decision |
+| T-23 | Cloud sync (every student; no age limit since decision P) | BLOCKED | Engineering, then launch | T-10 ("Confirm email" on), T-13 (all ten migrations, including #25's and #30's), T-33 (Stage 4D), T-21 | Decision H. `CLOUD_SYNC_ENABLED = false`; switches `'false'`. Activation needs the `adult_sync_permitted` switch (a historical name: it covers every student), a production database write. There is no separate under-18 track (T-23b superseded) | Activate after these gates |
+| T-23b | Cloud sync for under-18s | **SUPERSEDED** by decision P (2026-11-26) | — | — | Historical: under decision O (2026-11-23), under-18 sync was to stay blocked until a verified parental-consent process existed (`minor_sync_permitted` plus `parental_consent_verified()`). Decision P removed every age rule: migration `20261126000000` (#25, merged as `328e87a`; applied to staging 2026-11-27, not in production) drops `parental_consent_verified()`, gives `sync_allowed()` and `enable_sync()` no age rule, and refuses any new parental consent from every role (`consents_no_parental`). `minor_sync_permitted` and `profiles.age_band` remain, but no access rule or sync check uses either (the staging scripts still require `minor_sync_permitted` to be `'false'`; `age_band`, if set, appears in the student's own export). A product decision; whether a parental-consent process is legally needed hasn't been reviewed by counsel (F12 below; decision I) | None |
 | T-24 | Privacy notice and consent screens for accounts and sync | IN PROGRESS | Engineering | — | Decision J: approved before launch. The live notice is an accurate draft for the dormant platform; it doesn't yet describe live accounts and sync. #30 (open): the cloud-copy label and the `/privacy` paragraph say what is copied and what a withdrawal does; the owner approved that wording on 2026-11-28. It's owner-reviewed wording, not legal approval (T-06) | Update the notice; check the consent flow on staging |
 | T-25 | Production target and access | COMPLETED (target decided) · access NOT VERIFIED | Owner | — | 2026-11-23: the owner confirmed the project the live site uses. **Superseded 2026-11-24:** the Phase 2 database goes to the new project `fuznyurpfqgjricivopd` (fresh start; Live status). The CLI's access to the new project hasn't been checked. Nothing has been run against either production project except the owner's read-only inventories | Verify CLI access to the new project, read-only, when its first approved step comes |
-| T-26 | Verified email required for cloud sync (decision K), and the M1 sync fix | AWAITING OWNER APPROVAL | Owner (merge #25, after T-10) | T-10 | #25 (open), migration `20261124000000`. **Unverified accounts can neither read nor write** cloud-sync rows: the SELECT policies require `email_verified()`; the INSERT and UPDATE policies call `sync_allowed()`, which requires it. Export and deletion stay available. `db-verified-email.test.ts`: 15 tests. **M1** (`2f2a9d9`): hidden or missing cloud rows never delete device data. The engine proceeds only on an explicit `sync_allowed() = true`, and stops with `cloud-incomplete` when an agreed record is missing; 9 regression tests, 8 of which fail without the fix. **The M1 fix isn't on `main`, so sync must not be enabled from `main` as it stands.** Staging: not applied. **Known limitation (owner decision M):** existing Auth accounts are trusted as they stand | Turn "Confirm email" on in the target project (T-10), then merge #25; then the sixth migration in T-13 |
+| T-26 | Verified email required for cloud sync (decision K), and the M1 sync fix | COMPLETED on `main` (`328e87a`, 2026-11-27) and staging · production in T-13 | Owner (T-10, then T-13) | T-10 | **Update (2026-12-01):** #25 was merged on 2026-11-27 as `328e87a` and deployed (run `45952588959`), so migrations 6 and 7 and the M1 fix are on `main`; both migrations were applied to staging the same day (T-29). T-10 is still awaiting approval: production "Confirm email" must be on before the production migrations and activation. The rest of this entry is the pre-merge record. #25, migration `20261124000000`. **Unverified accounts can neither read nor write** cloud-sync rows: the SELECT policies require `email_verified()`; the INSERT and UPDATE policies call `sync_allowed()`, which requires it. Export and deletion stay available. `db-verified-email.test.ts`: 15 tests. **M1** (`2f2a9d9`): hidden or missing cloud rows never delete device data. The engine proceeds only on an explicit `sync_allowed() = true`, and stops with `cloud-incomplete` when an agreed record is missing; 9 regression tests, 8 of which fail without the fix. **The M1 fix isn't on `main`, so sync must not be enabled from `main` as it stands.** Staging: not applied. **Known limitation (owner decision M):** existing Auth accounts are trusted as they stand | T-10, then the production migrations in T-13 |
 | T-27 | Staging guard: allow only the staging project | COMPLETED | — | — | #27 merged (`b18b62e`): `guard.mjs` is an allow-list; both production refs are refused by name, even when "confirmed". `staging-guard.test.ts`, `staging-env.test.ts` | — (the CLI path is outside the guard: check the linked ref by hand) |
 | T-28 | Staging: function ownership and rollback prerequisites | **NOT VERIFIED** | Owner (runs a read-only query) | — | The one attempt (2026-11-24) returned no usable result. A read-only query (revision 4) is prepared, not run. It checks the owners, `search_path`, EXECUTE grants, the six `_own_select` policies and the rollback's needs | Owner runs it in the **staging** SQL editor and shares the result |
-| T-29 | Migration 6 on staging, and a `test:staging:verified-email` check | NOT STARTED | Owner (approvals), engineering | T-28; staging "Confirm email" read back | The staging dry run (2026-11-24) listed only migration 6. The check doesn't exist yet; it must never enable sync | Approve the check's PR, then the staging apply |
+| T-29 | Migration 6 on staging, and a `test:staging:verified-email` check | COMPLETED (staging) | — | — | Migrations 6 and 7 applied to staging on 2026-11-27 after the 2026-11-26 dry run; `test:staging:verified-email` 38/38 and `test:staging:release` 63/63 ("Staging verification (2026-11-27)" below). T-28's result isn't recorded | — |
 | T-30 | Cutover: point the site at the new project | NOT STARTED | Owner (approval) | T-13 verified | Change `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (record the current values privately first), redeploy, check the live site | Approve the cutover |
-| T-31 | Decision J: withdrawal deletes the cloud copy; consent cap; lock order; cloud generation | AWAITING OWNER APPROVAL | Owner (merge #30) | `main` merged into #30 (done locally, not yet committed) | Migrations `20261126100000` and `20261127000000` and their rollbacks; the full rollback procedure covers all nine. Local results only, on #30 with `main` merged in (`db-withdraw-concurrency.test.ts` runs against a disposable local PostgreSQL 17). **Staging: not applied. Production: not applied** | Commit and push #30 (approval), then the staging dry run and apply (separate approvals) |
+| T-31 | Decision J: withdrawal deletes the cloud copy; consent cap; lock order; cloud generation; **F-01** | AWAITING OWNER APPROVAL (merge #30) | Owner (merge #30) | — (`main` merged into #30 as `ae21eae`) | Migrations `20261126100000` and `20261127000000` and their rollbacks. **F-01 fixed in code** (owner decisions O-1 to O-7, 2026-11-30; commit `e348389`): recording a cloud-copy refusal for the current notice version deletes the cloud copy in the same transaction, by any role and route, or isn't recorded; `withdraw_cloud_copies()` deletes before it records; the consent cap locks the profile row first. In the app: a confirmation before the deletion, "Keep my cloud copy" cancels the whole save, and safe first- and later-device reconnect choices (a backup is downloaded before replacing a device's progress). Verified: PGlite; disposable local PostgreSQL 17 (`db-withdraw-concurrency.test.ts` 22/22); GitHub Actions on `a9df9f5` (`db-concurrency` 22/22; `ci`, `e2e-firefox`, `e2e-webkit` passed). **Staging: not applied. Production: not applied** | Merge #30 (approval); then, separately approved, the staging dry run and apply of migrations 8 and 9 only, and a staging check of the withdrawal that never enables sync |
+| T-32 | Migration 10: atomic cloud seeding and function-only cloud writes (Stages 4B, 4C, 4C.1) | AWAITING OWNER APPROVAL (merge #30) · **not to be applied before T-33** | Owner | T-31 | Owner decisions D1, D3a, D4, D5a, D8 (2026-11-30). D2, approved the same day and listed in `d8f874d`'s commit message, is client-side work recorded under T-33; migration 10 doesn't implement it. Commits `d8f874d` (Stage 4B and 4C: `20261130120000_seed_cloud_copy.sql`, its rollback, tests) and `a9df9f5` (Stage 4C.1: `db-concurrency` runs both suites). `seed_cloud_copy()` (one transaction; one device wins; retries recognised); `push_cloud_rows()` (refused for a stale generation or an unseeded copy); 1 MB payload limit (provisional, D5a); students lose direct INSERT and UPDATE on the six cloud tables. Rollback `seed_cloud_copy_down.sql` is step 1 of six and refuses while sync is on. Verified: PGlite (`db-seed-cloud-copy.test.ts`, 31); disposable local PostgreSQL 17 (`db-seed-concurrency.test.ts` 34/34); GitHub Actions on `a9df9f5` (`db-concurrency` 34/34). **Not applied anywhere.** Open before activation: the 1 MB limit is below the largest account the schema allows (decision needed, informed by staging) | Merge #30 (approval). Apply nowhere until T-33 is ready |
+| T-33 | Stage 4D: the client for migration 10 (sync engine uses `seed_cloud_copy()` and `push_cloud_rows()`; staging checks updated) | NOT STARTED | Engineering (authorisation needed) | T-32 | The engine still writes with direct upserts (`src/lib/sync/supabase-remote.ts`), which migration 10 revokes; no app code calls the two functions. **Gate: migration 10 must not be applied to staging or production until Stage 4D is implemented and ready**, and sync must never be switched on with only one of the two. The old `test:staging` journey writes cloud rows directly and would fail against migration 10. **Owner decision D2 (2026-11-30): APPROVED, NOT YET IMPLEMENTED.** It removes the automatic merge for never-linked devices: a device that has never linked, but has local progress, gets the same single-copy choices as reconnection, never a combine. If no cloud copy exists, the choice is to create it from this device (`seed_cloud_copy()`) or to keep cloud sync off. If one exists, the choice is to replace this device's progress with the cloud copy (after a backup download) or to keep it local and unlinked. The current code still has the merge path: `needs-link-confirmation` and the `confirmLink` option (`src/lib/sync/engine.ts`) and the "Add this device's progress to my account" button (`src/app/account/AccountClient.tsx`). Migration 10 doesn't remove it: `push_cloud_rows()` still accepts writes to a current seeded copy | Owner authorisation to start Stage 4D |
 
-### Production migrations (T-13): nine, in filename order
+### Production migrations (T-13): ten, in filename order
 | # | Migration | Purpose | `main` | Staging | Production |
 |---|---|---|---|---|---|
 | 1 | `20261120000000_student_accounts.sql` | Tables, RLS, consent gate, export, two-step deletion; schema-wide client revokes | Yes | Applied | Not applied |
@@ -75,43 +90,44 @@ Statuses: COMPLETED · IN PROGRESS · BLOCKED · AWAITING OWNER APPROVAL · POST
 | 6 | `20261124000000_require_verified_email_for_sync.sql` | Decision K | Yes (#25, merged as `328e87a`) | **Applied 2026-11-27** (staging only; evidence: "Staging verification (2026-11-27)" below, and `supabase/README.md`, staging record, 2026-11-26 dry run and 2026-11-27 apply) | Not applied |
 | 7 | `20261126000000_remove_age_restrictions.sql` | No age limit (decision P) | Yes (#25, merged as `328e87a`) | **Applied 2026-11-27** (staging only; evidence: "Staging verification (2026-11-27)" below, and `supabase/README.md`, staging record, 2026-11-26 dry run and 2026-11-27 apply) | Not applied |
 | 8 | `20261126100000_consent_recorded_at_server_only.sql` | Students can't set `consents.recorded_at` | No (#30 open) | Not applied | Not applied |
-| 9 | `20261127000000_withdraw_cloud_copies.sql` | Decision J: withdrawal deletes the cloud copy | No (#30 open) | Not applied | Not applied |
+| 9 | `20261127000000_withdraw_cloud_copies.sql` | Decision J and F-01: withdrawal deletes the cloud copy | No (#30 open) | Not applied | Not applied |
+| 10 | `20261130120000_seed_cloud_copy.sql` | Atomic cloud seeding; function-only cloud writes (T-32). **Not before Stage 4D (T-33)** | No (#30 open) | Not applied | Not applied |
 
-"Production" means the **new** project `fuznyurpfqgjricivopd`. None of the nine is applied in either production project.
+"Production" means the **new** project `fuznyurpfqgjricivopd`. None of the ten is applied in either production project.
 
 **Each needs its own approval.**
+- **Migration 10 waits for Stage 4D** (T-33). `db push` applies every pending migration, so any push before Stage 4D must come from a migrations directory that stops at the ninth, with a dry run listing exactly the intended ones.
 - **Run them consecutively in one maintenance window.** Migration 1 alone would leave `request_account_deletion()` without its gate until migration 3, while public sign-ups are on.
 - **The function deployment (T-12) comes first.**
 
 ### Current release procedure (authoritative)
 This is the only current procedure. `PHASE_2_RELEASE.md` section 9 gives the same order with each step's details. Where any older text disagrees, this one applies. Every step targets the **new** project `fuznyurpfqgjricivopd` unless it says otherwise; confirm the ref in the dashboard address bar each time.
-1. **Staging rehearsal of migration 6** (T-28, T-29): the read-only ownership check, staging "Confirm email" read back, then the approved staging apply and the `test:staging:verified-email` check.
-2. **The new project's Auth settings, with "Confirm email" on** (T-10, separate approval), then read back. This **must precede steps 3 and 6**: #25's check is only meaningful for new accounts once Supabase stops auto-confirming.
-3. **Merge #25** (owner approval), so the sixth migration and the M1 sync fix are on `main`.
+1. **Staging rehearsal of migration 6** (T-28, T-29): the read-only ownership check, staging "Confirm email" read back, then the approved staging apply and the `test:staging:verified-email` check. *Done 2026-11-27 (T-29); T-28's result isn't recorded.*
+2. **The new project's Auth settings, with "Confirm email" on** (T-10, separate approval), then read back. This **must precede step 6**: #25's check is only meaningful for new accounts once Supabase stops auto-confirming. *(#25 was merged on 2026-11-27, before T-10.)*
+3. **Merge #25** (owner approval), so the sixth migration and the M1 sync fix are on `main`. *Done: `328e87a`, 2026-11-27.*
+   - **Then #30** (T-31, T-32): merge (approval); the staging dry run and apply of migrations 8 and 9 only, and a staging withdrawal check that never enables sync (separate approvals); **Stage 4D** (T-33); then migration 10 on staging with the staging checks updated for it, and the provider's request-size and timeout limits measured against the 1 MB limit.
 4. **Re-run the new project's read-only inventory and the preflight** (T-08): still empty apart from `rls_auto_enable()`, with an empty migration history.
 5. **`delete-account` function and its secret** (T-12, separate approvals).
-6. **The nine migrations** (T-13), **each separately approved**, applied consecutively in one window. Then verify: the inventory, `schema_inventory.sql`, RLS on every table, no `anon` or PUBLIC grants, and the function owners.
+6. **The ten migrations** (T-13), **each separately approved**, applied consecutively in one window; migration 10 only once Stage 4D is ready and rehearsed on staging, otherwise stop after the ninth. Then verify: the inventory, `schema_inventory.sql`, RLS on every table, no `anon` or PUBLIC grants, and the function owners.
 7. **Cutover** (T-30, approval): record the two current GitHub secret values privately, switch them to the new project, redeploy, check the live site.
 8. **Deletion sweep workflow** (T-15) and the production deletion stages (T-17), each approved.
 9. **Privacy notice and consent screens** (T-24), then the 7 email checks (T-22).
 10. **Activation** (decision L, once every technical gate passes):
     - accounts UI (T-21);
-    - adult cloud sync (T-23).
+    - cloud sync (T-23), only with all ten migrations and Stage 4D (T-33) in place. It covers every student: there is no age rule and no separate under-18 step (decision P; T-23b superseded).
 11. **Retirement of the current project** `dykhwagloqxawgfkmjmc`, only with its own approval after an observation period. Decide then on a backup or erasure (T-09).
-
-    Under-18 sync is separate. It's offered only after a verified parental-consent process exists (T-23b), and it doesn't hold back the adult activation.
 
 **Legal review isn't a gate for these steps.** Owner decision I moved formal counsel review to after launch. The privacy notice stays labelled a draft, and no legal approval is claimed (T-06).
 
 **Superseded instructions, kept as historical:**
-- **`PHASE_2_RELEASE.md`:** reconciled in #26. The legal-sign-off gate is removed (decision I), the order matches this procedure, there are six migrations in the new project, and the earlier merge-and-audit material is labelled historical.
+- **`PHASE_2_RELEASE.md`:** reconciled in #26. The legal-sign-off gate is removed (decision I), the order matches this procedure, and the earlier merge-and-audit material is labelled historical. Reconciled again in #30 (2026-12-01): ten migrations, the six-step rollback and the Stage 4D gate.
 - **The 2026-11-23 version of this procedure** (CLI access to the current project, then its inventory and backup) is superseded by the fresh start of 2026-11-24.
 - **This file's "Release dependencies" and "Merge readiness" sections below** are the 2026-11-22 plan: legal sign-off first, four migrations.
 
 ### Phase 2 completion criteria (2026-11-25)
 | # | Criterion | Status |
 |---|---|---|
-| 1 | All agreed functionality implemented | IN PROGRESS: code built; T-26 open (#25); under-18 verification not built (T-23b) |
+| 1 | All agreed functionality implemented | IN PROGRESS: code built; T-26 merged (#25, 2026-11-27); #30 open (T-31, T-32); Stage 4D not started (T-33) |
 | 2 | Seven tools verified | COMPLETED at engine level; real Safari devices not tested |
 | 3 | Tests pass on the release SHA | COMPLETED for `b3f7168`: `ci` (runs `45566799220`, `45566809431`), `e2e-firefox` and `e2e-webkit` (run `45566809426`) passed on #26's head `3e0c93b`, whose tree is identical to `b3f7168`. Before it: `b18b62e`, via #27's head `7a47353` |
 | 4 | Production deployment verified | PARTIAL: COMPLETED for the public site and local tools; the accounts and sync in scope aren't active |
@@ -121,10 +137,10 @@ This is the only current procedure. `PHASE_2_RELEASE.md` section 9 gives the sam
 | 8 | Deletion safely tested | Staging COMPLETED; production BLOCKED |
 | 9 | Security and RLS verified | Staging and PGlite COMPLETED; production BLOCKED |
 | 10 | Accounts UI live and verified | BLOCKED (T-21) |
-| 11 | Cloud sync live and verified | BLOCKED (T-23, T-23b) |
-| 12 | Documentation matches the release | IN PROGRESS: this tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, merged 2026-11-25 as `b3f7168`. Still unmerged: `supabase/README.md` (#25), the master audit (#28) and this correction. `PHASE_2_COMPLETION_AUDIT.md` is a dated snapshot |
-| 13 | Tracker reflects the actual state | IN PROGRESS: #26 merged, but its status lines still described #26 as open (master audit D-13). Correct once this correction is merged |
-| 14 | No critical or high unresolved technical security issue | **NOT MET for activation.** It holds only for the current dormant deployment: login hidden; `CLOUD_SYNC_ENABLED = false`; no Phase 2 schema in either production project; no known critical or high issue in what is live. **Open, and blocking activation:** T-26 (#25, unmerged: the verified-email gate, and the M1 fix that stops hidden cloud rows deleting device data; it relies on "Confirm email" being on, T-10); production RLS and permissions can't be verified until the schema is deployed (T-13); function ownership on staging NOT VERIFIED (T-28). **Accepted limitation:** existing Auth accounts are trusted as they stand (decision M). Under-18 sync stays separately blocked (T-23b); that isn't an adult-sync blocker |
+| 11 | Cloud sync live and verified | BLOCKED (T-23) |
+| 12 | Documentation matches the release | IN PROGRESS: this tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, merged 2026-11-25 as `b3f7168`. #25 merged (2026-11-27); still unmerged: #28 and #30, which carries this documentation reconciliation. `PHASE_2_COMPLETION_AUDIT.md` is a dated snapshot |
+| 13 | Tracker reflects the actual state | IN PROGRESS: #26 merged, but its status lines still described #26 as open (master audit D-13). Correct once the documentation reconciliation in PR #30 is merged |
+| 14 | No critical or high unresolved technical security issue | **NOT MET for activation.** It holds only for the current dormant deployment: login hidden; `CLOUD_SYNC_ENABLED = false`; no Phase 2 schema in either production project; no known critical or high issue in what is live. **Open, and blocking activation:** T-10 ("Confirm email", which #25's verified-email gate relies on; #25 itself was merged on 2026-11-27); #30 and Stage 4D (T-31 to T-33); production RLS and permissions can't be verified until the schema is deployed (T-13); function ownership on staging NOT VERIFIED (T-28). **Accepted limitation:** existing Auth accounts are trusted as they stand (decision M) |
 
 **Met: 2 of 14** (criteria 2 and 3). Criterion 4 is partial: met for the public site only, which is how the 2026-11-23 version of this table reached 3 of 14. Criteria 13 and 14 were counted as met in `main`'s 2026-11-23 version (4 of 14) and no longer hold. The **6 of 14** in #26's first commit (`8deef97`: criteria 2, 3, 4, 12, 13 and 14) was withdrawn by the owner's review corrections (`df57534`): 12 and 13 can't be met while the documentation is unmerged, and 14 holds only while the platform is dormant. The #26 merge doesn't change the count: 12 and 13 still wait for #25, #28 and this correction. Staging-only results (criteria 8 and 9) don't count, because staging doesn't prove production readiness.
 
@@ -159,7 +175,14 @@ All six were merged in the authorised order:
 
 #26 was merged on the owner's explicit authorisation. Before merging: up to date with `main`, all four checks green on `3e0c93b`, no reviews or open threads. It was squash-merged pinned with `--match-head-commit`, and the merged tree equals the approved head's.
 
-**Open:** #25 (T-26), #28 (the master audit), and this tracker correction.
+**Later merges (recorded 2026-12-01):**
+
+| PR | Approved head | Commit on `main` | Deploy run | Merged | Visitor-visible change |
+|---|---|---|---|---|---|
+| #29 (tracker: record the #26 merge) | Not recorded here | `b9527e2` | `45581909462` (success) | 2026-11-25 | None |
+| #25 (verified email, M1 fix, no age limit) | Not recorded here | `328e87a` (merge commit) | `45952588959` (success) | 2026-11-27 | Not recorded here |
+
+**Open (2026-12-01):** #28 (the master audit) and #30 (T-31, T-32).
 
 ### Owner approval register (2026-11-25)
 | ID | Decision | Effect here |
@@ -179,36 +202,41 @@ All six were merged in the authorised order:
 | — | Production project identity confirmed by the owner (2026-11-23): the project the live site uses | T-25 (CLI access still pending) |
 | M | Existing Supabase Auth accounts are trusted as they stand; no re-verification migration (2026-11-23) | T-26 (accepted limitation) |
 | N | Unverified accounts blocked from both reading and writing cloud-sync records; export and deletion preserved (2026-11-23) | T-26 (#25) |
-| O | Under-18 sync stays separately blocked until a verified parental-consent process exists; it doesn't silently exclude minors or block adult sync (2026-11-23) | T-23b, T-23 |
+| O | Under-18 sync stays separately blocked until a verified parental-consent process exists; it doesn't silently exclude minors or block adult sync (2026-11-23). **Superseded by decision P (2026-11-26)** | T-23b (superseded), T-23 |
 | — | Fresh start: the Phase 2 database goes to the new project `fuznyurpfqgjricivopd`; no old Auth account or data is migrated (2026-11-24) | T-08, T-09, T-25, T-30 |
 | — | Merge #27, the staging guard allow-list (2026-11-24) | T-27 (done) |
 | — | Merge #26, the documentation reconciliation (2026-11-25) | T-04 (done: `b3f7168`) |
 | — | Phase 2 is the complete scope; keep a GitHub master audit (#28) and a separate management dashboard (2026-11-25) | Decision H; T-04 |
+| P | **No age limit** (2026-11-26: "There will be NO AGE LIMIT on this website"): students of any age may register, use their account and record their own consents; cloud sync has no age rule; no parental consent is required, and none can be recorded. Supersedes decision O. A product decision, not a statement of legal compliance. The same day, the owner also dropped the `terms` consent requirement (no Terms of Use document exists yet) | T-23 (every student), T-23b (superseded); migration `20261126000000` (#25, `328e87a`; staging 2026-11-27; production in T-13) |
 | — | Decision J, option B (2026-11-27): withdrawing cloud-copy consent deletes the cloud copy; the browser's progress stays | T-24, T-31 |
 | — | Consent cap, Option A (2026-11-28): past 200 rows, 20 genuine changes per rolling 24 hours; a genuine withdrawal is always recorded; repeats are skipped | T-31 |
 | — | First refusal (2026-11-28): always recorded for the current notice version only, never widened to other versions | T-31 |
 | — | Wording (2026-11-28): the cloud-copy label, the `/privacy` paragraph and the consent-limit message in #30 | T-24 |
+| — | F-01 remediation, O-1 to O-7 (2026-11-30): a recorded withdrawal deletes the cloud copy in the same transaction or isn't recorded; confirmation before deletion; the reconnect policy for first and later devices; and the approved wording | T-31 |
+| — | Migration 10 and Stage 4D decisions (2026-11-30). For migration 10, D1, D3a, D4, D5a and D8: atomic seeding, function-only writes, the provisional 1 MB limit, the rollback refusing while sync is on. For Stage 4D, D2, removing the automatic merge for never-linked devices (approved, not yet implemented), and the D6 wording (not used yet) | T-32 (D1, D3a, D4, D5a, D8), T-33 (D2, D6) |
+| — | Commit and push #30's three commits and update its CI (2026-11-30); the documentation and PR description update (2026-12-01). Neither authorises a merge, a migration or activation | T-31, T-32 |
 
 **Not covered by any approval yet:**
-- the staging ownership check's run, the staging apply of migration 6, and the `test:staging:verified-email` check (T-28, T-29);
+- the staging ownership check's run (T-28);
 - the new project's Auth settings (T-10);
-- merging #25 (after "Confirm email" is on), #28 and this correction;
+- merging #28 and #30;
+- starting Stage 4D (T-33);
 - the Edge Function deployment and its secret (T-12);
-- each of the six migrations in the new project (T-13);
+- each of the ten migrations in the new project (T-13);
 - the cutover (T-30), and later the current project's retirement;
-- a decision on under-18 sync (T-23b);
-- committing and pushing #30, and merging it (T-31);
-- the staging dry run and apply of migrations 8 and 9, and a staging check of the withdrawal flow that never enables sync (T-31).
+- the staging dry run and apply of migrations 8 and 9, and a staging check of the withdrawal flow that never enables sync (T-31);
+- migration 10 on staging, after Stage 4D (T-32, T-33);
+- the payload-limit decision for activation (T-32).
 
 ### Staging verification (2026-11-27)
-**For staging only, this supersedes the older staging entries above** (the Live status table, T-13, T-26, T-29 and the migration table still say staging has migrations 1–5). Evidence: `supabase/README.md`, "Staging verification record".
+**For staging only, this supersedes the older staging entries above** (until 2026-12-01 the Live status table, T-13, T-26 and T-29 still said staging had migrations 1–5; corrected then). Evidence: `supabase/README.md`, "Staging verification record".
 - **Migrations 1–7 applied to staging** (`wtuifivaxnhdnfwjsayk`). The dry run from #25 (`7847cda`) on 2026-11-26 listed exactly `20261124000000` and `20261126000000`; they were applied on 2026-11-27 with the owner's approval, and the history was read back. **Production: none applied.**
 - **`npm run test:staging:release`: 63/63** on `7847cda`, with migration 7.
 - **`npm run test:staging:verified-email`: 38/38** (the T-29 check, added in #25). An unconfirmed account can't sign in; a confirmed account is trusted as recorded and still gets "not-available-yet"; every bypass attempt is refused.
 - **Local validation** on the same tree: `npm test` 734 passed, 1 skipped; `tsc` and lint exit 0; the new check's source rules caught 21/21 mutations.
 - **After both runs, read back independently:** all three launch switches `'false'`; synthetic accounts removed (0 Auth users); 0 rows in the 10 application tables; `deletion_log` gained 3 and then 2 PII-free rows, as expected.
 - **Not verified:** an authenticated unverified account's study-table reads on staging (no such session exists while "Confirm email" is on; `db-verified-email.test.ts` covers the policy). Staging "Confirm email" relies on the owner's confirmation; the refused sign-in is consistent with it. T-28 was reviewed by the owner; its result isn't recorded here.
-- **Still incomplete:** T-10, T-12, T-13 and T-30 in production, merging #25, #30 and #28, and activation. **Phase 2 stays RELEASE-INCOMPLETE; no production deployment, release or readiness is claimed.**
+- **Still incomplete:** T-10, T-12, T-13 and T-30 in production, merging #30 and #28 (#25 was merged on 2026-11-27), Stage 4D (T-33), and activation. **Phase 2 stays RELEASE-INCOMPLETE; no production deployment, release or readiness is claimed.**
 
 ## Audit record (2026-11-21 to 2026-11-23)
 
@@ -507,16 +535,17 @@ The audit was **read-only**: no merges, deploys, Supabase changes or production 
 - **Done when:** the pending-deletion export is scripted or added to the rollback steps and checked on staging.
 
 ### F12 · Legal sign-off
-- **Severity:** Critical (production database and sync). **Priority:** P0. **Status:** BLOCKED (counsel).
+- **Severity:** Critical (production database and sync). **Priority:** P0. **Status:** POST-LAUNCH (owner decision I, 2026-11-23; T-06). It was BLOCKED (counsel) until then, and it **isn't a release blocker**.
 - **Evidence:**
-  - Counsel hasn't reviewed DPDP compliance, verified parental consent for under-18s, the retention period, or GA4 for under-18 visitors.
+  - Counsel hasn't reviewed DPDP compliance, whether a verified parental-consent process is legally needed for under-18 students (owner decision P set no age limit, and no such process exists), the retention period, or GA4 for under-18 visitors.
   - Cloud sync is off in code (`src/lib/sync/policy.ts:15`) and in the database switches.
-- **Action:** counsel review. No production database change, sweep or sync launch happens before sign-off. The retention job, the parental-consent process and the incident runbook depend on counsel's answers.
+- **Action (2026-11-21, historical; superseded by the update below):** counsel review. No production database change, sweep or sync launch happens before sign-off. The retention job, the incident runbook and whether a parental-consent process is legally needed depend on counsel's answers.
 - **Depends on:** counsel.
-- **Done when:** written sign-off exists and the owner authorises each production step.
+- **Done when (historical; superseded by the update below):** written sign-off exists and the owner authorises each production step.
 - **Update (2026-11-23), superseding the Action and Done-when above:** owner decision I moved formal counsel review to **after launch**.
   - Production database steps no longer wait for counsel sign-off; they wait for their own individual approvals (T-13).
   - The notice stays labelled "Draft notice, pending legal review", and no legal approval or compliance is claimed.
+  - **Post-launch follow-up (still open):** counsel's advice on DPDP compliance, on whether a parental-consent process is legally needed for under-18 students, on the retention period and on GA4 for under-18 visitors. The retention job and the incident runbook still depend on that advice.
   - Tracked as T-06 (POST-LAUNCH). This is an owner-accepted legal and privacy risk.
 
 ### F13 · Draft privacy notice and a dependency advisory
