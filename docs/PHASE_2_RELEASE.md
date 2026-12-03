@@ -23,7 +23,7 @@ Technical release notes for the Phase 2 student platform. Legal and privacy revi
   - accounts UI or cloud-sync activation.
 
   Also outstanding: the staging function-ownership check (T-28), CI on `main` (T-34), the dependency advisories (T-35), and a backup and restore policy (T-36).
-- **Open PRs:** #28 (the master audit snapshot) only.
+- **Open PRs:** #31 only (this 2026-12-03 documentation update; open, pending owner review and merge approval). #28 (the master audit snapshot) was **closed** on 2026-12-03 as superseded, unmerged; its branch is kept.
 
 **Release status (2026-12-01, historical; written before the #30 merge; superseded by the block above):** Phase 2 is **RELEASE-INCOMPLETE**. Cloud sync is not production-ready.
 - **Deployed (then):** `main` = production = `328e87a` (#25, merged 2026-11-27; deploy run `45952588959`, success). The account code is live but dormant: `ACCOUNTS_UI_ENABLED = false`, `CLOUD_SYNC_ENABLED = false`.

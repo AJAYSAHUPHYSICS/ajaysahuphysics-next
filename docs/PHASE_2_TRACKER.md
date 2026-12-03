@@ -4,7 +4,7 @@
 - [`PHASE_2_COMPLETION_AUDIT.md`](PHASE_2_COMPLETION_AUDIT.md) is a dated snapshot (2026-11-23, 01:35 UTC).
 - The release notes, runbook and rollback are in [`PHASE_2_RELEASE.md`](PHASE_2_RELEASE.md).
 
-- The whole-project view, with evidence for every claim, is the master audit in #28 (a dated snapshot of 2026-11-25; it adds `docs/ATLAS_MASTER_PROJECT_AUDIT.md` once merged).
+- A whole-project master audit snapshot of 2026-11-25 was proposed in #28. #28 was **closed unmerged on 2026-12-03 as a superseded snapshot**; its branch `docs/atlas-master-project-audit` is kept. The current findings are in "Audit findings (2026-12-03)" below.
 
 Last updated 2026-12-03 (audit reference: the Project ATLAS master audit of 3 December 2026). No legal approval, production database change or production readiness is claimed anywhere in this file.
 
@@ -36,7 +36,7 @@ Last updated 2026-12-03 (audit reference: the Project ATLAS master audit of 3 De
   - any migration on staging or production;
   - the production cutover (T-30);
   - accounts UI or cloud-sync activation (T-21, T-23).
-- **Open PRs:** #28 (the master audit snapshot of 2026-11-25) only.
+- **Open PRs:** #31 only (this 2026-12-03 documentation update; open, pending owner review and merge approval). #28 was **closed** on 2026-12-03 as a superseded snapshot, unmerged; its branch is kept.
 - **New findings (2026-12-03):** see "Audit findings (2026-12-03)" below (T-34 to T-36, plus T-10, T-28 and T-33).
 
 **Update (2026-12-01; historical, written before the #30 merge; superseded by the 2026-12-03 block above).**
@@ -74,7 +74,7 @@ Statuses: COMPLETED · IN PROGRESS · BLOCKED · AWAITING OWNER APPROVAL · POST
 | T-01 | Release baseline: `main` = deployed | COMPLETED | — | — | **Current (2026-12-03):** `ad1f41e` (#30 merge commit) = deploy run `46622503285` (success, 2026-12-01); live site verified 2026-12-01 (Live status). Earlier: `b3f7168` (#26) = deploy run `45570635616` (success, 2026-11-25); site reachable 2026-11-25. Before it: `b18b62e` (#27) = run `45378204301`; `0244587` = deployment `7995693613` | Re-check after every merge |
 | T-02 | Seven student tools, local-first | COMPLETED | — | — | Live 14/14 after the `0244587` deploy (2026-11-23); #27 and #26 changed no page. E2E 90/90 in Chrome, Edge, Firefox and WebKit on the combined tree of #19–#24 (2026-11-23) | — |
 | T-03 | Seven tools: browsers beyond Chrome | COMPLETED (engine level) | — | — | #23 merged (`86e3d59`). Firefox 157 and WebKit 27.2 at E2E 90/90; keyboard 22/22 and 15/15 (12 skipped: 5 H1, 7 Tab-to-link). Non-required `e2e-firefox` and `e2e-webkit` CI on every PR. **Not covered:** real Safari on macOS or iOS | — |
-| T-04 | Documentation reconciled with the release | IN PROGRESS | Owner (merge the 2026-12-03 update; decide #28) | — | **Update (2026-12-01):** #25 (with `supabase/README.md`) was merged on 2026-11-27. #30 reconciles this tracker, `PHASE_2_RELEASE.md`, `supabase/README.md` and `README.md` with migrations 8–10 (commit `e190fca`, committed and pushed to `feat/account-profile-consent` on 2026-12-01). #19 merged (`0244587`). This tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, **merged** 2026-11-25 as `b3f7168`. Their status lines then still described #26 as open; a later tracker correction fixed that. *(Historical, 2026-11-25: `supabase/README.md` (#25) and the master audit (#28) were then still unmerged.)* *(2026-12-01, historical: #25 merged on 2026-11-27; then still unmerged: #28 and #30.)* **Current (2026-12-03):** #30, with that reconciliation, was **merged** on 2026-12-01 as `ad1f41e` and deployed (run `46622503285`). This 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md` isn't merged yet. **Still open:** #28 (the master audit snapshot of 2026-11-25; refresh or close is an owner decision) | Merge this update; decide #28; COMPLETED only once both are done |
+| T-04 | Documentation reconciled with the release | IN PROGRESS | Owner (merge #31) | — | **Update (2026-12-01):** #25 (with `supabase/README.md`) was merged on 2026-11-27. #30 reconciles this tracker, `PHASE_2_RELEASE.md`, `supabase/README.md` and `README.md` with migrations 8–10 (commit `e190fca`, committed and pushed to `feat/account-profile-consent` on 2026-12-01). #19 merged (`0244587`). This tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, **merged** 2026-11-25 as `b3f7168`. Their status lines then still described #26 as open; a later tracker correction fixed that. *(Historical, 2026-11-25: `supabase/README.md` (#25) and the master audit (#28) were then still unmerged.)* *(2026-12-01, historical: #25 merged on 2026-11-27; then still unmerged: #28 and #30.)* **Current (2026-12-03):** #30, with that reconciliation, was **merged** on 2026-12-01 as `ad1f41e` and deployed (run `46622503285`). This 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md` is #31: **open**, pending owner review and merge approval. #28 (the master audit snapshot of 2026-11-25) was **closed** on 2026-12-03 as superseded, unmerged; its branch is kept | Merge #31 (separate owner approval); COMPLETED once it is merged |
 | T-05 | Privacy notice: accurate statements | COMPLETED | — | — | #20 merged (`b238489`); live `/privacy` shows both corrected sentences, still a labelled draft, `noindex`, outside the sitemap | Update it for accounts and cloud sync before activation (T-24) |
 | T-06 | Legal review (F12) | POST-LAUNCH | Owner, counsel | — | Owner decision I: formal counsel review after launch. A dispatch-ready question set (L-1 to L-20) is held privately. **Not legally approved**; a known, owner-accepted risk | Engage counsel after launch |
 | T-07 | F10: read-only inventory tooling and procedure | COMPLETED | — | — | #21 merged (`6d39449`): `schema_inventory.sql` (10 tests); runbook 9, C.1a–C.1d. Read-only first line verified on staging | — |
@@ -169,11 +169,11 @@ This is the only current procedure. `PHASE_2_RELEASE.md` section 9 gives the sam
 | 9 | Security and RLS verified | Staging and PGlite COMPLETED; production BLOCKED |
 | 10 | Accounts UI live and verified | BLOCKED (T-21) |
 | 11 | Cloud sync live and verified | BLOCKED (T-23) |
-| 12 | Documentation matches the release | IN PROGRESS: this tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, merged 2026-11-25 as `b3f7168`. #25 merged (2026-11-27); #30 merged (2026-12-01, `ad1f41e`), with the reconciliation of migrations 8–10. Still unmerged: #28, and the 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md`. `PHASE_2_COMPLETION_AUDIT.md` is a dated snapshot |
-| 13 | Tracker reflects the actual state | IN PROGRESS: #30 merged on 2026-12-01, but `main`'s tracker then still described #30 as open, with two current deployment SHAs. The 2026-12-03 status update corrects both; met once it is merged |
-| 14 | No critical or high unresolved technical security issue | **NOT MET for activation.** It holds only for the current dormant deployment: login hidden; `CLOUD_SYNC_ENABLED = false`; no Phase 2 schema in either production project; no known critical or high issue in what is live. **Open, and blocking activation:** T-10 ("Confirm email", which #25's verified-email gate relies on; #25 itself was merged on 2026-11-27); #30 and Stage 4D (T-31 to T-33); production RLS and permissions can't be verified until the schema is deployed (T-13); function ownership on staging NOT VERIFIED (T-28). **Accepted limitation:** existing Auth accounts are trusted as they stand (decision M) |
+| 12 | Documentation matches the release | IN PROGRESS: this tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, merged 2026-11-25 as `b3f7168`. #25 merged (2026-11-27); #30 merged (2026-12-01, `ad1f41e`), with the reconciliation of migrations 8–10. Still unmerged: the 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md` (#31, open). #28 was closed as superseded on 2026-12-03. `PHASE_2_COMPLETION_AUDIT.md` is a dated snapshot |
+| 13 | Tracker reflects the actual state | IN PROGRESS: #30 merged on 2026-12-01, but `main`'s tracker then still described #30 as open, with two current deployment SHAs. The 2026-12-03 status update (#31) corrects both; met once #31 is merged |
+| 14 | No critical or high unresolved technical security issue | **NOT MET for activation.** It holds only for the current dormant deployment: login hidden; `CLOUD_SYNC_ENABLED = false`; no Phase 2 schema in either production project; no known critical or high issue in what is live. **Open, and blocking activation:** T-10 ("Confirm email", which #25's verified-email gate relies on; #25 itself was merged on 2026-11-27); migrations 8–10 (merged with #30 on 2026-12-01 as files only; not applied) and Stage 4D (T-31 to T-33); production RLS and permissions can't be verified until the schema is deployed (T-13); function ownership on staging NOT VERIFIED (T-28). **Accepted limitation:** existing Auth accounts are trusted as they stand (decision M) |
 
-**Met: 2 of 14** (criteria 2 and 3). Criterion 4 is partial: met for the public site only, which is how the 2026-11-23 version of this table reached 3 of 14. Criteria 13 and 14 were counted as met in `main`'s 2026-11-23 version (4 of 14) and no longer hold. The **6 of 14** in #26's first commit (`8deef97`: criteria 2, 3, 4, 12, 13 and 14) was withdrawn by the owner's review corrections (`df57534`): 12 and 13 can't be met while the documentation is unmerged, and 14 holds only while the platform is dormant. The #26 merge doesn't change the count: 12 and 13 still wait for #25, #28 and this correction. Staging-only results (criteria 8 and 9) don't count, because staging doesn't prove production readiness.
+**Met: 2 of 14** (criteria 2 and 3). Criterion 4 is partial: met for the public site only, which is how the 2026-11-23 version of this table reached 3 of 14. Criteria 13 and 14 were counted as met in `main`'s 2026-11-23 version (4 of 14) and no longer hold. The **6 of 14** in #26's first commit (`8deef97`: criteria 2, 3, 4, 12, 13 and 14) was withdrawn by the owner's review corrections (`df57534`): 12 and 13 can't be met while the documentation is unmerged, and 14 holds only while the platform is dormant. The #26 merge doesn't change the count: 12 and 13 still wait for #25, #28 and this correction. *(Current, 2026-12-03: #25 and #30 are merged and #28 was closed as superseded; 12 and 13 wait for #31.)* Staging-only results (criteria 8 and 9) don't count, because staging doesn't prove production readiness.
 
 ### Merged PRs (2026-11-23)
 All six were merged in the authorised order:
@@ -214,7 +214,7 @@ All six were merged in the authorised order:
 | #25 (verified email, M1 fix, no age limit) | Not recorded here | `328e87a` (merge commit) | `45952588959` (success) | 2026-11-27 | Not recorded here |
 | #30 (profile and consent forms, withdrawal, migrations 8–10 as files, frame guard) | `4f13d83` (tree identical to the merge commit) | `ad1f41e` (regular merge commit, owner's choice) | `46622503285` (success) | 2026-12-01 | The `/privacy` paragraph; Google Analytics not configured on `/auth/` pages; the frame guard. Live-verified 2026-12-01 (Live status) |
 
-*Open (2026-12-01, historical): #28 and #30.* **Open (2026-12-03):** #28 (the master audit) only.
+*Open (2026-12-01, historical): #28 and #30.* **Open (2026-12-03):** #31 (this documentation update; pending owner review and merge approval) only. #28 (the master audit snapshot) was closed unmerged on 2026-12-03 as superseded; its branch is kept.
 
 ### Owner approval register (2026-11-25)
 | ID | Decision | Effect here |
@@ -238,7 +238,7 @@ All six were merged in the authorised order:
 | — | Fresh start: the Phase 2 database goes to the new project `fuznyurpfqgjricivopd`; no old Auth account or data is migrated (2026-11-24) | T-08, T-09, T-25, T-30 |
 | — | Merge #27, the staging guard allow-list (2026-11-24) | T-27 (done) |
 | — | Merge #26, the documentation reconciliation (2026-11-25) | T-04 (done: `b3f7168`) |
-| — | Phase 2 is the complete scope; keep a GitHub master audit (#28) and a separate management dashboard (2026-11-25) | Decision H; T-04 |
+| — | Phase 2 is the complete scope; keep a GitHub master audit (#28) and a separate management dashboard (2026-11-25). *(#28 itself was closed unmerged on 2026-12-03 as a superseded snapshot.)* | Decision H; T-04 |
 | P | **No age limit** (2026-11-26: "There will be NO AGE LIMIT on this website"): students of any age may register, use their account and record their own consents; cloud sync has no age rule; no parental consent is required, and none can be recorded. Supersedes decision O. A product decision, not a statement of legal compliance. The same day, the owner also dropped the `terms` consent requirement (no Terms of Use document exists yet) | T-23 (every student), T-23b (superseded); migration `20261126000000` (#25, `328e87a`; staging 2026-11-27; production in T-13) |
 | — | Decision J, option B (2026-11-27): withdrawing cloud-copy consent deletes the cloud copy; the browser's progress stays | T-24, T-31 |
 | — | Consent cap, Option A (2026-11-28): past 200 rows, 20 genuine changes per rolling 24 hours; a genuine withdrawal is always recorded; repeats are skipped | T-31 |
@@ -249,11 +249,13 @@ All six were merged in the authorised order:
 | — | Commit and push #30's three commits and update its CI (2026-11-30); the documentation and PR description update (2026-12-01). Neither authorises a merge, a migration or activation | T-31, T-32 |
 | — | Merge #30 as a regular merge commit, and its automatic deployment (2026-12-01). It authorised only that merge and deployment, not database migrations, sync activation or further implementation | T-31, T-32 (done: `ad1f41e`, run `46622503285`) |
 | — | Documentation-only update of this tracker and `PHASE_2_RELEASE.md` from the master audit of 2026-12-03. No commit, push or merge is included | T-04 |
+| — | Commit and push the 2026-12-03 update on a new branch from `origin/main` and open a documentation-only PR; close #28 as a superseded snapshot, keeping its branch and commits (2026-12-03). *Done: #31 opened (commit `1133b9c`); #28 closed. #31 remains open, pending owner review; its merge needs a separate approval* | T-04 |
+| — | A documentation-only correction commit on #31, updating the #28 references after its closure (2026-12-03) | T-04 |
 
 **Not covered by any approval yet (2026-12-03):**
 - the staging ownership check's run (T-28);
 - the new project's Auth settings (T-10);
-- committing and merging the 2026-12-03 status update; refreshing or closing #28 (#30 was merged on 2026-12-01);
+- merging #31, the 2026-12-03 status update (#30 was merged on 2026-12-01; #28 was closed on 2026-12-03);
 - CI on `main` (T-34), the dependency update (T-35), and the backup and restore policy (T-36);
 - starting Stage 4D (T-33);
 - the Edge Function deployment and its secret (T-12);
@@ -271,7 +273,7 @@ All six were merged in the authorised order:
 - **Local validation** on the same tree: `npm test` 734 passed, 1 skipped; `tsc` and lint exit 0; the new check's source rules caught 21/21 mutations.
 - **After both runs, read back independently:** all three launch switches `'false'`; synthetic accounts removed (0 Auth users); 0 rows in the 10 application tables; `deletion_log` gained 3 and then 2 PII-free rows, as expected.
 - **Not verified:** an authenticated unverified account's study-table reads on staging (no such session exists while "Confirm email" is on; `db-verified-email.test.ts` covers the policy). Staging "Confirm email" relies on the owner's confirmation; the refused sign-in is consistent with it. T-28 was reviewed by the owner; its result isn't recorded here.
-- **Still incomplete:** T-10, T-12, T-13 and T-30 in production, merging #30 and #28 (#25 was merged on 2026-11-27; *#30 was merged later, on 2026-12-01*), Stage 4D (T-33), and activation. **Phase 2 stays RELEASE-INCOMPLETE; no production deployment, release or readiness is claimed.**
+- **Still incomplete:** T-10, T-12, T-13 and T-30 in production, merging #30 and #28 (#25 was merged on 2026-11-27; *#30 was merged later, on 2026-12-01; #28 was closed unmerged on 2026-12-03 as superseded*), Stage 4D (T-33), and activation. **Phase 2 stays RELEASE-INCOMPLETE; no production deployment, release or readiness is claimed.**
 
 ### Audit findings (2026-12-03)
 From the read-only master audit of 3 December 2026. **None of these is authorised for action yet.** Phase 2 stays **RELEASE-INCOMPLETE**.
