@@ -6,16 +6,17 @@
 
 - A whole-project master audit snapshot of 2026-11-25 was proposed in #28. #28 was **closed unmerged on 2026-12-03 as a superseded snapshot**; its branch `docs/atlas-master-project-audit` is kept. The current findings are in "Audit findings (2026-12-03)" below.
 
-Last updated 2026-12-03 (audit reference: the Project ATLAS master audit of 3 December 2026). No legal approval, production database change or production readiness is claimed anywhere in this file.
+Last updated 2026-12-03 (post-merge cleanup after #31; audit reference: the Project ATLAS master audit of 3 December 2026). No legal approval, production database change or production readiness is claimed anywhere in this file.
 
 ## Live status (current: 2026-12-03)
 **Overall: RELEASE-INCOMPLETE.** Phase 2 is the complete scope: student accounts, verified email, account management, cloud sync, security, privacy and deletion (owner decision H, reaffirmed 2026-11-25).
 
 **Current (2026-12-03). This block is authoritative.** The dated updates below it are historical; where they disagree, this block applies.
-- **Current production deployment (the only current entry):** `main` = production = `ad1f41e8573007c561ffe30dbedec6f1040eb952`.
-  - This is the merge commit of #30: a regular merge commit, merged 2026-12-01 10:02 UTC on the owner's authorisation.
-  - The tested PR head was `4f13d8325c0e7c7e8053447480fe90c71521c5b3`. The merge commit's tree is identical to it (tree `4dd5094`). `ci`, `db-concurrency`, `e2e-firefox` and `e2e-webkit` all passed on that head.
-  - Deploy run `46622503285` succeeded on 2026-12-01: `build` finished 10:03:45 UTC, `deploy` 10:03:57 UTC.
+- **Current production deployment (the only current entry):** `main` = production = `542db12c7e142d2c8c8cb424cb5df884667d40a8`.
+  - This is the merge commit of #31 (regular merge commit, merged 2026-12-03 09:27 UTC; documentation only: it changed only this tracker and `PHASE_2_RELEASE.md`). Its automatic deploy run `47076261676` succeeded on 2026-12-03 (`deploy` 09:28:56 UTC). The live site was not separately checked after that run.
+  - **Last application change:** `ad1f41e8573007c561ffe30dbedec6f1040eb952`, the merge commit of #30: a regular merge commit, merged 2026-12-01 10:02 UTC on the owner's authorisation.
+    - The tested PR head was `4f13d8325c0e7c7e8053447480fe90c71521c5b3`. The merge commit's tree is identical to it (tree `4dd5094`). `ci`, `db-concurrency`, `e2e-firefox` and `e2e-webkit` all passed on that head.
+    - Deploy run `46622503285` succeeded on 2026-12-01: `build` finished 10:03:45 UTC, `deploy` 10:03:57 UTC.
 - **Production verification (2026-12-01):** completed, read-only, in headless Chrome at desktop width and at 390 px. No sign-in and no account was created.
   - **Result:** the live site behaves as expected; no critical or major issue was found.
   - `/privacy/`: the paragraph changed by #30 is live.
@@ -36,7 +37,7 @@ Last updated 2026-12-03 (audit reference: the Project ATLAS master audit of 3 De
   - any migration on staging or production;
   - the production cutover (T-30);
   - accounts UI or cloud-sync activation (T-21, T-23).
-- **Open PRs:** #31 only (this 2026-12-03 documentation update; open, pending owner review and merge approval). #28 was **closed** on 2026-12-03 as a superseded snapshot, unmerged; its branch is kept.
+- **Open PRs:** none (2026-12-03, after the #31 merge). #31, the 2026-12-03 status update, was **merged** on 2026-12-03 as `542db12`. #28 was **closed** on 2026-12-03 as a superseded snapshot, unmerged; its branch is kept.
 - **New findings (2026-12-03):** see "Audit findings (2026-12-03)" below (T-34 to T-36, plus T-10, T-28 and T-33).
 
 **Update (2026-12-01; historical, written before the #30 merge; superseded by the 2026-12-03 block above).**
@@ -71,10 +72,10 @@ Statuses: COMPLETED · IN PROGRESS · BLOCKED · AWAITING OWNER APPROVAL · POST
 
 | ID | Workstream | Status | Owner | Dependency | Evidence | Next action |
 |---|---|---|---|---|---|---|
-| T-01 | Release baseline: `main` = deployed | COMPLETED | — | — | **Current (2026-12-03):** `ad1f41e` (#30 merge commit) = deploy run `46622503285` (success, 2026-12-01); live site verified 2026-12-01 (Live status). Earlier: `b3f7168` (#26) = deploy run `45570635616` (success, 2026-11-25); site reachable 2026-11-25. Before it: `b18b62e` (#27) = run `45378204301`; `0244587` = deployment `7995693613` | Re-check after every merge |
+| T-01 | Release baseline: `main` = deployed | COMPLETED | — | — | **Current (2026-12-03):** `542db12` (#31 merge commit, documentation only) = deploy run `47076261676` (success, 2026-12-03). **Last application change:** `ad1f41e` (#30 merge commit) = deploy run `46622503285` (success, 2026-12-01); live site verified 2026-12-01 (Live status). Earlier: `b3f7168` (#26) = deploy run `45570635616` (success, 2026-11-25); site reachable 2026-11-25. Before it: `b18b62e` (#27) = run `45378204301`; `0244587` = deployment `7995693613` | Re-check after every merge |
 | T-02 | Seven student tools, local-first | COMPLETED | — | — | Live 14/14 after the `0244587` deploy (2026-11-23); #27 and #26 changed no page. E2E 90/90 in Chrome, Edge, Firefox and WebKit on the combined tree of #19–#24 (2026-11-23) | — |
 | T-03 | Seven tools: browsers beyond Chrome | COMPLETED (engine level) | — | — | #23 merged (`86e3d59`). Firefox 157 and WebKit 27.2 at E2E 90/90; keyboard 22/22 and 15/15 (12 skipped: 5 H1, 7 Tab-to-link). Non-required `e2e-firefox` and `e2e-webkit` CI on every PR. **Not covered:** real Safari on macOS or iOS | — |
-| T-04 | Documentation reconciled with the release | IN PROGRESS | Owner (merge #31) | — | **Update (2026-12-01):** #25 (with `supabase/README.md`) was merged on 2026-11-27. #30 reconciles this tracker, `PHASE_2_RELEASE.md`, `supabase/README.md` and `README.md` with migrations 8–10 (commit `e190fca`, committed and pushed to `feat/account-profile-consent` on 2026-12-01). #19 merged (`0244587`). This tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, **merged** 2026-11-25 as `b3f7168`. Their status lines then still described #26 as open; a later tracker correction fixed that. *(Historical, 2026-11-25: `supabase/README.md` (#25) and the master audit (#28) were then still unmerged.)* *(2026-12-01, historical: #25 merged on 2026-11-27; then still unmerged: #28 and #30.)* **Current (2026-12-03):** #30, with that reconciliation, was **merged** on 2026-12-01 as `ad1f41e` and deployed (run `46622503285`). This 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md` is #31: **open**, pending owner review and merge approval. #28 (the master audit snapshot of 2026-11-25) was **closed** on 2026-12-03 as superseded, unmerged; its branch is kept | Merge #31 (separate owner approval); COMPLETED once it is merged |
+| T-04 | Documentation reconciled with the release | IN PROGRESS | Owner (merge the post-merge cleanup) | — | **Update (2026-12-01):** #25 (with `supabase/README.md`) was merged on 2026-11-27. #30 reconciles this tracker, `PHASE_2_RELEASE.md`, `supabase/README.md` and `README.md` with migrations 8–10 (commit `e190fca`, committed and pushed to `feat/account-profile-consent` on 2026-12-01). #19 merged (`0244587`). This tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, **merged** 2026-11-25 as `b3f7168`. Their status lines then still described #26 as open; a later tracker correction fixed that. *(Historical, 2026-11-25: `supabase/README.md` (#25) and the master audit (#28) were then still unmerged.)* *(2026-12-01, historical: #25 merged on 2026-11-27; then still unmerged: #28 and #30.)* **Current (2026-12-03):** #30, with that reconciliation, was **merged** on 2026-12-01 as `ad1f41e` and deployed (run `46622503285`). This 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md` is #31, **merged** on 2026-12-03 as `542db12` (regular merge commit; automatic deploy run `47076261676`, success). Its own status lines still described it as open; the post-merge cleanup corrects them. #28 (the master audit snapshot of 2026-11-25) was **closed** on 2026-12-03 as superseded, unmerged; its branch is kept | Merge the post-merge cleanup (separate owner approval); then COMPLETED |
 | T-05 | Privacy notice: accurate statements | COMPLETED | — | — | #20 merged (`b238489`); live `/privacy` shows both corrected sentences, still a labelled draft, `noindex`, outside the sitemap | Update it for accounts and cloud sync before activation (T-24) |
 | T-06 | Legal review (F12) | POST-LAUNCH | Owner, counsel | — | Owner decision I: formal counsel review after launch. A dispatch-ready question set (L-1 to L-20) is held privately. **Not legally approved**; a known, owner-accepted risk | Engage counsel after launch |
 | T-07 | F10: read-only inventory tooling and procedure | COMPLETED | — | — | #21 merged (`6d39449`): `schema_inventory.sql` (10 tests); runbook 9, C.1a–C.1d. Read-only first line verified on staging | — |
@@ -169,11 +170,11 @@ This is the only current procedure. `PHASE_2_RELEASE.md` section 9 gives the sam
 | 9 | Security and RLS verified | Staging and PGlite COMPLETED; production BLOCKED |
 | 10 | Accounts UI live and verified | BLOCKED (T-21) |
 | 11 | Cloud sync live and verified | BLOCKED (T-23) |
-| 12 | Documentation matches the release | IN PROGRESS: this tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, merged 2026-11-25 as `b3f7168`. #25 merged (2026-11-27); #30 merged (2026-12-01, `ad1f41e`), with the reconciliation of migrations 8–10. Still unmerged: the 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md` (#31, open). #28 was closed as superseded on 2026-12-03. `PHASE_2_COMPLETION_AUDIT.md` is a dated snapshot |
-| 13 | Tracker reflects the actual state | IN PROGRESS: #30 merged on 2026-12-01, but `main`'s tracker then still described #30 as open, with two current deployment SHAs. The 2026-12-03 status update (#31) corrects both; met once #31 is merged |
+| 12 | Documentation matches the release | IN PROGRESS: this tracker, `PHASE_2_RELEASE.md` and `README.md` were reconciled in #26, merged 2026-11-25 as `b3f7168`. #25 merged (2026-11-27); #30 merged (2026-12-01, `ad1f41e`), with the reconciliation of migrations 8–10. The 2026-12-03 status update of this tracker and `PHASE_2_RELEASE.md` (#31) was merged on 2026-12-03 as `542db12`; its status lines still described #31 as open, and the post-merge cleanup corrects them. #28 was closed as superseded on 2026-12-03. `PHASE_2_COMPLETION_AUDIT.md` is a dated snapshot |
+| 13 | Tracker reflects the actual state | IN PROGRESS: #30 merged on 2026-12-01, but `main`'s tracker then still described #30 as open, with two current deployment SHAs. The 2026-12-03 status update (#31, merged 2026-12-03 as `542db12`) corrects both, but still described itself as open; met once the post-merge cleanup is merged |
 | 14 | No critical or high unresolved technical security issue | **NOT MET for activation.** It holds only for the current dormant deployment: login hidden; `CLOUD_SYNC_ENABLED = false`; no Phase 2 schema in either production project; no known critical or high issue in what is live. **Open, and blocking activation:** T-10 ("Confirm email", which #25's verified-email gate relies on; #25 itself was merged on 2026-11-27); migrations 8–10 (merged with #30 on 2026-12-01 as files only; not applied) and Stage 4D (T-31 to T-33); production RLS and permissions can't be verified until the schema is deployed (T-13); function ownership on staging NOT VERIFIED (T-28). **Accepted limitation:** existing Auth accounts are trusted as they stand (decision M) |
 
-**Met: 2 of 14** (criteria 2 and 3). Criterion 4 is partial: met for the public site only, which is how the 2026-11-23 version of this table reached 3 of 14. Criteria 13 and 14 were counted as met in `main`'s 2026-11-23 version (4 of 14) and no longer hold. The **6 of 14** in #26's first commit (`8deef97`: criteria 2, 3, 4, 12, 13 and 14) was withdrawn by the owner's review corrections (`df57534`): 12 and 13 can't be met while the documentation is unmerged, and 14 holds only while the platform is dormant. *Historical (2026-11-25): the #26 merge didn't change the count; 12 and 13 then waited for #25, #28 and that tracker correction.* **Current (2026-12-03):** #25 (merged 2026-11-27) and #30 (merged 2026-12-01, `ad1f41e`) are merged, and #28 was closed unmerged on 2026-12-03 as superseded. Criteria 12 and 13 now wait only for #31. Staging-only results (criteria 8 and 9) don't count, because staging doesn't prove production readiness.
+**Met: 2 of 14** (criteria 2 and 3). Criterion 4 is partial: met for the public site only, which is how the 2026-11-23 version of this table reached 3 of 14. Criteria 13 and 14 were counted as met in `main`'s 2026-11-23 version (4 of 14) and no longer hold. The **6 of 14** in #26's first commit (`8deef97`: criteria 2, 3, 4, 12, 13 and 14) was withdrawn by the owner's review corrections (`df57534`): 12 and 13 can't be met while the documentation is unmerged, and 14 holds only while the platform is dormant. *Historical (2026-11-25): the #26 merge didn't change the count; 12 and 13 then waited for #25, #28 and that tracker correction.* **Current (2026-12-03):** #25 (merged 2026-11-27) and #30 (merged 2026-12-01, `ad1f41e`) are merged, and #28 was closed unmerged on 2026-12-03 as superseded. #31 was merged on 2026-12-03 (`542db12`); criteria 12 and 13 now wait only for the post-merge cleanup. Staging-only results (criteria 8 and 9) don't count, because staging doesn't prove production readiness.
 
 ### Merged PRs (2026-11-23)
 All six were merged in the authorised order:
@@ -213,8 +214,9 @@ All six were merged in the authorised order:
 | #29 (tracker: record the #26 merge) | Not recorded here | `b9527e2` | `45581909462` (success) | 2026-11-25 | None |
 | #25 (verified email, M1 fix, no age limit) | Not recorded here | `328e87a` (merge commit) | `45952588959` (success) | 2026-11-27 | Not recorded here |
 | #30 (profile and consent forms, withdrawal, migrations 8–10 as files, frame guard) | `4f13d83` (tree identical to the merge commit) | `ad1f41e` (regular merge commit, owner's choice) | `46622503285` (success) | 2026-12-01 | The `/privacy` paragraph; Google Analytics not configured on `/auth/` pages; the frame guard. Live-verified 2026-12-01 (Live status) |
+| #31 (Phase 2 tracker and release status update, 2026-12-03) | `fd80e5c` (tree identical to the merge commit) | `542db12` (regular merge commit) | `47076261676` (success) | 2026-12-03 | None (documentation only) |
 
-*Open (2026-12-01, historical): #28 and #30.* **Open (2026-12-03):** #31 (this documentation update; pending owner review and merge approval) only. #28 (the master audit snapshot) was closed unmerged on 2026-12-03 as superseded; its branch is kept.
+*Open (2026-12-01, historical): #28 and #30.* **Open (2026-12-03, after the #31 merge):** none. #28 (the master audit snapshot) was closed unmerged on 2026-12-03 as superseded; its branch is kept.
 
 ### Owner approval register (2026-11-25)
 | ID | Decision | Effect here |
@@ -249,13 +251,14 @@ All six were merged in the authorised order:
 | — | Commit and push #30's three commits and update its CI (2026-11-30); the documentation and PR description update (2026-12-01). Neither authorises a merge, a migration or activation | T-31, T-32 |
 | — | Merge #30 as a regular merge commit, and its automatic deployment (2026-12-01). It authorised only that merge and deployment, not database migrations, sync activation or further implementation | T-31, T-32 (done: `ad1f41e`, run `46622503285`) |
 | — | Documentation-only update of this tracker and `PHASE_2_RELEASE.md` from the master audit of 2026-12-03. No commit, push or merge is included | T-04 |
-| — | Commit and push the 2026-12-03 update on a new branch from `origin/main` and open a documentation-only PR; close #28 as a superseded snapshot, keeping its branch and commits (2026-12-03). *Done: #31 opened (commit `1133b9c`); #28 closed. #31 remains open, pending owner review; its merge needs a separate approval* | T-04 |
-| — | A documentation-only correction commit on #31, updating the #28 references after its closure (2026-12-03) | T-04 |
+| — | Commit and push the 2026-12-03 update on a new branch from `origin/main` and open a documentation-only PR; close #28 as a superseded snapshot, keeping its branch and commits (2026-12-03). *Done: #31 opened (commit `1133b9c`); #28 closed. #31 was later merged under a separate approval (below)* | T-04 |
+| — | A documentation-only correction commit on #31, updating the #28 references after its closure (2026-12-03) | T-04 (done: `d2323cd`) |
+| — | A documentation-only cleanup commit on #31, separating historical and current #25, #28 and #30 status (2026-12-03) | T-04 (done: `fd80e5c`) |
+| — | Merge #31 as a regular merge commit (2026-12-03). Documentation only; it did not authorise any migration, Auth change, feature-flag change or activation | T-04 (done: `542db12`, automatic deploy run `47076261676`, success) |
 
 **Not covered by any approval yet (2026-12-03):**
 - the staging ownership check's run (T-28);
 - the new project's Auth settings (T-10);
-- merging #31, the 2026-12-03 status update (#30 was merged on 2026-12-01; #28 was closed on 2026-12-03);
 - CI on `main` (T-34), the dependency update (T-35), and the backup and restore policy (T-36);
 - starting Stage 4D (T-33);
 - the Edge Function deployment and its secret (T-12);

@@ -3,7 +3,8 @@
 Technical release notes for the Phase 2 student platform. Legal and privacy review material is kept privately. **Cloud sync of study data stays OFF**, in code (`CLOUD_SYNC_ENABLED = false`) and in the database (`app_config` switches `'false'`), until its release gates pass (tracker T-23) and the owner's launch conditions are met (decision L). **Formal legal review is scheduled after launch** (owner decision I, 2026-11-23): an accepted legal and privacy risk. The privacy notice stays labelled "Draft notice, pending legal review", and no legal approval or compliance is claimed.
 
 **Release status (2026-12-03; current):** Phase 2 is **RELEASE-INCOMPLETE**. Cloud sync is not production-ready. Audit reference: the Project ATLAS master audit of 3 December 2026; details in [`PHASE_2_TRACKER.md`](PHASE_2_TRACKER.md), Live status.
-- **Deployed (current):** `main` = production = `ad1f41e` (#30, **merged** 2026-12-01 as a regular merge commit; tested head `4f13d83`, whose tree is identical). Deploy run `46622503285` succeeded on 2026-12-01.
+- **Deployed (current):** `main` = production = `542db12` (#31, documentation only, **merged** 2026-12-03 as a regular merge commit). Its automatic deploy run `47076261676` succeeded on 2026-12-03; the live site was not separately checked after it.
+  - **Last application change:** `ad1f41e` (#30, **merged** 2026-12-01 as a regular merge commit; tested head `4f13d83`, whose tree is identical). Deploy run `46622503285` succeeded on 2026-12-01.
 - **Production verification (2026-12-01):** read-only, desktop and 390 px. The live site behaves as expected, with no critical or major issue.
   - The `/privacy` paragraph from #30 is live.
   - `/account` shows the cloud copy as not available yet, with no account controls.
@@ -23,7 +24,7 @@ Technical release notes for the Phase 2 student platform. Legal and privacy revi
   - accounts UI or cloud-sync activation.
 
   Also outstanding: the staging function-ownership check (T-28), CI on `main` (T-34), the dependency advisories (T-35), and a backup and restore policy (T-36).
-- **Open PRs:** #31 only (this 2026-12-03 documentation update; open, pending owner review and merge approval). #28 (the master audit snapshot) was **closed** on 2026-12-03 as superseded, unmerged; its branch is kept.
+- **Open PRs:** none (2026-12-03, after the #31 merge). #31, this status update, was **merged** on 2026-12-03 as `542db12`. #28 (the master audit snapshot) was **closed** on 2026-12-03 as superseded, unmerged; its branch is kept.
 
 **Release status (2026-12-01, historical; written before the #30 merge; superseded by the block above):** Phase 2 is **RELEASE-INCOMPLETE**. Cloud sync is not production-ready.
 - **Deployed (then):** `main` = production = `328e87a` (#25, merged 2026-11-27; deploy run `45952588959`, success). The account code is live but dormant: `ACCOUNTS_UI_ENABLED = false`, `CLOUD_SYNC_ENABLED = false`.
