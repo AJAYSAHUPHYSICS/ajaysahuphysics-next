@@ -2,19 +2,42 @@
 
 Technical release notes for the Phase 2 student platform. Legal and privacy review material is kept privately. **Cloud sync of study data stays OFF**, in code (`CLOUD_SYNC_ENABLED = false`) and in the database (`app_config` switches `'false'`), until its release gates pass (tracker T-23) and the owner's launch conditions are met (decision L). **Formal legal review is scheduled after launch** (owner decision I, 2026-11-23): an accepted legal and privacy risk. The privacy notice stays labelled "Draft notice, pending legal review", and no legal approval or compliance is claimed.
 
-**Release status (2026-12-01):** Phase 2 is **RELEASE-INCOMPLETE**. Cloud sync is not production-ready.
-- **Deployed:** `main` = production = `328e87a` (#25, merged 2026-11-27; deploy run `45952588959`, success). The account code is live but dormant: `ACCOUNTS_UI_ENABLED = false`, `CLOUD_SYNC_ENABLED = false`.
-- **Database migrations: ten** in the repository once #30 merges (seven on `main`).
+**Release status (2026-12-03; current):** Phase 2 is **RELEASE-INCOMPLETE**. Cloud sync is not production-ready. Audit reference: the Project ATLAS master audit of 3 December 2026; details in [`PHASE_2_TRACKER.md`](PHASE_2_TRACKER.md), Live status.
+- **Deployed (current):** `main` = production = `ad1f41e` (#30, **merged** 2026-12-01 as a regular merge commit; tested head `4f13d83`, whose tree is identical). Deploy run `46622503285` succeeded on 2026-12-01.
+- **Production verification (2026-12-01):** read-only, desktop and 390 px. The live site behaves as expected, with no critical or major issue.
+  - The `/privacy` paragraph from #30 is live.
+  - `/account` shows the cloud copy as not available yet, with no account controls.
+  - The `/auth/*` pages load.
+  - Minor: the auth pages' "log in" wording refers to a hidden control.
+- **The account code is live but dormant.** Both feature flags are **OFF**: `ACCOUNTS_UI_ENABLED = false`, `CLOUD_SYNC_ENABLED = false`. Every `app_config` switch is `'false'`.
+- **Database migrations (ten). A merged file is not an applied migration:**
+  - **`main`:** all ten migration files are present; 8–10 were merged with #30.
+  - **Staging:** migrations 1–7 applied (2026-11-27). **8, 9 and 10 are not applied.**
+  - **Production:** **none** of the ten applied, in either project.
+  - **Migration 10 stays blocked until Stage 4D is implemented and verified** (section 3).
+- **Stage 4D: NOT STARTED** (tracker T-33 lists its seven outstanding items).
+- **Not done and not authorised:**
+  - production Auth configuration (T-10, outstanding);
+  - any migration on staging or production;
+  - the cutover (T-30);
+  - accounts UI or cloud-sync activation.
+
+  Also outstanding: the staging function-ownership check (T-28), CI on `main` (T-34), the dependency advisories (T-35), and a backup and restore policy (T-36).
+- **Open PRs:** #31 only (this 2026-12-03 documentation update; open, pending owner review and merge approval). #28 (the master audit snapshot) was **closed** on 2026-12-03 as superseded, unmerged; its branch is kept.
+
+**Release status (2026-12-01, historical; written before the #30 merge; superseded by the block above):** Phase 2 is **RELEASE-INCOMPLETE**. Cloud sync is not production-ready.
+- **Deployed (then):** `main` = production = `328e87a` (#25, merged 2026-11-27; deploy run `45952588959`, success). The account code is live but dormant: `ACCOUNTS_UI_ENABLED = false`, `CLOUD_SYNC_ENABLED = false`.
+- **Database migrations: ten** in the repository once #30 merges (then seven on `main`).
   - **Staging:** migrations 1–7 applied (2026-11-27). Migrations 8, 9 and 10 aren't applied.
   - **Production:** none of the ten in either project.
-- **#30 (open):** migrations 8–10 and the app's account management:
+- **#30 (then open; merged 2026-12-01 as `ad1f41e`):** migrations 8–10 and the app's account management:
   - F-01: recording a cloud-copy withdrawal deletes the cloud copy in the same transaction (migration 9);
   - atomic cloud seeding and function-only cloud writes (migration 10);
   - the withdrawal confirmation and the safe reconnect choices in the app.
 
   Verified in PGlite, against disposable local PostgreSQL 17, and in GitHub Actions on `a9df9f5`: `ci`, `db-concurrency` (both suites), `e2e-firefox`, `e2e-webkit`. **Not verified on Supabase staging or in production.**
 - **Stage 4D (the client for migration 10): NOT STARTED.** The app still writes cloud rows directly, which migration 10 revokes, and doesn't call `seed_cloud_copy()` or `push_cloud_rows()`. **Migration 10 must not be applied to staging or production until Stage 4D is implemented and ready** (section 3).
-- **Open PRs:** #30 and #28 (the master audit).
+- **Open PRs (then):** #30 and #28 (the master audit).
 
 **Release status (2026-11-25, historical; superseded by the block above):**
 - **Deployed:** `main` = production = `b3f7168` (#26, the documentation reconciliation, merged 2026-11-25; deploy run `45570635616`, success). Before it: `b18b62e` (#27, the staging guard allow-list; run `45378204301`). All Phase 2 PRs up to #27, plus #26, are merged and deployed; the account code is live but **dormant**:
@@ -131,7 +154,7 @@ Each merge into `main` deploys the site. #7, #10 and #15 belong together: #10 ho
 | `20261127000000_withdraw_cloud_copies.sql` (#30) | Decision J and F-01: withdrawal deletes the cloud copy (section 6); consent cap; profile-first lock order; `profiles.cloud_generation` |
 | `20261130120000_seed_cloud_copy.sql` (#30) | Atomic cloud seeding and function-only cloud writes (section 6). **Needs Stage 4D** |
 
-**Deployment order:** ten migrations, in filename order, as listed above. Status: on staging, 1–7 are applied; 8–10 aren't applied anywhere; production has none.
+**Deployment order:** ten migrations, in filename order, as listed above. Status (2026-12-03): all ten files are on `main` (8–10 since #30, `ad1f41e`); on staging, 1–7 are applied; 8–10 aren't applied anywhere; production has none. Being on `main` doesn't mean applied.
 
 **Migration 10 and Stage 4D.** The app still writes cloud rows with direct upserts (`src/lib/sync/supabase-remote.ts`); migration 10 revokes them, and no app code calls `seed_cloud_copy()` or `push_cloud_rows()` yet (Stage 4D, not started). So **migration 10 must not be applied to staging or production until Stage 4D is implemented and ready**, and cloud sync must never be switched on with only one of the two in place. The failure would be closed: uploads refused (42501), nothing corrupted, but no working sync. Migrations 8 and 9 don't need Stage 4D. Because `db push` applies every pending migration, a push of 8 and 9 alone must come from a migrations directory that stops at the ninth, with a dry run listing exactly those.
 
@@ -296,7 +319,7 @@ The required `ci` check doesn't require branches to be up to date with `main` (F
    *Status (2026-12-01): migrations 6 and 7 were applied to staging on 2026-11-27; `test:staging:verified-email` 38/38 and `test:staging:release` 63/63.*
 2. **A:** the new project's Auth settings with **"Confirm email" on**, read back afterwards. This comes **before merging #25** and before any migration. *Status: still awaiting approval (T-10); #25 was merged on 2026-11-27, so this now precedes the production migrations and activation.*
 3. **Merge #25,** so the sixth migration and the M1 sync fix are on `main`. *Done: `328e87a`, 2026-11-27.*
-   - **Then migrations 8–10 (#30):** merge #30 (owner approval). Then, each separately approved, on staging: the dry run and apply of migrations 8 and 9 only, and a staging check of the withdrawal that never enables sync. **Migration 10 waits for Stage 4D** (section 3): Stage 4D, then migration 10 on staging with seeding, pushing and the 1 MB limit checked there, and the staging checks updated for it.
+   - **Then migrations 8–10 (#30):** **done:** #30 was merged on 2026-12-01 as `ad1f41e`, with the owner's approval (deploy run `46622503285`). The merge put the migration files on `main` and applied none of them. Then, each separately approved, on staging: the dry run and apply of migrations 8 and 9 only, and a staging check of the withdrawal that never enables sync. **Migration 10 waits for Stage 4D** (section 3): Stage 4D, then migration 10 on staging with seeding, pushing and the 1 MB limit checked there, and the staging checks updated for it.
 4. **C.1a:** re-run the new project's read-only inventory and preflight just before the first migration. Expect an empty project apart from the platform function `rls_auto_enable()`, and an empty migration history.
 5. **C.2.1:** deploy the `delete-account` function and set its secret, **before the migrations**.
 6. **C.2.4:** the **ten migrations, each separately approved**, applied consecutively in one window, then the post-migration verification. Migration 10 only once Stage 4D is ready and migration 10 has been rehearsed on staging (step 3); until then, stop after the ninth.
@@ -407,7 +430,7 @@ The required `ci` check doesn't require branches to be up to date with `main` (F
    - a verified C.1b backup;
    - "Confirm email" on (A);
    - #25 merged (done, `328e87a`);
-   - for migrations 8–10, #30 merged and their staging rehearsal (step 3); for migration 10, Stage 4D ready;
+   - for migrations 8–10, #30 merged (done, `ad1f41e`) and their staging rehearsal (step 3; not done); for migration 10, Stage 4D implemented and verified (not started);
    - the function deployed (C.2.1).
 2. **Production Supabase**, after verifying the project ref:
    1. Deploy `delete-account` with `--use-api` (`verify_jwt` off comes from `supabase/config.toml`; `--no-verify-jwt` is harmless to add) and set `ATLAS_DELETION_SWEEP_SECRET` (no `ATLAS_ALLOWED_ORIGINS`) **before** the migrations. Without the tables, the function can't read the gate, so it refuses requests (503) and changes nothing.
