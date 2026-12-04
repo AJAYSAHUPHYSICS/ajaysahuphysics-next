@@ -37,7 +37,7 @@ Last updated 2026-12-03 (post-merge cleanup after #31; audit reference: the Proj
   - any migration on staging or production;
   - the production cutover (T-30);
   - accounts UI or cloud-sync activation (T-21, T-23).
-- **Open PRs:** none (2026-12-03, after the #31 merge). #31, the 2026-12-03 status update, was **merged** on 2026-12-03 as `542db12`. #28 was **closed** on 2026-12-03 as a superseded snapshot, unmerged; its branch is kept.
+- **Open PRs:** #32 only (the post-merge cleanup of this tracker and `PHASE_2_RELEASE.md`; **open**, pending owner review and merge approval). #31, the 2026-12-03 status update, was **merged** on 2026-12-03 as `542db12`. #28 was **closed** on 2026-12-03 as a superseded snapshot, unmerged; its branch is kept.
 - **New findings (2026-12-03):** see "Audit findings (2026-12-03)" below (T-34 to T-36, plus T-10, T-28 and T-33).
 
 **Update (2026-12-01; historical, written before the #30 merge; superseded by the 2026-12-03 block above).**
@@ -216,7 +216,7 @@ All six were merged in the authorised order:
 | #30 (profile and consent forms, withdrawal, migrations 8–10 as files, frame guard) | `4f13d83` (tree identical to the merge commit) | `ad1f41e` (regular merge commit, owner's choice) | `46622503285` (success) | 2026-12-01 | The `/privacy` paragraph; Google Analytics not configured on `/auth/` pages; the frame guard. Live-verified 2026-12-01 (Live status) |
 | #31 (Phase 2 tracker and release status update, 2026-12-03) | `fd80e5c` (tree identical to the merge commit) | `542db12` (regular merge commit) | `47076261676` (success) | 2026-12-03 | None (documentation only) |
 
-*Open (2026-12-01, historical): #28 and #30.* **Open (2026-12-03, after the #31 merge):** none. #28 (the master audit snapshot) was closed unmerged on 2026-12-03 as superseded; its branch is kept.
+*Open (2026-12-01, historical): #28 and #30.* **Open (2026-12-03, after the #31 merge):** #32 only (the post-merge cleanup; open, pending owner review and merge approval). #28 (the master audit snapshot) was closed unmerged on 2026-12-03 as superseded; its branch is kept.
 
 ### Owner approval register (2026-11-25)
 | ID | Decision | Effect here |
@@ -255,6 +255,7 @@ All six were merged in the authorised order:
 | — | A documentation-only correction commit on #31, updating the #28 references after its closure (2026-12-03) | T-04 (done: `d2323cd`) |
 | — | A documentation-only cleanup commit on #31, separating historical and current #25, #28 and #30 status (2026-12-03) | T-04 (done: `fd80e5c`) |
 | — | Merge #31 as a regular merge commit (2026-12-03). Documentation only; it did not authorise any migration, Auth change, feature-flag change or activation | T-04 (done: `542db12`, automatic deploy run `47076261676`, success) |
+| — | Commit the documentation-only post-merge cleanup on a new branch from `origin/main` (`542db12`), push it and open a documentation-only PR (2026-12-03); then a documentation-only commit on that PR recording it as open. *Done: #32 opened (commit `9475f7f`).* This approval doesn't include merging #32, which needs a separate owner approval | T-04 |
 
 **Not covered by any approval yet (2026-12-03):**
 - the staging ownership check's run (T-28);
