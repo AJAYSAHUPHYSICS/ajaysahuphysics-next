@@ -131,7 +131,7 @@ drop function if exists public.withdraw_cloud_copies(), public.begin_cloud_withd
 
 -- 20261130120000_seed_cloud_copy.sql (to undo only that migration, use
 -- seed_cloud_copy_down.sql). Its profiles columns went with the table above.
-drop function if exists public.seed_cloud_copy(uuid, uuid, jsonb), public.push_cloud_rows(uuid, text, jsonb),
+drop function if exists public.seed_cloud_copy(uuid, uuid, jsonb), public.push_cloud_rows(uuid, text, jsonb), public.fill_empty_cloud_copy(uuid, uuid, jsonb),
   public.atlas_write_cloud_rows(uuid, text, jsonb, boolean);
 
 drop function if exists public.enable_sync(), public.disable_sync(), public.export_my_data(),

@@ -1,9 +1,9 @@
 // Everything AjaySahuPhysics keeps in this browser, for "Download this
 // device's data" and "Remove this device's progress". Reads and removes only
 // the site's own keys; never touches other sites' or Supabase's session keys.
-import { LOCAL_ONLY_KEYS, SYNCED_KEYS, SYNC_META_KEY } from "@/lib/sync/policy";
+import { LOCAL_ONLY_KEYS, SYNCED_KEYS, SYNC_META_KEY, SYNC_PENDING_SEED_KEY } from "@/lib/sync/policy";
 
-export const DEVICE_KEYS = [...SYNCED_KEYS, ...LOCAL_ONLY_KEYS, SYNC_META_KEY] as const;
+export const DEVICE_KEYS = [...SYNCED_KEYS, ...LOCAL_ONLY_KEYS, SYNC_META_KEY, SYNC_PENDING_SEED_KEY] as const;
 
 type ReadStorage = { getItem(key: string): string | null };
 type WriteStorage = ReadStorage & { removeItem(key: string): void };

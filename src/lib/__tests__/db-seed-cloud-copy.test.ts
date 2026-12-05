@@ -121,11 +121,11 @@ describe("objects, privileges and structure", () => {
     expect(await fails("update public.profiles set cloud_seed_id = gen_random_uuid()")).toMatch(/permission denied/);
   });
 
-  it("EXECUTE: the two RPCs for signed-in students only; the internal writer for no API role; never PUBLIC", async () => {
+  it("EXECUTE: the three RPCs for signed-in students only; the internal writer for no API role; never PUBLIC", async () => {
     await as("postgres");
     const can = async (role: string, fn: string) => (await one<boolean>("select has_function_privilege($1, $2, 'execute') as ok", [role, `public.${fn}`])).ok;
     const isPublic = async (fn: string) => (await one<boolean>("select exists (select 1 from pg_proc p, aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a where p.oid = $1::regprocedure and a.grantee = 0) as pub", [`public.${fn}`])).pub;
-    for (const fn of ["seed_cloud_copy(uuid, uuid, jsonb)", "push_cloud_rows(uuid, text, jsonb)"]) {
+    for (const fn of ["seed_cloud_copy(uuid, uuid, jsonb)", "push_cloud_rows(uuid, text, jsonb)", "fill_empty_cloud_copy(uuid, uuid, jsonb)"]) {
       expect(await can("authenticated", fn), fn).toBe(true);
       expect(await can("anon", fn), fn).toBe(false);
       expect(await can("service_role", fn), fn).toBe(false);
@@ -140,19 +140,22 @@ describe("objects, privileges and structure", () => {
     await as("anon");
     expect(await fails("select public.seed_cloud_copy(gen_random_uuid(), gen_random_uuid(), '{}'::jsonb)")).toMatch(/permission denied/);
     expect(await fails("select public.push_cloud_rows(gen_random_uuid(), 'goals', '[]'::jsonb)")).toMatch(/permission denied/);
+    expect(await fails("select public.fill_empty_cloud_copy(gen_random_uuid(), gen_random_uuid(), '{}'::jsonb)")).toMatch(/permission denied/);
     await as("service_role");
+    expect(await fails("select public.fill_empty_cloud_copy(gen_random_uuid(), gen_random_uuid(), '{}'::jsonb)")).toMatch(/permission denied/);
     expect(await fails("select public.push_cloud_rows(gen_random_uuid(), 'goals', '[]'::jsonb)")).toMatch(/permission denied/);
     await as("authenticated"); // the role, but no signed-in student
     expect(await fails("select public.seed_cloud_copy(gen_random_uuid(), gen_random_uuid(), '{}'::jsonb)")).toMatch(/not signed in/);
     expect(await fails("select public.push_cloud_rows(gen_random_uuid(), 'goals', '[]'::jsonb)")).toMatch(/not signed in/);
+    expect(await fails("select public.fill_empty_cloud_copy(gen_random_uuid(), gen_random_uuid(), '{}'::jsonb)")).toMatch(/not signed in/);
   });
 
   it("security definer, empty search_path; no function takes a user id", async () => {
     await as("postgres");
-    for (const fn of ["seed_cloud_copy(uuid, uuid, jsonb)", "push_cloud_rows(uuid, text, jsonb)", "atlas_write_cloud_rows(uuid, text, jsonb, boolean)"]) {
+    for (const fn of ["seed_cloud_copy(uuid, uuid, jsonb)", "push_cloud_rows(uuid, text, jsonb)", "fill_empty_cloud_copy(uuid, uuid, jsonb)", "atlas_write_cloud_rows(uuid, text, jsonb, boolean)"]) {
       expect(await one<string>("select prosecdef::text as d, array_to_string(proconfig, ',') as c from pg_proc where oid = $1::regprocedure", [`public.${fn}`]), fn).toEqual({ d: "true", c: 'search_path=""' });
     }
-    for (const fn of ["seed_cloud_copy", "push_cloud_rows"]) {
+    for (const fn of ["seed_cloud_copy", "push_cloud_rows", "fill_empty_cloud_copy"]) {
       const args = (await one<string[]>("select proargnames as a from pg_proc where proname = $1", [fn])).a;
       expect(args.some((a) => /user/i.test(a)), `${fn}(${args})`).toBe(false);
     }
@@ -192,7 +195,9 @@ describe("objects, privileges and structure", () => {
     return MIGRATION.slice(start, MIGRATION.indexOf("end $$;", start));
   };
   it("structure: in both RPCs the profile lock is the first database operation, and the generation is compared after it", () => {
-    for (const [fn, lock] of [["seed_cloud_copy", "from public.profiles pr where pr.user_id = me for no key update;"], ["push_cloud_rows", "from public.profiles pr where pr.user_id = me for share;"]] as const) {
+    // Both take the profile row FOR NO KEY UPDATE, so a student's writes run one at a time and the row limits are
+    // exact (owner review of Stage 4D, 2026-12-04: push used FOR SHARE, which let two pushes pass a nearly full limit).
+    for (const [fn, lock] of [["seed_cloud_copy", "from public.profiles pr where pr.user_id = me for no key update;"], ["push_cloud_rows", "from public.profiles pr where pr.user_id = me for no key update;"], ["fill_empty_cloud_copy", "from public.profiles pr where pr.user_id = me for no key update;"]] as const) {
       const b = body(fn);
       const begin = b.indexOf("\nbegin\n");
       const lockAt = b.indexOf(lock);
@@ -203,11 +208,31 @@ describe("objects, privileges and structure", () => {
       const compare = b.indexOf("is distinct from expected_generation");
       expect(compare, `${fn}: generation compared after the lock`).toBeGreaterThan(lockAt);
       expect(b, fn).not.toMatch(/advisory/); // profile row only: lock order stays profile-first
+      expect(b, fn).not.toMatch(/for share/); // a shared lock would let two writes count the same row limit at once
       expect(b.indexOf("public.atlas_write_cloud_rows"), `${fn}: rows written after every check`).toBeGreaterThan(compare);
     }
     // Idempotency is decided before the generation check.
     const s = body("seed_cloud_copy");
     expect(s.indexOf("p.cloud_seed_id = seed_id")).toBeLessThan(s.indexOf("is distinct from expected_generation"));
+    // The fill too; and its emptiness check comes after the generation check and before any write.
+    const f = body("fill_empty_cloud_copy");
+    expect(f.indexOf("p.cloud_seed_id = seed_id")).toBeLessThan(f.indexOf("is distinct from expected_generation"));
+    expect(f.indexOf("'not-empty'")).toBeGreaterThan(f.indexOf("is distinct from expected_generation"));
+    expect(f.indexOf("'not-empty'")).toBeLessThan(f.indexOf("public.atlas_write_cloud_rows"));
+    // It only ever inserts (seeding mode: no tombstones) and never deletes a cloud row.
+    expect(f).toMatch(/public\.atlas_write_cloud_rows\(me, t, cloud_copy -> t, true\)/);
+    expect(f).not.toMatch(/\bdelete\b|\btruncate\b/i);
+  });
+
+  it("structure: 'empty' means no row in ANY of the six cloud-copy tables, the same tables the seed checks", () => {
+    const emptiness = (fn: string) => {
+      const b = body(fn);
+      const at = b.indexOf("'not-empty'");
+      const block = b.slice(b.lastIndexOf("if exists", at), at);
+      return [...block.matchAll(/from public\.([a-z_]+) x where x\.user_id = me/g)].map((m) => m[1]).sort();
+    };
+    expect(emptiness("fill_empty_cloud_copy")).toEqual([...TABLES].sort());
+    expect(emptiness("seed_cloud_copy")).toEqual([...TABLES].sort());
   });
 
   it("structure: every column the adapters send is mapped (no key silently dropped), and nothing else", () => {
@@ -450,6 +475,140 @@ describe("push_cloud_rows(): every ordinary write, for the current cloud copy on
   });
 });
 
+describe("fill_empty_cloud_copy(): this device's progress into an EXISTING, completely empty copy (owner decision 2026-12-04)", () => {
+  const fill = async (sub: string, expected: string | null, seedId: string | null, copy: unknown) => {
+    await as("authenticated", sub);
+    return (await one<Answer>("select public.fill_empty_cloud_copy($1::uuid, $2::uuid, $3::jsonb) as r", [expected, seedId, copy === undefined ? null : JSON.stringify(copy)])).r;
+  };
+  const seededAt = async (sub: string) => {
+    await as("postgres");
+    return (await one<string>("select cloud_seeded_at::text as t from public.profiles where user_id = $1", [sub])).t;
+  };
+  /** A student whose account has an empty cloud copy (created by another device's "create an empty cloud copy"). */
+  async function emptyCopy(label: string) {
+    const s = await student(label);
+    const r = await seed(s, await gen(s), randomUUID(), {});
+    expect(r.status, "SETUP: empty copy").toBe("seeded");
+    expect(await cloudRows(s)).toEqual(ZERO);
+    return { s, g: r.generation! };
+  }
+  const snapshotOf = async (s: string) => ({ rows: await cloudRows(s), st: await state(s), at: await seededAt(s) });
+
+  it("a first seed still works as before; fill is refused while the account has no copy ('not-seeded'), writing nothing", async () => {
+    const s = await student("fill-none");
+    const g0 = await gen(s);
+    expect(await fill(s, g0, randomUUID(), copyFromDevice())).toEqual({ status: "not-seeded" });
+    expect(await cloudRows(s)).toEqual(ZERO);
+    expect(await state(s)).toMatchObject({ seeded: false, seed_id: null, gen: g0 });
+    expect((await seed(s, g0, randomUUID(), copyFromDevice())).status).toBe("seeded");
+  });
+
+  it("fills an empty copy with exactly the device's rows; new generation and seed id; the creation time stays", async () => {
+    const { s, g } = await emptyCopy("fill-ok");
+    const at = await seededAt(s);
+    const id = randomUUID();
+    const copy = copyFromDevice();
+    const r = await fill(s, g, id, copy);
+    expect(r.status).toBe("filled");
+    expect(r.inserted).toEqual(Object.fromEntries(TABLES.map((t) => [t, copy[t].length])));
+    const st = await state(s);
+    expect(st).toMatchObject({ seeded: true, seed_id: id });
+    expect(st.gen).not.toBe(g);
+    expect(r.generation).toBe(st.gen);
+    expect(await seededAt(s)).toBe(at);
+    expect(total(await cloudRows(s))).toBe(8);
+  });
+
+  it("populated exactly once: a second fill (new id) is refused for the old generation and for the new one; nothing changes", async () => {
+    const { s, g } = await emptyCopy("fill-once");
+    const first = await fill(s, g, randomUUID(), copyFromDevice());
+    const before = await snapshotOf(s);
+    const other = { goals: [{ goal_type: "from-other-device", activated_at: new Date(T0).toISOString() }] };
+    expect(await fill(s, g, randomUUID(), other)).toEqual({ status: "generation-changed" });
+    expect(await fill(s, first.generation!, randomUUID(), other)).toEqual({ status: "not-empty" });
+    expect(await snapshotOf(s)).toEqual(before);
+  });
+
+  it("a repeated seed id after a lost response returns 'filled' (replayed) before any other check; no row is duplicated", async () => {
+    const { s, g } = await emptyCopy("fill-replay");
+    const id = randomUUID();
+    const first = await fill(s, g, id, copyFromDevice());
+    const rows = await cloudRows(s);
+    expect(await fill(s, g, id, copyFromDevice())).toEqual({ status: "filled", generation: first.generation, replayed: true });
+    expect(await cloudRows(s)).toEqual(rows);
+    // Still recognised after the copy has moved on (a later push).
+    expect((await push(s, first.generation!, "goals", [{ goal_type: "later", activated_at: new Date(T0).toISOString(), deleted_at: null }])).status).toBe("pushed");
+    const after = await cloudRows(s);
+    expect(await fill(s, g, id, copyFromDevice())).toMatchObject({ status: "filled", replayed: true });
+    expect(await cloudRows(s)).toEqual(after);
+  });
+
+  it("ONE row in ANY of the six cloud tables makes the copy non-empty: refused, nothing changed (each table checked alone)", async () => {
+    const device = copyFromDevice();
+    for (const t of TABLES) {
+      const { s, g } = await emptyCopy(`fill-ne-${t}`);
+      expect((await push(s, g, t, [device[t][0]])).status, t).toBe("pushed");
+      const before = await snapshotOf(s);
+      expect(await fill(s, g, randomUUID(), device), t).toEqual({ status: "not-empty" });
+      expect(await snapshotOf(s), t).toEqual(before);
+    }
+  });
+
+  it("a copy holding only a tombstone (a record deleted on another device) is not empty either", async () => {
+    const { s, g } = await emptyCopy("fill-tomb");
+    expect((await push(s, g, "goals", [{ goal_type: "gone", activated_at: new Date(T0).toISOString(), deleted_at: new Date(T0).toISOString() }])).status).toBe("pushed");
+    const before = await snapshotOf(s);
+    expect(await fill(s, g, randomUUID(), copyFromDevice())).toEqual({ status: "not-empty" });
+    expect(await snapshotOf(s)).toEqual(before);
+  });
+
+  it("a stale generation, sync not allowed, over 1 MB, or an invalid copy: refused as a whole, nothing written", async () => {
+    const { s, g } = await emptyCopy("fill-refuse");
+    const before = await snapshotOf(s);
+    expect(await fill(s, randomUUID(), randomUUID(), copyFromDevice())).toEqual({ status: "generation-changed" });
+    const big = { goals: [{ goal_type: "big", activated_at: new Date(T0).toISOString(), pad: "x".repeat(MB) }] };
+    expect(await fill(s, g, randomUUID(), big)).toEqual({ status: "payload-too-large" });
+    // A tombstone in the copy, and an unknown table: errors, the whole call aborted.
+    expect(await fails("select public.fill_empty_cloud_copy($1::uuid, gen_random_uuid(), $2::jsonb)", [g, JSON.stringify({ goals: [{ goal_type: "x", activated_at: new Date(T0).toISOString() }, { goal_type: "y", activated_at: new Date(T0).toISOString(), deleted_at: new Date(T0).toISOString() }] })])).toMatch(/no deleted records/);
+    expect(await fails("select public.fill_empty_cloud_copy($1::uuid, gen_random_uuid(), '{\"profiles\": []}'::jsonb)", [g])).toMatch(/unknown table/);
+    expect(await snapshotOf(s)).toEqual(before);
+    await as("postgres");
+    await db.query("update public.app_config set value = 'false' where key = 'adult_sync_permitted'");
+    try {
+      expect(await fill(s, g, randomUUID(), copyFromDevice())).toEqual({ status: "not-allowed" });
+    } finally {
+      await as("postgres");
+      await db.query("update public.app_config set value = 'true' where key = 'adult_sync_permitted'");
+    }
+    expect(await snapshotOf(s)).toEqual(before);
+  });
+
+  it("after a fill, the device still linked to the empty copy is refused ('generation-changed'); pushes for the new generation work", async () => {
+    const { s, g } = await emptyCopy("fill-then-push");
+    const r = await fill(s, g, randomUUID(), copyFromDevice());
+    const rows = await cloudRows(s);
+    expect(await push(s, g, "goals", [{ goal_type: "stale-device", activated_at: new Date(T0).toISOString(), deleted_at: null }])).toEqual({ status: "generation-changed" });
+    expect(await cloudRows(s)).toEqual(rows);
+    expect((await push(s, r.generation!, "goals", [{ goal_type: "linked-device", activated_at: new Date(T0).toISOString(), deleted_at: null }])).status).toBe("pushed");
+  });
+
+  it("withdrawal and account deletion still remove a filled copy and its seed state; a re-created profile is unseeded", async () => {
+    const a = await emptyCopy("fill-wd");
+    await fill(a.s, a.g, randomUUID(), copyFromDevice());
+    await as("authenticated", a.s);
+    const w = (await one<{ deleted: Record<string, number> }>("select public.withdraw_cloud_copies() as r")).r;
+    expect(total(w.deleted)).toBe(8);
+    expect(await state(a.s)).toMatchObject({ seeded: false, seed_id: null });
+    expect(await cloudRows(a.s)).toEqual(ZERO);
+    const b = await emptyCopy("fill-purge");
+    await fill(b.s, b.g, randomUUID(), copyFromDevice());
+    await as("postgres");
+    await db.exec("set role service_role");
+    expect(Number((await one<number>("select public.purge_user_data($1) as n", [b.s])).n)).toBeGreaterThan(8);
+    expect(await cloudRows(b.s)).toEqual(ZERO);
+  });
+});
+
 describe("withdrawal, purge and account deletion with seeded copies", () => {
   it("withdraw_cloud_copies(): deletes the copy and clears the seed state; old generations are refused; a fresh seed works after re-consent", async () => {
     const s = await student("wd");
@@ -515,7 +674,7 @@ describe("rollback (seed_cloud_copy_down.sql)", () => {
     const privs: Record<string, string> = {};
     for (const t of TABLES) privs[t] = (await d.query<{ p: string }>("select string_agg(privilege_type, ',' order by privilege_type) as p from information_schema.role_table_grants where table_schema = 'public' and table_name = $1 and grantee = 'authenticated'", [t])).rows[0].p;
     const cols = (await d.query<{ c: string }>("select string_agg(column_name, ',' order by column_name) as c from information_schema.columns where table_schema = 'public' and table_name = 'profiles'")).rows[0].c;
-    const extra = (await d.query<{ n: number }>("select count(*)::int as n from pg_proc where proname in ('seed_cloud_copy', 'push_cloud_rows', 'atlas_write_cloud_rows')")).rows[0].n;
+    const extra = (await d.query<{ n: number }>("select count(*)::int as n from pg_proc where proname in ('seed_cloud_copy', 'push_cloud_rows', 'fill_empty_cloud_copy', 'atlas_write_cloud_rows')")).rows[0].n;
     return { fns, privs, cols, extra };
   }
   const refused = async (d: PGlite) => {
@@ -530,12 +689,12 @@ describe("rollback (seed_cloud_copy_down.sql)", () => {
     const m10 = await database();
     try {
       const expected = await snapshot(m9);
-      expect((await snapshot(m10)).extra).toBe(3);
+      expect((await snapshot(m10)).extra).toBe(4);
       await m10.exec(ROLLBACK);
       expect(await snapshot(m10)).toEqual(expected);
       // And migration 10 re-applies cleanly afterwards.
       await m10.exec(read("supabase", "migrations", SEED));
-      expect((await snapshot(m10)).extra).toBe(3);
+      expect((await snapshot(m10)).extra).toBe(4);
     } finally {
       await m9.close();
       await m10.close();
