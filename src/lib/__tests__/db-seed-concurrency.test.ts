@@ -132,6 +132,8 @@ describe.runIf(LOCAL)("concurrency with migration 10 (real PostgreSQL, separate 
   });
   const seed = async (s: Session, expected: string, copy: unknown, seedId = randomUUID()) =>
     (await s.q("select public.seed_cloud_copy($1::uuid, $2::uuid, $3::jsonb) as r", [expected, seedId, JSON.stringify(copy)])).rows[0].r as Answer;
+  const fill = async (s: Session, expected: string, copy: unknown, seedId = randomUUID()) =>
+    (await s.q("select public.fill_empty_cloud_copy($1::uuid, $2::uuid, $3::jsonb) as r", [expected, seedId, JSON.stringify(copy)])).rows[0].r as Answer;
   const push = async (s: Session, expected: string, table: string, rows: unknown) =>
     (await s.q("select public.push_cloud_rows($1::uuid, $2, $3::jsonb) as r", [expected, table, JSON.stringify(rows)])).rows[0].r as Answer;
   /** One push per cloud table (the sync engine's batches): five new rows and the streak upsert. Every push must be accepted. */
@@ -153,8 +155,10 @@ describe.runIf(LOCAL)("concurrency with migration 10 (real PostgreSQL, separate 
     const sub = `00000000-0000-4000-8000-${(0xe00 + n).toString(16).padStart(12, "0")}`;
     await owner.q("insert into auth.users (id, email) values ($1, $2)", [sub, `c4c${n}@example.test`]);
     const s = await asStudent(sub);
-    await s.q("insert into public.profiles (display_name, age_band) values ('CC', '18-plus')");
-    for (const k of ["terms", "privacy", "cloud-sync"]) await s.q("insert into public.consents (kind, version, granted) values ($1, $2, true)", [k, VERSION]);
+    // As the app does it (migrations 20261126000000 and 20261126100000): no age information, and only the
+    // student's own consents ('privacy' and 'cloud-sync'; no 'terms').
+    await s.q("insert into public.profiles (display_name) values ('CC')");
+    for (const k of ["privacy", "cloud-sync"]) await s.q("insert into public.consents (kind, version, granted) values ($1, $2, true)", [k, VERSION]);
     expect((await s.q("select public.enable_sync() as r")).rows[0].r).toBe("enabled");
     await s.c.end();
     return sub;
@@ -998,6 +1002,212 @@ describe.runIf(LOCAL)("concurrency with migration 10 (real PostgreSQL, separate 
       await withdrawnClean(sub, "(consent insert failed)");
     } finally {
       await owner.q("drop trigger if exists test_refuse_cloud_withdrawal on public.consents; drop function if exists public.test_refuse_cloud_withdrawal()");
+    }
+  });
+
+  // ── Stage 4D (T-33): two devices pushing overlapping rows at once ──
+  const goalRows = (...names: string[]) => names.map((g) => ({ goal_type: g, activated_at: at(), deleted_at: null }));
+  const goalsOf = async (sub: string) => (await owner.q("select goal_type from public.goals where user_id = $1 order by 1", [sub])).rows.map((r) => r.goal_type);
+
+  it("L1. two devices push the same rows in the same (key) order, as the client sends them: the second waits, then both land; no deadlock, no duplicate", async () => {
+    scenario("L1");
+    const sub = await syncingStudent();
+    const g = await gen(sub);
+    const A = await asStudent(sub);
+    const B = await asStudent(sub);
+    await A.q("begin");
+    expect((await push(A, g, "goals", goalRows("goal-k1", "goal-k2", "goal-k3"))).status).toBe("pushed"); // uncommitted: holds those rows
+    const b = background(push(B, g, "goals", goalRows("goal-k1", "goal-k2", "goal-k3", "goal-k4")));
+    await blockedBy(B, A, b); // B waits at the profile row (push takes it FOR NO KEY UPDATE), before touching any cloud row
+    await A.q("commit");
+    expect((await b.result).status).toBe("pushed");
+    expect(await goalsOf(sub)).toEqual(["goal-k1", "goal-k2", "goal-k3", "goal-k4", "goal-seed"]);
+  });
+
+  it("L2. two devices writing rows in opposite orders can't form a lock cycle: the second waits at the profile row before any cloud row; no 40P01, both land", async () => {
+    // Before the owner review of 2026-12-04, push took the profile FOR SHARE, and this interleaving deadlocked (40P01).
+    scenario("L2");
+    const sub = await syncingStudent();
+    const g = await gen(sub);
+    const A = await asStudent(sub);
+    const B = await asStudent(sub);
+    await A.q("begin");
+    await B.q("begin");
+    expect((await push(A, g, "goals", goalRows("goal-x"))).status).toBe("pushed");
+    const b1 = background(push(B, g, "goals", goalRows("goal-y")));
+    await blockedBy(B, A, b1); // B holds no cloud row…
+    expect((await push(A, g, "goals", goalRows("goal-y"))).status).toBe("pushed"); // …so A takes goal-y without waiting
+    await A.q("commit");
+    expect((await b1.result).status).toBe("pushed");
+    expect((await push(B, g, "goals", goalRows("goal-x"))).status).toBe("pushed");
+    await B.q("commit");
+    expect(await goalsOf(sub)).toEqual(["goal-seed", "goal-x", "goal-y"]);
+  });
+
+  // The row limits (atlas_row_cap) count without a lock of their own; the profile lock makes them exact.
+  async function goalsUpTo(sub: string, g: string, n: number) {
+    const have = (await goalsOf(sub)).length;
+    const fill = Array.from({ length: n - have }, (_, i) => `goal-fill-${String(i).padStart(2, "0")}`);
+    expect((await push(await asStudent(sub), g, "goals", goalRows(...fill))).status, "SETUP: fill").toBe("pushed");
+    expect((await goalsOf(sub)).length, "SETUP: goals").toBe(n);
+  }
+
+  it("L3. two devices each add one goal at 49 of 50: the second waits, then is refused (54000); exactly 50 goals remain", async () => {
+    scenario("L3");
+    const sub = await syncingStudent();
+    const g = await gen(sub);
+    await goalsUpTo(sub, g, 49);
+    const A = await asStudent(sub);
+    const B = await asStudent(sub);
+    await A.q("begin");
+    expect((await push(A, g, "goals", goalRows("goal-last-a"))).status).toBe("pushed"); // uncommitted: 50 for A
+    const b = background(push(B, g, "goals", goalRows("goal-last-b")));
+    await blockedBy(B, A, b);
+    await A.q("commit");
+    await expect(b.result, "LIMIT EXCEEDED: the second push was accepted").rejects.toMatchObject({ code: "54000" });
+    const goals = await goalsOf(sub);
+    expect(goals, "LIMIT EXCEEDED").toHaveLength(50);
+    expect(goals).toContain("goal-last-a");
+    expect(goals).not.toContain("goal-last-b");
+  });
+
+  it("L4. at 48 of 50, two devices each add two goals: the second push is refused as a whole (nothing partial); updating an existing goal at the limit still works", async () => {
+    scenario("L4");
+    const sub = await syncingStudent();
+    const g = await gen(sub);
+    await goalsUpTo(sub, g, 48);
+    const A = await asStudent(sub);
+    const B = await asStudent(sub);
+    await A.q("begin");
+    expect((await push(A, g, "goals", goalRows("goal-a1", "goal-a2"))).status).toBe("pushed");
+    const b = background(push(B, g, "goals", goalRows("goal-b1", "goal-b2")));
+    await blockedBy(B, A, b);
+    await A.q("commit");
+    await expect(b.result, "LIMIT EXCEEDED: the second push was accepted").rejects.toMatchObject({ code: "54000" });
+    const goals = await goalsOf(sub);
+    expect(goals, "LIMIT EXCEEDED").toHaveLength(50);
+    expect(goals.filter((x) => String(x).startsWith("goal-b")), "PARTIAL PUSH").toEqual([]);
+    // At the limit, an existing goal can still change (the conflict path never counts against the limit).
+    expect((await push(B, g, "goals", [{ goal_type: "goal-a1", activated_at: at(), deleted_at: at() }])).status).toBe("pushed");
+    expect(await goalsOf(sub)).toHaveLength(50);
+  });
+
+  // ── Option 2 (owner decision 2026-12-04): fill_empty_cloud_copy() under real concurrency ──
+  /** A student whose copy exists and is completely empty (another device chose "Create an empty cloud copy"). */
+  async function emptyCopyStudent() {
+    const sub = await enabledStudent();
+    const s = await asStudent(sub);
+    expect((await seed(s, await gen(sub), {})).status, "SETUP: empty copy").toBe("seeded");
+    expect(total(await cloudRows(sub)), "SETUP: not empty").toBe(0);
+    return sub;
+  }
+
+  it("M1. a push to the empty copy holds the profile lock first: the fill waits, then is refused 'not-empty'; only the push's row exists", async () => {
+    scenario("M1");
+    const sub = await emptyCopyStudent();
+    const g = await gen(sub);
+    const U = await asStudent(sub);
+    const F = await asStudent(sub);
+    await U.q("begin");
+    expect((await push(U, g, "goals", goalRows("goal-first"))).status).toBe("pushed");
+    const f = background(fill(F, g, rowsFor("fill")));
+    await blockedBy(F, U, f); // the emptiness check can't run before the push commits
+    await U.q("commit");
+    expect((await f.result).status, "FILLED A NON-EMPTY COPY").toBe("not-empty");
+    expect(await goalsOf(sub)).toEqual(["goal-first"]);
+    expect(total(await cloudRows(sub))).toBe(1);
+    expect((await seedState(sub))!.gen).toBe(g);
+  });
+
+  it("M2. the fill holds the profile lock first: a push for the empty copy's generation waits, then is refused 'generation-changed'; only the fill's rows exist", async () => {
+    scenario("M2");
+    const sub = await emptyCopyStudent();
+    const g = await gen(sub);
+    const F = await asStudent(sub);
+    const U = await asStudent(sub);
+    await F.q("begin");
+    const id = randomUUID();
+    expect((await fill(F, g, rowsFor("fill"), id)).status).toBe("filled");
+    const u = background(push(U, g, "goals", goalRows("goal-late")));
+    await blockedBy(U, F, u);
+    await F.q("commit");
+    expect((await u.result).status, "PUSHED INTO A COPY IT DIDN'T READ").toBe("generation-changed");
+    expect(await goalsOf(sub)).toEqual(["goal-fill"]);
+    expect(total(await cloudRows(sub))).toBe(6);
+    expect((await seedState(sub))!.seed_id).toBe(id);
+  });
+
+  it("M3. two devices fill the same empty copy at once: exactly one succeeds; the other waits and is refused; never mixed", async () => {
+    scenario("M3");
+    const sub = await emptyCopyStudent();
+    const g = await gen(sub);
+    const A = await asStudent(sub);
+    const B = await asStudent(sub);
+    await A.q("begin");
+    const idA = randomUUID();
+    expect((await fill(A, g, rowsFor("a"), idA)).status).toBe("filled");
+    const b = background(fill(B, g, rowsFor("b")));
+    await blockedBy(B, A, b);
+    await A.q("commit");
+    expect(["generation-changed", "not-empty"], "BOTH FILLED").toContain((await b.result).status);
+    expect(await goalsOf(sub)).toEqual(["goal-a"]);
+    expect(total(await cloudRows(sub))).toBe(6);
+    expect((await seedState(sub))!.seed_id).toBe(idA);
+    // A's lost answer, retried after the race: replayed, nothing written twice.
+    expect(await fill(A, g, rowsFor("a"), idA)).toMatchObject({ status: "filled", replayed: true });
+    expect(total(await cloudRows(sub))).toBe(6);
+  });
+
+  it("M4. fill versus withdrawal, both orders: no filled row survives a withdrawal; a fill never revives a withdrawn copy", async () => {
+    for (const fillFirst of [true, false]) {
+      scenario(`M4 (fill first: ${fillFirst})`);
+      const sub = await emptyCopyStudent();
+      const g = await gen(sub);
+      const F = await asStudent(sub);
+      const W = await asStudent(sub);
+      if (fillFirst) {
+        await F.q("begin");
+        expect((await fill(F, g, rowsFor("fill"))).status).toBe("filled");
+        const w = background(withdraw(W));
+        await blockedBy(W, F, w);
+        await F.q("commit");
+        expect(total((await w.result).deleted), "ROW REMAINED").toBe(6);
+      } else {
+        await W.q("begin");
+        await withdraw(W);
+        const f = background(fill(F, g, rowsFor("late")));
+        await blockedBy(F, W, f);
+        await W.q("commit");
+        expect((await f.result).status, "FILLED A WITHDRAWN COPY").not.toBe("filled");
+      }
+      await withdrawnClean(sub, `fill first: ${fillFirst}`);
+    }
+  });
+
+  it("M5. fill versus account purge, both orders: no orphaned row, no profile", async () => {
+    for (const fillFirst of [true, false]) {
+      scenario(`M5 (fill first: ${fillFirst})`);
+      const sub = await emptyCopyStudent();
+      const g = await gen(sub);
+      const F = await asStudent(sub);
+      const P = await asServer();
+      if (fillFirst) {
+        await F.q("begin");
+        expect((await fill(F, g, rowsFor("fill"))).status).toBe("filled");
+        const p = background(purge(P, sub));
+        await blockedBy(P, F, p);
+        await F.q("commit");
+        await p.result;
+      } else {
+        await P.q("begin");
+        await purge(P, sub);
+        const f = background(fill(F, g, rowsFor("late")));
+        await blockedBy(F, P, f);
+        await P.q("commit");
+        expect((await f.result).status, "FILLED AFTER A PURGE").toBe("no-profile");
+      }
+      expect(await cloudRows(sub), "ROW REMAINED").toEqual(ZERO);
+      expect(await profileExists(sub), "PROFILE REMAINED").toBe(false);
     }
   });
 });

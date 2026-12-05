@@ -35,6 +35,18 @@ describe("safe staging release check", () => {
     expect(code).not.toMatch(/admin\s*\.from\(\s*["'](bookmarks|checklist_items|revision_rounds|mistakes|goals|streaks)["']\s*\)\s*\.(insert|upsert|update)/);
   });
 
+  it("Stage 4D (T-33): the gate is checked on the only write path, the two functions, which must refuse and store nothing", () => {
+    // After migration 20261130120000 a direct write is refused for every student, so it no longer proves the gate.
+    expect(code).toMatch(/A\.c\.rpc\("push_cloud_rows", \{ expected_generation: genA, cloud_table: t, cloud_rows: \[studyRow\[t\]\] \}\)/);
+    expect(code).toMatch(/const refused = !!error \|\| \(typeof data\?\.status === "string" && data\.status !== "pushed"\);/);
+    expect(code).toMatch(/refused && \(await count\(t, A\.id\)\) === 0/);
+    expect(code).toMatch(/A\.c\.rpc\("seed_cloud_copy"/);
+    expect(code).toMatch(/seedA\.status !== "seeded"\)\) && storedA === 0/);
+    // Anonymous visitors can't execute any of the three write functions (fill_empty_cloud_copy: owner decision 2026-12-04).
+    expect(code).toMatch(/\["push_cloud_rows", \{ expected_generation: randomUUID\(\), cloud_table: "goals", cloud_rows: \[\] \}\], \["seed_cloud_copy", \{ expected_generation: randomUUID\(\), seed_id: randomUUID\(\), cloud_copy: \{\} \}\], \["fill_empty_cloud_copy", \{ expected_generation: randomUUID\(\), seed_id: randomUUID\(\), cloud_copy: \{\} \}\]\]\) \{/);
+    expect(code).toMatch(/check\(`anonymous: \$\{fn\}\(\) refused`, error\?\.code === "42501"/);
+  });
+
   it("uses the staging guard, synthetic accounts, and removes them", () => {
     expect(code).toMatch(/stagingTarget\(env\)/);
     expect(code).toMatch(/atlas-staging-release-/);

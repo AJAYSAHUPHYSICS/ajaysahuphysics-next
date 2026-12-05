@@ -78,7 +78,8 @@ describe("device data export and removal", () => {
     const { m, s } = make();
     expect(removeDeviceData(s).sort()).toEqual(["atlas:bookmarks", "atlas:checklist", "atlas:recent-searches"]);
     expect([...m.keys()].sort()).toEqual(["other-site-key", "sb-abc-auth-token"]);
-    expect(DEVICE_KEYS).toHaveLength(12);
+    expect(DEVICE_KEYS).toHaveLength(13); // 11 study keys, the sync record and the pending cloud-copy seed (T-33)
+    expect(DEVICE_KEYS).toContain("atlas:sync-pending-seed");
   });
 
   it("signing out never deletes local progress (the auth button only calls signOut)", () => {
