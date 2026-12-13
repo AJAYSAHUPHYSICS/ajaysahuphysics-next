@@ -8,9 +8,10 @@
 // the indexed page count.
 //
 // Evidence at the time of the decision: every legacy content source is
-// withheld (content-policy/publication.ts), and a browser check of each
-// hub found 0 links to a public learning resource. See
-// docs/atlas-completion/SEO_AND_INDEXING_AUDIT.md.
+// withheld (content-policy/publication.ts), so each hub shows only
+// coming-soon chapters, and a browser check of every hub found 0 links to
+// a public learning resource. While all legacy sources stay withheld, the
+// guard test in __tests__/site-quality.test.ts keeps every hub noindex.
 //
 // Changing a hub to indexable is a release decision: update this table,
 // the sitemap follows automatically, and the tests check the rest.

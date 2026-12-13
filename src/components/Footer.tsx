@@ -21,10 +21,9 @@ export default function Footer() {
               Ajay Sahu <span className="text-gold">Physics</span>
             </div>
             <p className="mt-3 text-sm text-white/60 leading-relaxed max-w-sm">
-              Physics that makes you score. Physics learning resources for Class 11,
-              Class 12, JEE and NEET, with chapter-wise study resources
-              being rebuilt from openly licensed and independently written
-              material.
+              Physics that makes you score: chapter-wise learning resources
+              for Class 11, Class 12, JEE and NEET, being rebuilt from openly
+              licensed and independently written material.
             </p>
             <div className="mt-5 gold-rule" />
             <a

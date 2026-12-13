@@ -53,7 +53,10 @@ export default function PrivacyPage() {
         <section className={section}>
           <h2 className={h2}>Analytics</h2>
           <p className={p}>
-            We use Google Analytics 4 to understand how the site is used so we can improve it. It receives the pages you visit, which chapter a search led to and how many results it found, with a rough length band for the search (never the words you typed), and clicks on resource links. We don&apos;t send it your saved progress or your email address.
+            We use Google Analytics 4 to understand how the site is used so we can improve it. The site sends it the pages you visit, which chapter a search led to and how many results it found, with a rough length band for the search (never the words you typed), and clicks on resource links. We don&apos;t send it your saved progress or your email address.
+          </p>
+          <p className={p}>
+            That isn&apos;t everything Google Analytics receives. Like most analytics tools, it also collects some technical information automatically when a page loads, such as your browser and device type and your approximate location. Exactly what it collects, and how long it keeps it, are among the points still being confirmed below.
           </p>
           <p className={p}>
             On the sign-in pages (addresses starting with /auth/) the analytics script loads but isn&apos;t set up, so it records nothing there. Google Analytics may set cookies or similar identifiers in your browser; which ones, and the settings that control them, are among the points still being confirmed below.

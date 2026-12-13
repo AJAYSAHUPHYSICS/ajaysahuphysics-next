@@ -43,6 +43,14 @@ describe("privacy notice matches the site's behaviour", () => {
     expect(text).toMatch(/don't send it your saved progress or your email address/);
   });
 
+  it("doesn't present the list of analytics data as complete (GA4 also collects technical data itself)", () => {
+    expect(text).toMatch(/The site sends it the pages you visit/);
+    expect(text).toMatch(/That isn't everything Google Analytics receives\. Like most analytics tools, it also collects some technical information automatically when a page loads, such as your browser and device type and your approximate location\./);
+    expect(text).toMatch(/Exactly what it collects, and how long it keeps it, are among the points still being confirmed below\./);
+    // No unverified claims about GA4's IP handling or optional settings.
+    expect(text).not.toMatch(/IP address(es)? (is|are) (not )?(stored|anonymi[sz]ed)|enhanced measurement is (on|off|enabled|disabled)/i);
+  });
+
   it("describes the search event's length band, which lib/search-analytics.ts sends", () => {
     expect(readFileSync(path.join(ROOT, "src", "lib", "search-analytics.ts"), "utf8")).toMatch(/query_length_bucket/);
     expect(text).toMatch(/a rough length band for the search/);

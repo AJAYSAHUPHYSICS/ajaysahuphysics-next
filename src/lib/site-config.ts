@@ -3,7 +3,6 @@ export const siteConfig = {
   tagline: "Physics that makes you score",
   url: "https://ajaysahuphysics.com",
   email: "ajaysahuphysics.team@gmail.com",
-  phone: "+91 8081005662",
   instagram: "https://instagram.com/ajaysahu_36",
   instagramHandle: "@ajaysahu_36",
   linkedin: "https://linkedin.com/in/ajay-sahu-66962a1a4",

@@ -58,7 +58,7 @@ export default function ChapterGrid({
           const cardInner = (
             <>
               <div className="flex items-start justify-between gap-3">
-                <span className="font-display text-2xl text-gold-deep group-hover:text-gold-deep transition-colors">
+                <span className="font-display text-2xl text-gold-deep group-hover:text-navy transition-colors">
                   {String(ch.number).padStart(2, "0")}
                 </span>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-navy/70 border border-navy/15 rounded-full px-2 py-0.5 shrink-0">
