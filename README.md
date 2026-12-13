@@ -75,4 +75,4 @@ Pushing to `main` (in practice, merging a pull request) triggers `.github/workfl
 
 - Navy `#0b1f45`, Gold `#c9a84c`, White
 - Display font: Source Serif 4. Body font: Source Sans 3.
-- Tagline: "Physics that makes you score"
+- Tagline: "Build clarity. Master Physics."

@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 
 // ─────────────────────────────────────────────────────────────────
 // Post-build check (Stage 1, PR 1): the static export has email-only
-// contact (owner decision AD-12) and none of the claims removed under
-// decision 4.1. Runs after `npm run build` (npm run test:build-output) and
+// contact (owner decision AD-12), none of the figures, testimonials or
+// service claims removed under AD-02 and none of the institute history
+// removed under AD-03. Runs after `npm run build` (npm run test:build-output) and
 // FAILS, rather than skipping, when there is no build to check.
 // ─────────────────────────────────────────────────────────────────
 

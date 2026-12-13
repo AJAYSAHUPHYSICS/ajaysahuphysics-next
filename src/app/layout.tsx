@@ -16,7 +16,7 @@ import { JsonLd, websiteJsonLd, organizationJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ajay Sahu Physics | Physics That Makes You Score",
+    default: "Ajay Sahu Physics | Build clarity. Master Physics.",
     template: "%s | Ajay Sahu Physics",
   },
   description:
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   // this whole object, so a site-wide url made every page's og:url point at
   // the homepage. Without it, shares use the page's own URL and canonical.
   openGraph: {
-    title: "Ajay Sahu Physics | Physics That Makes You Score",
+    title: "Ajay Sahu Physics | Build clarity. Master Physics.",
     description:
       "Physics learning resources for Class 11, Class 12, JEE and NEET — being rebuilt with independently authored content and openly licensed sources.",
     siteName: "Ajay Sahu Physics",
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ajay Sahu Physics — Physics that makes you score",
+        alt: "Ajay Sahu Physics — Build clarity. Master Physics.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ajay Sahu Physics | Physics That Makes You Score",
+    title: "Ajay Sahu Physics | Build clarity. Master Physics.",
     // Same wording as the owner-approved og:description.
     description:
       "Physics learning resources for Class 11, Class 12, JEE and NEET — being rebuilt with independently authored content and openly licensed sources.",

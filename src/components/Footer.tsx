@@ -21,7 +21,7 @@ export default function Footer() {
               Ajay Sahu <span className="text-gold">Physics</span>
             </div>
             <p className="mt-3 text-sm text-white/60 leading-relaxed max-w-sm">
-              Physics that makes you score: chapter-wise learning resources
+              Build clarity. Master Physics. Chapter-wise learning resources
               for Class 11, Class 12, JEE and NEET, being rebuilt from openly
               licensed and independently written material.
             </p>
@@ -133,7 +133,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50">
           <p>&copy; {year} Ajay Sahu Physics. All rights reserved.</p>
-          <p>Built for students who want physics that makes them score.</p>
+          <p>Build clarity. Master Physics.</p>
         </div>
       </div>
     </footer>

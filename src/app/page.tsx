@@ -31,10 +31,13 @@ const resourceCards = [
   },
 ];
 
-// Owner decision 4.1 (Stage 1, PR 1): the student-count, years-of-experience
-// and institute-count figures, the institute history and the three student
-// testimonials were removed. No evidence or documented consent is held in
-// the repository. Restore them only with that evidence and consent on record.
+// Owner decisions AD-02 and AD-03 (Stage 1, PR 1): the student-count,
+// years-of-experience and institute-count figures and the three student
+// testimonials (AD-02), and the institute history (AD-03), were removed. No
+// evidence or documented consent is held in the repository. Restore the
+// figures and testimonials only with that evidence and consent on record
+// (AD-02), and any institute reference only once verified, cleared against
+// contractual restrictions and through legal/brand review (AD-03).
 
 export default function Home() {
   return (
@@ -46,9 +49,9 @@ export default function Home() {
               JEE Main &middot; JEE Advanced &middot; NEET
             </p>
             <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.1]">
-              Physics that makes
+              Build clarity.
               <br />
-              <span className="text-gold">you score.</span>
+              <span className="text-gold">Master Physics.</span>
             </h1>
             <p className="mt-6 text-white/70 text-base sm:text-lg leading-relaxed max-w-xl">
               Physics by Ajay Sahu, built around one idea: concepts that

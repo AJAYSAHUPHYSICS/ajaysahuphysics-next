@@ -10,10 +10,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-// Owner decision 4.1 (Stage 1, PR 1): the student and experience figures,
-// the "thousands of aspirants" headline and the institute history were
-// removed. No evidence is held in the repository. Restore them only with
-// that evidence on record, and without implying endorsement by any institute.
+// Owner decisions AD-02 and AD-03 (Stage 1, PR 1): the student and
+// experience figures and the "thousands of aspirants" headline (AD-02) and
+// the institute history (AD-03) were removed. No evidence is held in the
+// repository. Restore the figures only with that evidence on record
+// (AD-02), and any institute reference only once verified, cleared
+// against contractual restrictions and through legal/brand review, and
+// without implying endorsement (AD-03).
 
 const principles = [
   {
@@ -60,8 +63,8 @@ export default function AboutPage() {
               200-seat classroom.
             </p>
             <p className="mt-3 text-slate leading-relaxed">
-              The long-term goal is a full independent coaching institute,
-              built from the ground up around this approach.
+              My long-term vision is to build an independent institution
+              focused on high-quality Physics education.
             </p>
             <div className="mt-6">
               <EmailButton subject="Question for Ajay Sir">

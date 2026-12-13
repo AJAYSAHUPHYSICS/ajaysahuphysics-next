@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Ajay Sahu Physics",
-  tagline: "Physics that makes you score",
+  tagline: "Build clarity. Master Physics.",
   url: "https://ajaysahuphysics.com",
   email: "ajaysahuphysics.team@gmail.com",
   instagram: "https://instagram.com/ajaysahu_36",

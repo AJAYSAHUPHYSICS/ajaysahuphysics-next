@@ -3,8 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { siteConfig, contactEmailLink, footerSiteLinks } from "@/lib/site-config";
 
-// Stage 1, PR 1: owner decision AD-12 (email-only contact), and the claims
-// decisions in 4.1. Source-level checks; the built pages are checked again by
+// Stage 1, PR 1: owner decision AD-12 (email-only contact), AD-02 (claims
+// and testimonials) and AD-03 (institute references). Source-level checks; the built pages are checked again by
 // src/build-checks/contact-and-claims.check.ts.
 
 const ROOT = path.resolve(__dirname, "..", "..", "..");
@@ -162,7 +162,7 @@ describe("analytics set-up is unchanged (AD-01)", () => {
   });
 });
 
-describe("unsupported claims and testimonials are not public (decision 4.1)", () => {
+describe("unsupported claims and testimonials are not public (AD-02; institute history: AD-03)", () => {
   const removed: [string, RegExp][] = [
     ["student count", /5,?000\s*\+|students mentored/i],
     ["years of experience", /\b7\s*\+|years of teaching experience/i],
