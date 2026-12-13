@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description:
     "Video lectures and concept walkthroughs for JEE and NEET physics by Ajay Sahu, coming soon on a dedicated YouTube channel.",
   alternates: { canonical: "/videos" },
+  // Owner decisions AD-10/AD-20: Videos stays noindex (and out of the
+  // sitemap) until the video library exists.
+  robots: { index: false, follow: true },
 };
 
 const formats = [

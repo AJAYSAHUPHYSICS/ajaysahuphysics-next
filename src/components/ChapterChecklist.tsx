@@ -52,7 +52,7 @@ export default function ChapterChecklist({
               />
               <span
                 className={`text-sm transition-colors ${
-                  checked ? "text-slate/50 line-through" : "text-navy group-hover:text-gold-deep"
+                  checked ? "text-slate line-through" : "text-navy group-hover:text-gold-deep"
                 }`}
               >
                 {item.label}

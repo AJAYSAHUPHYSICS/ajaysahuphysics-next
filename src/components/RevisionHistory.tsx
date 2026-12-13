@@ -35,12 +35,12 @@ export default function RevisionHistory({ log }: { log: ActivityEvent[] }) {
     <div className="space-y-4">
       {groups.map((group) => (
         <div key={group.label}>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mb-2">{group.label}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate mb-2">{group.label}</p>
           <ul className="space-y-1.5">
             {group.events.map((event, i) => (
               <li key={`${event.slug}-${event.at}-${i}`} className="text-sm text-navy">
                 <span className="font-semibold">{event.label}</span>
-                <span className="text-slate/60"> &middot; chapter revised (Class {event.cls})</span>
+                <span className="text-slate"> &middot; chapter revised (Class {event.cls})</span>
               </li>
             ))}
           </ul>

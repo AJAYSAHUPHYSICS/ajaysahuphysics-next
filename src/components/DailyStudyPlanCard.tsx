@@ -39,7 +39,7 @@ export default function DailyStudyPlanCard({ plan }: { plan: DailyStudyPlan }) {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate/60">Today&apos;s Study Time</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate">Today&apos;s Study Time</p>
           <p className="text-2xl font-display text-navy mt-0.5">{plan.totalMinutes} min</p>
         </div>
         <span className={`text-xs font-semibold px-2.5 py-1.5 rounded-full border ${LOAD_STYLE[plan.load]}`}>
@@ -67,9 +67,9 @@ export default function DailyStudyPlanCard({ plan }: { plan: DailyStudyPlan }) {
                     {CATEGORY_LABEL[task.category]}
                   </span>
                 </span>
-                <span className="block text-xs text-slate/60 mt-0.5">{task.reason}</span>
+                <span className="block text-xs text-slate mt-0.5">{task.reason}</span>
               </span>
-              <span className="shrink-0 text-xs font-semibold text-slate/60">{task.estimatedMinutes} min</span>
+              <span className="shrink-0 text-xs font-semibold text-slate">{task.estimatedMinutes} min</span>
             </Link>
           </li>
         ))}

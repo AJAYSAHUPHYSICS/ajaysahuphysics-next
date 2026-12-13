@@ -3,12 +3,14 @@ import PageHero from "@/components/PageHero";
 import EmailButton from "@/components/EmailButton";
 import JeeMainAdvancedPicker from "@/components/JeeMainAdvancedPicker";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { hubRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: "JEE Physics",
   description:
     "JEE Main and JEE Advanced physics with Ajay Sahu. Chapter-wise notes, formula sheets, practice questions and PYQs are being rebuilt from openly licensed and independently written material.",
   alternates: { canonical: "/jee" },
+  robots: hubRobots("jee"),
 };
 
 export default function JeePage() {

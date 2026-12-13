@@ -35,7 +35,7 @@ export default function FormulaSheetDisplay({
         </p>
         <div className="flex items-center gap-3">
           <ReadingTimeBadge minutes={minutes} />
-          <p className="text-xs text-slate/60">
+          <p className="text-xs text-slate">
             Updated {sheet.lastUpdated} · v{sheet.version}
           </p>
         </div>

@@ -76,7 +76,7 @@ export default async function ClassElevenChapterLayout({
                 href={`/class-11/${prev.slug}`}
                 className="group flex flex-col rounded-lg border border-navy/10 bg-white p-5 hover:border-gold hover:shadow-lg transition-all"
               >
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/60 flex items-center gap-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate flex items-center gap-1">
                   <span aria-hidden="true">&larr;</span> Previous chapter
                 </span>
                 <span className="mt-2 font-display text-lg text-navy group-hover:text-gold-deep transition-colors">
@@ -85,7 +85,7 @@ export default async function ClassElevenChapterLayout({
               </Link>
             ) : (
               <div className="rounded-lg border border-dashed border-navy/10 p-5 flex flex-col justify-center">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/40">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate">
                   This is the first chapter
                 </span>
               </div>
@@ -96,7 +96,7 @@ export default async function ClassElevenChapterLayout({
                 href={`/class-11/${next.slug}`}
                 className="group flex flex-col rounded-lg border border-navy/10 bg-white p-5 text-right hover:border-gold hover:shadow-lg transition-all"
               >
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/60 flex items-center justify-end gap-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate flex items-center justify-end gap-1">
                   Next chapter <span aria-hidden="true">&rarr;</span>
                 </span>
                 <span className="mt-2 font-display text-lg text-navy group-hover:text-gold-deep transition-colors">
@@ -105,7 +105,7 @@ export default async function ClassElevenChapterLayout({
               </Link>
             ) : (
               <div className="rounded-lg border border-dashed border-navy/10 p-5 flex flex-col justify-center text-right">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/40">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate">
                   This is the last chapter
                 </span>
               </div>
@@ -115,7 +115,7 @@ export default async function ClassElevenChapterLayout({
           <div className="mt-8">
             <Link
               href="/class-11"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-gold-deep transition-colors"
+              className="inline-flex items-center min-h-6 gap-1 text-sm font-semibold text-navy hover:text-gold-deep transition-colors"
             >
               <span aria-hidden="true">&larr;</span> Back to Class 11 chapters
             </Link>

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description:
     "Physics study tips, exam strategy, and updates from Ajay Sahu for JEE and NEET aspirants.",
   alternates: { canonical: "/blog" },
+  // Owner decisions AD-10/AD-20: Blog stays noindex (and out of the sitemap)
+  // until it has real posts.
+  robots: { index: false, follow: true },
 };
 
 const posts = [
@@ -65,7 +68,7 @@ export default function BlogPage() {
                 <p className="mt-3 text-sm text-slate leading-relaxed flex-1">
                   {post.excerpt}
                 </p>
-                <span className="mt-5 text-xs text-slate/70">
+                <span className="mt-5 text-xs text-slate">
                   {post.date}
                 </span>
               </article>

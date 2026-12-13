@@ -30,7 +30,7 @@ export default function ReattemptListCard({ items }: { items: Mistake[] }) {
         const details = (
           <>
             <span className="block font-semibold truncate">{m.conceptTag}</span>
-            <span className="block text-xs text-slate/60 mt-0.5">
+            <span className="block text-xs text-slate mt-0.5">
               {m.chapterName} &middot; {m.resourceType.toUpperCase()} &middot;{" "}
               {DIFFICULTY_LABEL[m.difficulty]} &middot; logged {formatRelativeTime(m.createdAt)}
             </span>
@@ -50,13 +50,13 @@ export default function ReattemptListCard({ items }: { items: Mistake[] }) {
           ) : (
             <div className="min-w-0 text-sm text-navy">
               {details}
-              <span className="block text-xs text-slate/60 mt-0.5">Questions for this chapter are being rebuilt.</span>
+              <span className="block text-xs text-slate mt-0.5">Questions for this chapter are being rebuilt.</span>
             </div>
           )}
           <button
             type="button"
             onClick={() => setMistakeResolved(m.id, true)}
-            className="shrink-0 text-xs font-semibold rounded-full px-3 py-1.5 border border-navy/15 text-navy/60 hover:border-gold hover:text-gold-deep transition-colors focus-visible:outline-2 focus-visible:outline-gold"
+            className="shrink-0 text-xs font-semibold rounded-full px-3 py-1.5 border border-navy/15 text-navy/70 hover:border-gold hover:text-gold-deep transition-colors focus-visible:outline-2 focus-visible:outline-gold"
           >
             Mark resolved
           </button>

@@ -26,7 +26,7 @@ const p = "mt-3 text-slate leading-relaxed";
 // provider practices.
 export default function PrivacyPage() {
   return (
-    <main className="bg-ivory">
+    <div className="bg-ivory">
       <PageHero eyebrow="Privacy" title="How we handle your data" description="A plain-language description of what AjaySahuPhysics stores, where, and why." />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12">
         <p role="note" className="rounded-md border border-gold/50 bg-gold/10 px-4 py-3 text-sm text-navy">
@@ -112,6 +112,6 @@ export default function PrivacyPage() {
           </p>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

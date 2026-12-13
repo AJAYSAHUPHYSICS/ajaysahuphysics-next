@@ -13,7 +13,7 @@ export default function FormulaVariablesTable({
           Variables used in this formula, with units and dimensions
         </caption>
         <thead>
-          <tr className="text-left text-[11px] uppercase tracking-wider text-slate/70 border-b border-navy/10">
+          <tr className="text-left text-[11px] uppercase tracking-wider text-slate border-b border-navy/10">
             <th scope="col" className="py-1.5 pr-3 font-semibold">Symbol</th>
             <th scope="col" className="py-1.5 pr-3 font-semibold">Meaning</th>
             <th scope="col" className="py-1.5 pr-3 font-semibold">Unit</th>
@@ -29,7 +29,7 @@ export default function FormulaVariablesTable({
               <td className="py-1.5 pr-3 text-slate">
                 {v.name}
                 {v.notes ? (
-                  <span className="block text-xs text-slate/70">{v.notes}</span>
+                  <span className="block text-xs text-slate">{v.notes}</span>
                 ) : null}
               </td>
               <td className="py-1.5 pr-3 text-slate whitespace-nowrap">{v.unit}</td>

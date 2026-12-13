@@ -24,20 +24,20 @@ export default function RevisionHealthCard({ health }: { health: RevisionHealth 
         <span className={`text-lg font-display font-semibold ${TIER_STYLE[health.tier]}`}>
           {tierLabel(health.tier)}
         </span>
-        <span className="text-sm text-slate/60">{health.score}/100</span>
+        <span className="text-sm text-slate">{health.score}/100</span>
       </div>
       <ProgressBar percent={health.score} label="Revision health score" />
       <dl className="grid grid-cols-3 gap-4 mt-5">
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wider text-slate/60">Overdue</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-slate">Overdue</dt>
           <dd className="text-sm font-semibold text-navy mt-0.5">{health.overdueCount}</dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wider text-slate/60">Never revised</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-slate">Never revised</dt>
           <dd className="text-sm font-semibold text-navy mt-0.5">{health.neverRevisedCount}</dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-wider text-slate/60">Mastered</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-slate">Mastered</dt>
           <dd className="text-sm font-semibold text-navy mt-0.5">{health.masteredCount}</dd>
         </div>
       </dl>

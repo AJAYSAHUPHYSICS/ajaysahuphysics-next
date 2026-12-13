@@ -70,7 +70,7 @@ export default function FormulaCard({ formula }: { formula: Formula }) {
       {/* Conditions */}
       {formula.conditions?.length ? (
         <div className="mt-4 rounded-md bg-navy/[0.03] border border-navy/10 px-3.5 py-2.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-navy/60 mb-1">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-navy/70 mb-1">
             Valid when
           </p>
           <ul className="list-disc pl-4 space-y-0.5">
@@ -123,7 +123,7 @@ export default function FormulaCard({ formula }: { formula: Formula }) {
             </svg>
             {showDerivation ? "Hide derivation" : "Show derivation"}
             {formula.derivation.askedInBoards ? (
-              <span className="text-[11px] font-medium text-slate/70">
+              <span className="text-[11px] font-medium text-slate">
                 (asked in Boards)
               </span>
             ) : null}

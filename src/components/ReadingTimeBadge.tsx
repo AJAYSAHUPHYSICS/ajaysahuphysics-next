@@ -1,7 +1,7 @@
 /** Plain server-rendered badge — no client JS, computed from build-time content. */
 export default function ReadingTimeBadge({ minutes }: { minutes: number }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate/70">
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate">
       <svg
         width="14"
         height="14"

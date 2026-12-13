@@ -14,7 +14,7 @@ export default function MilestonesCard({ milestones }: { milestones: Milestone[]
           <span aria-hidden="true" className={`block text-xl mb-1 ${m.achieved ? "" : "opacity-30 grayscale"}`}>
             &#127942;
           </span>
-          <span className={`block text-xs font-semibold ${m.achieved ? "text-navy" : "text-slate/50"}`}>
+          <span className={`block text-xs font-semibold ${m.achieved ? "text-navy" : "text-slate"}`}>
             {m.label}
           </span>
           <span className="sr-only">{m.achieved ? " — achieved" : " — not yet achieved"}</span>

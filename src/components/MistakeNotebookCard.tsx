@@ -43,7 +43,7 @@ export default function MistakeNotebookCard({ mistakes }: { mistakes: Mistake[] 
               className="min-w-0 text-sm text-navy hover:text-gold-deep transition-colors focus-visible:outline-2 focus-visible:outline-gold rounded"
             >
               <span className="block font-semibold truncate">{m.conceptTag}</span>
-              <span className="block text-xs text-slate/60 mt-0.5">
+              <span className="block text-xs text-slate mt-0.5">
                 {m.chapterName} &middot; {m.resourceType.toUpperCase()}
               </span>
             </Link>
@@ -54,7 +54,7 @@ export default function MistakeNotebookCard({ mistakes }: { mistakes: Mistake[] 
               className={`shrink-0 text-xs font-semibold rounded-full px-3 py-1.5 border transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
                 m.resolvedAt
                   ? "border-green-200 bg-green-50 text-green-700"
-                  : "border-navy/15 text-navy/60 hover:border-gold hover:text-gold-deep"
+                  : "border-navy/15 text-navy/70 hover:border-gold hover:text-gold-deep"
               }`}
             >
               {m.resolvedAt ? "Resolved" : "Mark resolved"}
@@ -70,7 +70,7 @@ function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div>
       <p className="text-3xl font-display text-navy">{value}</p>
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mt-1">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate mt-1">{label}</p>
     </div>
   );
 }

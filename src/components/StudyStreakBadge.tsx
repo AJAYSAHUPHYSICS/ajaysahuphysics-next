@@ -11,7 +11,7 @@ export default function StudyStreakBadge({ compact = false }: { compact?: boolea
 
   if (streak.current === 0 && streak.longest === 0) {
     return compact ? null : (
-      <p className="text-sm text-slate/70">
+      <p className="text-sm text-slate">
         Mark a chapter&apos;s notes, DPP, or PYQ complete to start your study streak.
       </p>
     );
@@ -32,13 +32,13 @@ export default function StudyStreakBadge({ compact = false }: { compact?: boolea
         <p className="text-3xl font-display text-navy">
           <span aria-hidden="true">🔥</span> {streak.current}
         </p>
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mt-1">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate mt-1">
           Current streak
         </p>
       </div>
       <div>
         <p className="text-3xl font-display text-navy">{streak.longest}</p>
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mt-1">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate mt-1">
           Longest streak
         </p>
       </div>

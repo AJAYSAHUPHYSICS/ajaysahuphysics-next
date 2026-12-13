@@ -117,7 +117,7 @@ export default function ChapterProgressCard({
 
       {/* Task 3 — Recommended Next Step */}
       <div className="mb-6 rounded-md bg-ivory border border-navy/10 px-4 py-3.5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mb-1.5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate mb-1.5">
           Recommended next step
         </p>
         {nextStep.kind === "mastered" ? (
@@ -170,7 +170,7 @@ export default function ChapterProgressCard({
 function StatItem({ term, value }: { term: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs font-semibold uppercase tracking-wider text-slate/60">{term}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-wider text-slate">{term}</dt>
       <dd className="text-sm font-semibold text-navy mt-0.5">{value}</dd>
     </div>
   );

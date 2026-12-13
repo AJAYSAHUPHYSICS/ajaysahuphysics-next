@@ -29,9 +29,9 @@ export default function WeeklyPlanCard({ days }: { days: WeeklyDayPlan[] }) {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       {days.map((day, i) => (
         <div key={i} className="rounded-md border border-navy/10 bg-ivory p-3.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mb-2">{dayHeading(i, day.label, inBrowser)}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate mb-2">{dayHeading(i, day.label, inBrowser)}</p>
           {day.chapters.length === 0 ? (
-            <p className="text-xs text-slate/40">Nothing scheduled</p>
+            <p className="text-xs text-slate">Nothing scheduled</p>
           ) : (
             <ul className="space-y-1.5">
               {day.chapters.map((c) => (
@@ -42,7 +42,7 @@ export default function WeeklyPlanCard({ days }: { days: WeeklyDayPlan[] }) {
                     title={c.name}
                   >
                     {c.name}
-                    <span className="block text-[11px] text-slate/50 font-normal">{c.reason}</span>
+                    <span className="block text-[11px] text-slate font-normal">{c.reason}</span>
                   </Link>
                 </li>
               ))}

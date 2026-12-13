@@ -60,7 +60,7 @@ export default function Home() {
               </EmailButton>
               <Link
                 href="/notes"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-gold transition-colors"
+                className="inline-flex items-center min-h-6 gap-2 text-sm font-semibold text-white/90 hover:text-gold transition-colors"
               >
                 Explore the study hubs
                 <span aria-hidden="true">&rarr;</span>
@@ -73,17 +73,17 @@ export default function Home() {
       <ContinueLearning />
       <BookmarkedResources />
 
-      <section className="bg-navy text-white physics-grid">
+      <section className="bg-white border-b border-navy/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <div className="max-w-2xl">
-            <p className="text-gold text-xs font-semibold uppercase tracking-[0.2em]">
+            <p className="text-gold-deep text-xs font-semibold uppercase tracking-[0.2em]">
               Our Mission
             </p>
-            <h2 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl leading-tight">
+            <h2 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl leading-tight text-navy">
               Make physics a subject students choose to study, not one they
               fear.
             </h2>
-            <p className="mt-5 text-white/70 text-base sm:text-lg leading-relaxed">
+            <p className="mt-5 text-slate text-base sm:text-lg leading-relaxed">
               Coaching institutes are built to move large batches through a
               syllabus. Ajay Sahu Physics is built around one student at a
               time — clear concepts first, then practice that mirrors exactly
@@ -206,7 +206,7 @@ export default function Home() {
               <div className="mt-7">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-gold-deep hover:text-navy transition-colors"
+                  className="inline-flex items-center min-h-6 gap-1 text-sm font-semibold text-gold-deep hover:text-navy transition-colors"
                 >
                   More about Ajay Sir{" "}
                   <span aria-hidden="true">&rarr;</span>

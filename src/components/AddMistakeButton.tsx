@@ -72,7 +72,7 @@ export default function AddMistakeButton({
             aria-pressed={difficulty === d}
             onClick={() => setDifficulty(d)}
             className={`text-xs font-semibold px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
-              difficulty === d ? "border-gold bg-gold/10 text-gold-deep" : "border-navy/15 text-navy/60"
+              difficulty === d ? "border-gold bg-gold/10 text-gold-deep" : "border-navy/15 text-navy/70"
             }`}
           >
             {DIFFICULTY_LABEL[d]}
@@ -118,7 +118,7 @@ export default function AddMistakeButton({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-xs font-semibold text-slate/60 hover:text-navy transition-colors px-3 py-1.5 focus-visible:outline-2 focus-visible:outline-gold rounded"
+          className="text-xs font-semibold text-slate hover:text-navy transition-colors px-3 py-1.5 focus-visible:outline-2 focus-visible:outline-gold rounded"
         >
           Cancel
         </button>

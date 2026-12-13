@@ -122,7 +122,7 @@ export default function ChapterList({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <span className="text-sm font-semibold text-navy truncate">{ch.name}</span>
-                    <span className="shrink-0 text-xs text-slate/50">Class {ch.cls}</span>
+                    <span className="shrink-0 text-xs text-slate">Class {ch.cls}</span>
                     {bookmarked && (
                       <span aria-label="Bookmarked" title="Bookmarked" className="shrink-0 text-gold-deep">
                         &#9733;

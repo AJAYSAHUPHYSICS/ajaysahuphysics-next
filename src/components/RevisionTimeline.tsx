@@ -79,7 +79,7 @@ export default function RevisionTimeline({
       {grouped.map(({ bucket, rows: bucketRows }) => (
         <div key={bucket} className={`rounded-md border p-4 ${BUCKET_STYLE[bucket]}`}>
           <h3 className="font-semibold text-navy text-sm mb-2.5">
-            {BUCKET_LABEL[bucket]} <span className="text-slate/50 font-normal">({bucketRows.length})</span>
+            {BUCKET_LABEL[bucket]} <span className="text-slate font-normal">({bucketRows.length})</span>
           </h3>
           <ul className="space-y-1.5">
             {bucketRows.slice(0, 6).map((row) => (
@@ -89,7 +89,7 @@ export default function RevisionTimeline({
                   className="flex items-center justify-between gap-2 text-sm text-navy hover:text-gold-deep transition-colors focus-visible:outline-2 focus-visible:outline-gold rounded"
                 >
                   <span className="truncate">{row.ch.name}</span>
-                  <span className="shrink-0 text-xs text-slate/50">{dueDetail(row)}</span>
+                  <span className="shrink-0 text-xs text-slate">{dueDetail(row)}</span>
                 </Link>
               </li>
             ))}

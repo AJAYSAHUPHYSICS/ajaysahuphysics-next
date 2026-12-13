@@ -17,7 +17,7 @@ export default function AchievementsCard({ achievements }: { achievements: Achie
           <span aria-hidden="true" className={`block text-xl mb-1 ${a.achieved ? "" : "opacity-30 grayscale"}`}>
             &#127894;
           </span>
-          <span className={`block text-xs font-semibold ${a.achieved ? "text-navy" : "text-slate/50"}`}>
+          <span className={`block text-xs font-semibold ${a.achieved ? "text-navy" : "text-slate"}`}>
             {a.label}
           </span>
           <span className="sr-only">{a.achieved ? " — achieved" : " — not yet achieved"}</span>

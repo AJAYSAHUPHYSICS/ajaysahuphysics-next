@@ -32,7 +32,7 @@ export default function ContinueLearning() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate/50">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate">
               Continue learning
             </span>
             <Link

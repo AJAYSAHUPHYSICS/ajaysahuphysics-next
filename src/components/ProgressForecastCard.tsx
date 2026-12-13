@@ -22,11 +22,11 @@ export default function ProgressForecastCard({ forecast }: { forecast: ProgressF
     <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {entries.map((entry) => (
         <div key={entry.label} className="rounded-md border border-navy/10 px-4 py-3.5 bg-white">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-slate/60">{entry.label}</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-slate">{entry.label}</dt>
           <dd className="text-lg font-display text-navy mt-1">
             {entry.remaining}/{entry.total}
           </dd>
-          <dd className="text-xs text-slate/60 mt-0.5">{daysLabel(entry.estimatedDays)}</dd>
+          <dd className="text-xs text-slate mt-0.5">{daysLabel(entry.estimatedDays)}</dd>
         </div>
       ))}
     </dl>

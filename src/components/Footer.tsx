@@ -21,15 +21,15 @@ export default function Footer() {
               Ajay Sahu <span className="text-gold">Physics</span>
             </div>
             <p className="mt-3 text-sm text-white/60 leading-relaxed max-w-sm">
-              Physics that makes you score. Coaching for JEE Main, JEE
-              Advanced, and NEET aspirants, with chapter-wise study resources
+              Physics that makes you score. Physics learning resources for Class 11,
+              Class 12, JEE and NEET, with chapter-wise study resources
               being rebuilt from openly licensed and independently written
               material.
             </p>
             <div className="mt-5 gold-rule" />
             <a
               href={contactEmailLink("Question for Ajay Sir")}
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-gold-light transition-colors"
+              className="mt-5 inline-flex items-center min-h-6 gap-2 text-sm font-semibold text-gold hover:text-gold-light transition-colors"
             >
               <svg
                 width="16"
@@ -53,7 +53,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="text-white/70 hover:text-gold transition-colors"
+                className="inline-flex items-center min-h-6 text-white/70 hover:text-gold transition-colors"
               >
                 Instagram
               </a>
@@ -62,7 +62,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="text-white/70 hover:text-gold transition-colors"
+                className="inline-flex items-center min-h-6 text-white/70 hover:text-gold transition-colors"
               >
                 LinkedIn
               </a>
@@ -70,9 +70,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gold-light">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-gold-light">
               Resources
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {footerResourceLinks.map((link) => (
                 <li key={link.href}>
@@ -88,9 +88,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gold-light">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-gold-light">
               Exams &amp; Classes
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {footerExamLinks.map((link) => (
                 <li key={link.href}>
@@ -106,9 +106,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gold-light">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-gold-light">
               Get in touch
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {footerSiteLinks.map((link) => (
                 <li key={link.href}>

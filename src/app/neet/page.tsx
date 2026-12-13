@@ -3,12 +3,14 @@ import PageHero from "@/components/PageHero";
 import EmailButton from "@/components/EmailButton";
 import NeetResourceTabs from "@/components/NeetResourceTabs";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { hubRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: "NEET Physics",
   description:
     "NEET physics with Ajay Sahu, focused on NEET's exam pattern. Chapter-wise notes, formula sheets, practice questions and PYQs are being rebuilt from openly licensed and independently written material.",
   alternates: { canonical: "/neet" },
+  robots: hubRobots("neet"),
 };
 
 const focusAreas = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { Chapter } from "@/lib/chapters";
 
@@ -35,6 +35,20 @@ export default function ChapterGrid({
   tabKey,
 }: Props) {
   const [selected, setSelected] = useState<Chapter | null>(null);
+  // "Coming soon" dialog: a native <dialog> opened with showModal(), as in
+  // GlobalSearch, so the browser handles the modal behaviour: focus moves
+  // into the dialog, Tab stays inside it, the rest of the page is inert, and
+  // Escape closes it. Focus then returns to the chapter card that opened it.
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selected && dialog && !dialog.open) dialog.showModal();
+  }, [selected]);
+
+  const close = () => dialogRef.current?.close();
 
   return (
     <>
@@ -44,10 +58,10 @@ export default function ChapterGrid({
           const cardInner = (
             <>
               <div className="flex items-start justify-between gap-3">
-                <span className="font-display text-2xl text-gold/70 group-hover:text-gold transition-colors">
+                <span className="font-display text-2xl text-gold-deep group-hover:text-gold-deep transition-colors">
                   {String(ch.number).padStart(2, "0")}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-navy/40 border border-navy/15 rounded-full px-2 py-0.5 shrink-0">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-navy/70 border border-navy/15 rounded-full px-2 py-0.5 shrink-0">
                   Class {ch.cls}
                 </span>
               </div>
@@ -70,7 +84,7 @@ export default function ChapterGrid({
                   </svg>
                 </div>
               ) : (
-                <div className="mt-3 flex items-center gap-1.5 text-xs text-navy/40">
+                <div className="mt-3 flex items-center gap-1.5 text-xs text-navy/70">
                   <svg
                     width="13"
                     height="13"
@@ -103,7 +117,10 @@ export default function ChapterGrid({
             <button
               key={`${ch.cls}-${ch.slug}`}
               type="button"
-              onClick={() => setSelected(ch)}
+              onClick={(e) => {
+                openerRef.current = e.currentTarget;
+                setSelected(ch);
+              }}
               className={cardClass}
             >
               {cardInner}
@@ -112,21 +129,25 @@ export default function ChapterGrid({
         })}
       </div>
 
-      {selected && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-navy-deep/60 px-4"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="bg-white rounded-lg max-w-sm w-full p-7 text-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold/15 text-gold-deep font-display text-xl mb-4">
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClose={() => {
+          setSelected(null);
+          openerRef.current?.focus();
+        }}
+        onClick={(e) => {
+          // A click on the backdrop (the <dialog> itself, outside the box) closes it.
+          if (e.target === e.currentTarget) close();
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-lg bg-white p-0 backdrop:bg-navy-deep/60"
+      >
+        {selected && (
+          <div className="p-7 text-center">
+            <span aria-hidden="true" className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold/15 text-gold-deep font-display text-xl mb-4">
               !
             </span>
-            <h3 className="font-display text-xl text-navy">Coming soon</h3>
+            <h2 id={titleId} className="font-display text-xl text-navy">Coming soon</h2>
             <p className="mt-2 text-sm text-slate leading-relaxed">
               {resourceLabel} for <strong>{selected.name}</strong> is being
               prepared and will appear here once it has been reviewed.
@@ -134,15 +155,15 @@ export default function ChapterGrid({
             <div className="mt-5 flex flex-col gap-2">
               <button
                 type="button"
-                onClick={() => setSelected(null)}
+                onClick={close}
                 className="text-sm text-slate hover:text-navy py-2"
               >
                 Close
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </>
   );
 }
