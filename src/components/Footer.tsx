@@ -4,21 +4,16 @@ import {
   footerResourceLinks,
   footerExamLinks,
   footerSiteLinks,
-  whatsappLink,
+  contactEmailLink,
 } from "@/lib/site-config";
-import NewsletterSignup from "./NewsletterSignup";
 
+// No mailing-list sign-up in the footer (PR 1): the site collects no email
+// addresses, and contact is by email link only (owner decision AD-12).
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-navy-deep text-white mt-auto">
-      <div className="border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-          <NewsletterSignup />
-        </div>
-      </div>
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="lg:col-span-2">
@@ -33,23 +28,24 @@ export default function Footer() {
             </p>
             <div className="mt-5 gold-rule" />
             <a
-              href={whatsappLink(
-                "Hi Ajay Sir, I'd like to know more about your classes."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={contactEmailLink("Question for Ajay Sir")}
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-gold-light transition-colors"
             >
               <svg
                 width="16"
                 height="16"
                 viewBox="0 0 24 24"
-                fill="currentColor"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4C7.5 4 3.78 7.7 3.78 12.25c0 1.5.4 2.9 1.1 4.12L4 20l3.73-.98a8.8 8.8 0 0 0 4.32 1.1h.01c4.55 0 8.27-3.7 8.27-8.25 0-2.2-.86-4.27-2.43-5.85l-.3.3z" />
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
               </svg>
-              Message on WhatsApp
+              Email Ajay Sir
             </a>
             <div className="mt-5 flex items-center gap-4 text-sm">
               <a
@@ -126,7 +122,7 @@ export default function Footer() {
               ))}
               <li>
                 <a
-                  href={`mailto:${siteConfig.email}`}
+                  href={contactEmailLink("Question for Ajay Sir")}
                   className="text-white/70 hover:text-white transition-colors break-all"
                 >
                   {siteConfig.email}

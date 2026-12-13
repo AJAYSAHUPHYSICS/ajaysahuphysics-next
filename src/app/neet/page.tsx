@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import EmailButton from "@/components/EmailButton";
 import NeetResourceTabs from "@/components/NeetResourceTabs";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
@@ -40,9 +40,9 @@ export default function NeetPage() {
         title="Physics preparation focused entirely on NEET's exam pattern."
         description="NEET physics is often the difference-maker between a good and a great score. We're rebuilding chapter-wise notes, formula sheets, practice questions and previous year questions, all tuned for NEET. Chapters appear as they're reviewed."
       >
-        <WhatsAppButton message="Hi Ajay Sir, I'm preparing for NEET and want to know more about your classes.">
-          Talk to Ajay Sir about NEET prep
-        </WhatsAppButton>
+        <EmailButton subject="NEET physics question">
+          Email Ajay Sir about NEET physics
+        </EmailButton>
       </PageHero>
 
       <section className="bg-white">

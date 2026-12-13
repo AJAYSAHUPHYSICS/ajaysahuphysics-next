@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Chapter } from "@/lib/chapters";
-import WhatsAppButton from "./WhatsAppButton";
 
 type Props = {
   chapters: Chapter[];
@@ -130,16 +129,9 @@ export default function ChapterGrid({
             <h3 className="font-display text-xl text-navy">Coming soon</h3>
             <p className="mt-2 text-sm text-slate leading-relaxed">
               {resourceLabel} for <strong>{selected.name}</strong> is being
-              prepared. Message Ajay Sir on WhatsApp to get notified the
-              moment it&apos;s ready.
+              prepared and will appear here once it has been reviewed.
             </p>
             <div className="mt-5 flex flex-col gap-2">
-              <WhatsAppButton
-                message={`Hi Ajay Sir, please notify me when ${resourceLabel} for "${selected.name}" is ready.`}
-                className="w-full"
-              >
-                Notify me on WhatsApp
-              </WhatsAppButton>
               <button
                 type="button"
                 onClick={() => setSelected(null)}

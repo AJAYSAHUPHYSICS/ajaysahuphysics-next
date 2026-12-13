@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -38,11 +37,7 @@ export default function VideosPage() {
         eyebrow="Video Lectures"
         title="Video lectures are on the way."
         description="Ajay Sir is building out a structured video library to go alongside the chapter-wise study resources that are being rebuilt. Here's what's planned."
-      >
-        <WhatsAppButton message="Hi Ajay Sir, please notify me when video lectures are available.">
-          Notify me when videos launch
-        </WhatsAppButton>
-      </PageHero>
+      />
 
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
@@ -75,14 +70,8 @@ export default function VideosPage() {
             </h3>
             <p className="mt-2 text-white/70 max-w-md mx-auto">
               Concept lectures, problem-solving sessions, and quick-revision
-              shorts will all live on a dedicated YouTube channel. Message
-              Ajay Sir on WhatsApp to be notified the moment it goes live.
+              shorts will all live on a dedicated YouTube channel.
             </p>
-            <div className="mt-6 flex justify-center">
-              <WhatsAppButton message="Hi Ajay Sir, please notify me when the YouTube channel launches.">
-                Notify me when it launches
-              </WhatsAppButton>
-            </div>
           </div>
         </div>
       </section>

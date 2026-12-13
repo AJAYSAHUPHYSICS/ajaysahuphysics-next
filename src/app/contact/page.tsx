@@ -1,33 +1,37 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import { siteConfig } from "@/lib/site-config";
+import EmailButton from "@/components/EmailButton";
+import { siteConfig, contactEmailLink } from "@/lib/site-config";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Ajay Sahu Physics over WhatsApp, email, or social media for demo classes and doubt support.",
+    "Contact Ajay Sahu Physics by email, or find Ajay Sahu on Instagram and LinkedIn.",
   alternates: { canonical: "/contact" },
 };
 
+// Owner decision AD-12: email is the only contact path. There is no contact
+// or lead form, and no messaging-app link; the email links open the
+// visitor's own email app with a subject filled in and nothing else.
 const channels = [
   {
     label: "Email",
     value: siteConfig.email,
-    note: "For detailed queries or anything that needs a written reply.",
-    href: `mailto:${siteConfig.email}`,
+    note: "For questions, or anything that needs a written reply.",
+    href: contactEmailLink("Question for Ajay Sir"),
   },
   {
     label: "Instagram",
     value: siteConfig.instagramHandle,
-    note: "Daily physics tips, reels, and updates on new notes.",
+    note: "Physics tips and updates from Ajay Sahu.",
     href: siteConfig.instagram,
   },
   {
     label: "LinkedIn",
     value: "Ajay Sahu",
-    note: "Professional updates and teaching journey.",
+    note: "Ajay Sahu's professional profile.",
     href: siteConfig.linkedin,
   },
 ];
@@ -43,48 +47,31 @@ export default function ContactPage() {
       />
       <PageHero
         eyebrow="Contact"
-        title="Have a question? Message Ajay Sir directly."
-        description="No call centers, no forms that go nowhere. Every message reaches Ajay Sir personally."
+        title="Have a question? Email Ajay Sir."
+        description="The button opens your own email app with the address and a subject filled in. Nothing is sent until you send it."
       >
-        <WhatsAppButton message="Hi Ajay Sir, I have a question.">
-          Message on WhatsApp
-        </WhatsAppButton>
+        <EmailButton subject="Question for Ajay Sir">
+          Email Ajay Sir
+        </EmailButton>
       </PageHero>
 
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="rounded-lg border border-navy/10 p-7 hover:border-gold hover:shadow-lg transition-all">
-              <h2 className="font-display text-xl text-navy">WhatsApp</h2>
-              <p className="mt-3 text-sm text-slate leading-relaxed">
-                Fastest way to reach Ajay Sir — for demo classes, fees, and doubts.
-              </p>
-              <div className="mt-4">
-                <WhatsAppButton message="Hi Ajay Sir, I have a question.">
-                  Chat now
-                </WhatsAppButton>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {channels.map((c) => (
               <div
                 key={c.label}
                 className="rounded-lg border border-navy/10 p-7 hover:border-gold hover:shadow-lg transition-all"
               >
                 <h2 className="font-display text-xl text-navy">{c.label}</h2>
-                {c.href ? (
-                  <a
-                    href={c.href}
-                    target={c.href.startsWith("http") ? "_blank" : undefined}
-                    rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="mt-2 inline-block text-gold-deep font-semibold hover:underline break-all"
-                  >
-                    {c.value}
-                  </a>
-                ) : (
-                  <p className="mt-2 text-gold-deep font-semibold">
-                    {c.value}
-                  </p>
-                )}
+                <a
+                  href={c.href}
+                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="mt-2 inline-block text-gold-deep font-semibold hover:underline break-all"
+                >
+                  {c.value}
+                </a>
                 <p className="mt-3 text-sm text-slate leading-relaxed">
                   {c.note}
                 </p>
@@ -92,21 +79,14 @@ export default function ContactPage() {
             ))}
           </div>
 
-          <div className="mt-12 bg-navy rounded-lg p-8 sm:p-10 text-white physics-grid">
-            <h2 className="font-display text-2xl">
-              Looking for a demo class?
-            </h2>
-            <p className="mt-2 text-white/70 max-w-xl">
-              Send a message on WhatsApp with your class (11 or 12) and exam
-              target (JEE or NEET), and Ajay Sir will get back to you with
-              the next steps.
-            </p>
-            <div className="mt-6">
-              <WhatsAppButton message="Hi Ajay Sir, I'd like to book a demo class. My class: __, target exam: __.">
-                Book a demo class
-              </WhatsAppButton>
-            </div>
-          </div>
+          <p className="mt-10 text-sm text-slate">
+            How the site handles your data, including emails you send, is
+            described in the{" "}
+            <Link href="/privacy" className="underline hover:text-navy">
+              privacy notice
+            </Link>{" "}
+            (a draft, pending legal review).
+          </p>
         </div>
       </section>
     </div>

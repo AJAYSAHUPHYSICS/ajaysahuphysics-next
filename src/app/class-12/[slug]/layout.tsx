@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import ResourceNav, { type ResourceNavItem } from "@/components/ResourceNav";
 import { class12Chapters, getChapterBySlug, getAdjacentChapters } from "@/lib/chapters";
 import { RESOURCE_ORDER, resourceRegistry, isResourceLinked, chapterHasPublicResource } from "@/lib/resource-registry";
@@ -70,23 +69,6 @@ export default async function ClassTwelveChapterLayout({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <ResourceNav items={navItems} />
           <div className="mt-6">{children}</div>
-
-          <div className="mt-12 rounded-lg bg-navy text-white p-8 sm:p-10 physics-grid text-center">
-            <h3 className="font-display text-2xl">
-              Stuck on a concept in {chapter.name}?
-            </h3>
-            <p className="mt-2 text-white/70 max-w-md mx-auto">
-              Message Ajay Sir directly on WhatsApp for doubt support on this
-              chapter.
-            </p>
-            <div className="mt-6 flex justify-center">
-              <WhatsAppButton
-                message={`Hi Ajay Sir, I have a doubt in Class 12 - ${chapter.name}.`}
-              >
-                Ask a doubt
-              </WhatsAppButton>
-            </div>
-          </div>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {prev ? (
