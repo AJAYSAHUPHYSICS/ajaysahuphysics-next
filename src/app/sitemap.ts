@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { class11Chapters, class12Chapters, type Chapter } from "@/lib/chapters";
 import { siteConfig } from "@/lib/site-config";
+import { sitemapStaticPaths } from "@/lib/indexing";
 import {
   RESOURCE_ORDER,
   resourceRegistry,
@@ -36,21 +37,10 @@ function chapterResourceUrls(base: string, chapters: Chapter[]) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
 
-  const staticPages = [
-    "",
-    "about",
-    "contact",
-    "blog",
-    "notes",
-    "formula-sheet",
-    "dpp",
-    "pyq",
-    "videos",
-    "class-11",
-    "class-12",
-    "jee",
-    "neet",
-  ].map((path) => ({
+  // Indexable static pages and hubs only (lib/indexing.ts). Blog and Videos
+  // are noindex (owner decisions AD-10/AD-20), and every educational hub is
+  // noindex while it lists only coming-soon resources.
+  const staticPages = sitemapStaticPaths().map((path) => ({
     url: `${base}/${path}`.replace(/\/$/, "") + "/",
     lastModified: LAST_MODIFIED,
   }));

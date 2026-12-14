@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function AccountPage() {
   return (
-    <main className="bg-ivory">
+    <div className="bg-ivory">
       <PageHero eyebrow="Account" title="Your account and data" description="Your progress is saved in this browser. Download it, remove it, or manage your account here." />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12">
         <AccountClient />
       </div>
-    </main>
+    </div>
   );
 }

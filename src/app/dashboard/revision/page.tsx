@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RevisionPage() {
   return (
-    <main className="bg-ivory">
+    <div className="bg-ivory">
       <PageHero eyebrow="My progress" title="Revision planner" description="See what's due, mark revision rounds, and review your history." />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
         <StudyNav current="/dashboard/revision" />
@@ -24,6 +24,6 @@ export default function RevisionPage() {
           <DashboardClient chapters={dashboardChapterMeta()} view="revision" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

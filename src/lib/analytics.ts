@@ -7,11 +7,12 @@
 // directly — every tracked interaction in the app should go through
 // trackEvent(), not call gtag() itself.
 //
-// Privacy note: every event below carries only anonymous content
-// metadata (a chapter slug, a resource type, a search term the
-// student typed) — never a name, phone number, or email. The lead
-// capture form and WhatsApp messages already collect what's needed
-// for follow-up; analytics stays behavioral, not personal.
+// Privacy note: events carry only anonymous content metadata (a page
+// path, a chapter slug, a resource type, a result count) — never the
+// words a student typed into search (lib/search-analytics.ts), and
+// never a name, phone number or email. Every event sent must be
+// described in the privacy notice (privacy-notice-accuracy.test.ts).
+// The site has no contact or lead form: contact is by email link only.
 // ─────────────────────────────────────────────────────────────────
 
 type GtagFn = (

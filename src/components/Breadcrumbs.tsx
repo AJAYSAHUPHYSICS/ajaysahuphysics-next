@@ -7,13 +7,13 @@ export type Crumb = {
 
 const THEME = {
   dark: {
-    link: "text-white/60 hover:text-gold transition-colors",
+    link: "inline-flex items-center min-h-6 text-white/60 hover:text-gold transition-colors",
     current: "text-gold",
     inactive: "text-white/60",
     separator: "text-white/30",
   },
   light: {
-    link: "text-slate hover:text-gold-deep transition-colors",
+    link: "inline-flex items-center min-h-6 text-slate hover:text-gold-deep transition-colors",
     current: "text-navy font-semibold",
     inactive: "text-slate",
     separator: "text-navy/25",

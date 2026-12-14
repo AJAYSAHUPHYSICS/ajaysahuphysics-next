@@ -14,7 +14,7 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
       aria-label="Sections in this chapter"
       className="mb-6 rounded-lg border border-navy/10 bg-ivory/60 p-4 sm:p-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mb-2.5">
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate mb-2.5">
         On this page
       </p>
       <ul className="flex flex-wrap gap-2">

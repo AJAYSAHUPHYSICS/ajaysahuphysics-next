@@ -81,7 +81,7 @@ export default function NeetResourceTabs({
       <div className="flex flex-col sm:flex-row gap-3 mb-8">
         <div className="relative flex-1 max-w-sm">
           <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-navy/40"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-navy/70"
             width="16"
             height="16"
             viewBox="0 0 24 24"
@@ -99,7 +99,7 @@ export default function NeetResourceTabs({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chapters..."
             aria-label="Search chapters"
-            className="w-full pl-9 pr-3 py-2.5 rounded-md border border-navy/15 text-sm text-navy placeholder:text-navy/40 focus:outline-2 focus:outline-gold bg-white"
+            className="w-full pl-9 pr-3 py-2.5 rounded-md border border-navy/15 text-sm text-navy placeholder:text-navy/70 focus:outline-2 focus:outline-gold bg-white"
           />
         </div>
 
@@ -113,7 +113,7 @@ export default function NeetResourceTabs({
                 className={`px-3.5 py-2 rounded-md text-sm font-semibold border transition-colors ${
                   classFilter === f.key
                     ? "bg-navy/5 border-navy text-navy"
-                    : "border-navy/15 text-navy/60 hover:border-gold hover:text-gold-deep"
+                    : "border-navy/15 text-navy/70 hover:border-gold hover:text-gold-deep"
                 }`}
               >
                 {f.label}

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import PyqExamPicker from "@/components/PyqExamPicker";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { hubRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: "PYQ — Previous Year Questions",
   description:
     "Chapter-wise Previous Year Questions (PYQ) for JEE Main, JEE Advanced and NEET physics, being rebuilt from official exam papers.",
   alternates: { canonical: "/pyq" },
+  robots: hubRobots("pyq"),
 };
 
 export default function PyqPage() {

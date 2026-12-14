@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import ResourceNav, { type ResourceNavItem } from "@/components/ResourceNav";
 import { class12Chapters, getChapterBySlug, getAdjacentChapters } from "@/lib/chapters";
 import { RESOURCE_ORDER, resourceRegistry, isResourceLinked, chapterHasPublicResource } from "@/lib/resource-registry";
@@ -71,30 +70,13 @@ export default async function ClassTwelveChapterLayout({
           <ResourceNav items={navItems} />
           <div className="mt-6">{children}</div>
 
-          <div className="mt-12 rounded-lg bg-navy text-white p-8 sm:p-10 physics-grid text-center">
-            <h3 className="font-display text-2xl">
-              Stuck on a concept in {chapter.name}?
-            </h3>
-            <p className="mt-2 text-white/70 max-w-md mx-auto">
-              Message Ajay Sir directly on WhatsApp for doubt support on this
-              chapter.
-            </p>
-            <div className="mt-6 flex justify-center">
-              <WhatsAppButton
-                message={`Hi Ajay Sir, I have a doubt in Class 12 - ${chapter.name}.`}
-              >
-                Ask a doubt
-              </WhatsAppButton>
-            </div>
-          </div>
-
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {prev ? (
               <Link
                 href={`/class-12/${prev.slug}`}
                 className="group flex flex-col rounded-lg border border-navy/10 bg-white p-5 hover:border-gold hover:shadow-lg transition-all"
               >
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/60 flex items-center gap-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate flex items-center gap-1">
                   <span aria-hidden="true">&larr;</span> Previous chapter
                 </span>
                 <span className="mt-2 font-display text-lg text-navy group-hover:text-gold-deep transition-colors">
@@ -103,7 +85,7 @@ export default async function ClassTwelveChapterLayout({
               </Link>
             ) : (
               <div className="rounded-lg border border-dashed border-navy/10 p-5 flex flex-col justify-center">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/40">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate">
                   This is the first chapter
                 </span>
               </div>
@@ -114,7 +96,7 @@ export default async function ClassTwelveChapterLayout({
                 href={`/class-12/${next.slug}`}
                 className="group flex flex-col rounded-lg border border-navy/10 bg-white p-5 text-right hover:border-gold hover:shadow-lg transition-all"
               >
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/60 flex items-center justify-end gap-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate flex items-center justify-end gap-1">
                   Next chapter <span aria-hidden="true">&rarr;</span>
                 </span>
                 <span className="mt-2 font-display text-lg text-navy group-hover:text-gold-deep transition-colors">
@@ -123,7 +105,7 @@ export default async function ClassTwelveChapterLayout({
               </Link>
             ) : (
               <div className="rounded-lg border border-dashed border-navy/10 p-5 flex flex-col justify-center text-right">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate/40">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate">
                   This is the last chapter
                 </span>
               </div>
@@ -133,7 +115,7 @@ export default async function ClassTwelveChapterLayout({
           <div className="mt-8">
             <Link
               href="/class-12"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-gold-deep transition-colors"
+              className="inline-flex items-center min-h-6 gap-1 text-sm font-semibold text-navy hover:text-gold-deep transition-colors"
             >
               <span aria-hidden="true">&larr;</span> Back to Class 12 chapters
             </Link>

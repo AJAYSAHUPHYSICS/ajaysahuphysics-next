@@ -24,7 +24,7 @@ export default function BookmarkedResources() {
           <h2 className="font-display text-xl text-navy">Bookmarked Resources</h2>
           <Link
             href="/dashboard"
-            className="text-sm font-semibold text-gold-deep hover:text-navy transition-colors"
+            className="inline-flex items-center min-h-6 text-sm font-semibold text-gold-deep hover:text-navy transition-colors"
           >
             View all &rarr;
           </Link>
@@ -36,7 +36,7 @@ export default function BookmarkedResources() {
               href={b.path}
               className="group flex flex-col rounded-lg border border-navy/10 bg-white p-4 hover:border-gold hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-gold"
             >
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate/50">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate">
                 {b.type === "chapter" ? "Chapter" : b.chapterName}
               </span>
               <span className="mt-1 font-semibold text-navy group-hover:text-gold-deep transition-colors">

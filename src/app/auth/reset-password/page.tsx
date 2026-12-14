@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function ResetPasswordPage() {
   return (
-    <main className="bg-ivory min-h-[60vh]">
+    <div className="bg-ivory min-h-[60vh]">
       <div className="mx-auto max-w-xl px-4 sm:px-6 py-16">
         <ResetClient />
       </div>
-    </main>
+    </div>
   );
 }

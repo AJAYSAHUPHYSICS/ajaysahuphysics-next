@@ -43,10 +43,10 @@ export default function BookmarkButton({
       aria-pressed={bookmarked}
       aria-label={bookmarked ? `Remove ${label} bookmark` : `Bookmark ${label}`}
       onClick={() => toggleBookmark({ cls, slug, type, chapterName, label, path })}
-      className={`inline-flex items-center justify-center ${dims} rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
+      className={`inline-flex shrink-0 items-center justify-center ${dims} rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
         bookmarked
           ? "border-gold bg-gold/10 text-gold-deep"
-          : "border-navy/15 text-navy/50 hover:border-gold hover:text-gold-deep"
+          : "border-navy/15 text-navy/70 hover:border-gold hover:text-gold-deep"
       }`}
     >
       <svg

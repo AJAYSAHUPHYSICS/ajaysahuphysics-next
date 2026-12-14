@@ -15,7 +15,7 @@ export default function SmartRecommendationsCard({ recommendations }: { recommen
       {recommendations.map((r) => (
         <li key={r.message} className="rounded-md border border-navy/10 px-4 py-3.5 bg-white">
           <p className="text-sm font-semibold text-navy">{r.message}</p>
-          <p className="text-xs text-slate/60 mt-1">{r.reason}</p>
+          <p className="text-xs text-slate mt-1">{r.reason}</p>
         </li>
       ))}
     </ul>

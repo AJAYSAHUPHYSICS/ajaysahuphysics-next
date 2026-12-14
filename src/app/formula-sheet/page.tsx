@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ExamTabs from "@/components/ExamTabs";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { hubRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: "Formula Sheet",
   description:
     "Chapter-wise physics formula sheets for Class 11, Class 12, JEE and NEET, being rebuilt with every formula checked and its sources recorded.",
   alternates: { canonical: "/formula-sheet" },
+  robots: hubRobots("formula-sheet"),
 };
 
 export default function FormulaSheetPage() {

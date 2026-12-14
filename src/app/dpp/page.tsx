@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ExamTabs from "@/components/ExamTabs";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { hubRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: "Practice Questions",
   description:
     "Chapter-wise physics practice questions for Class 11, Class 12, JEE and NEET, being written independently by AjaySahuPhysics.",
   alternates: { canonical: "/dpp" },
+  robots: hubRobots("dpp"),
 };
 
 export default function DppPage() {

@@ -8,7 +8,7 @@ const STATUS_STYLE: Record<GoalForecast["status"], string> = {
   ahead: "text-green-700 bg-green-50 border-green-200",
   "on-track": "text-gold-deep bg-gold/5 border-gold/30",
   behind: "text-amber-700 bg-amber-50 border-amber-200",
-  "no-data": "text-slate/60 bg-navy/5 border-navy/10",
+  "no-data": "text-slate bg-navy/5 border-navy/10",
 };
 
 export type GoalRow = {
@@ -46,7 +46,7 @@ export default function GoalsCard({
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-navy">{GOAL_LABEL[type]}</p>
                 {row.active && (
-                  <p className="text-xs text-slate/60 mt-0.5">
+                  <p className="text-xs text-slate mt-0.5">
                     {row.progress.completed}/{row.progress.total} done &middot; {row.progress.percent}%
                   </p>
                 )}
@@ -64,7 +64,7 @@ export default function GoalsCard({
                   onClick={() => onToggle(type)}
                   className={`text-xs font-semibold rounded-full px-3 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
                     row.active
-                      ? "text-slate/60 border border-navy/15 hover:border-navy/30"
+                      ? "text-slate border border-navy/15 hover:border-navy/30"
                       : "text-white bg-navy hover:bg-navy-light"
                   }`}
                 >

@@ -31,7 +31,7 @@ export default function RevisionTracker({ cls, slug }: { cls: "11" | "12"; slug:
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
               done
                 ? "border-gold bg-gold/10 text-gold-deep"
-                : "border-navy/15 text-navy/60 hover:border-gold hover:text-gold-deep"
+                : "border-navy/15 text-navy/70 hover:border-gold hover:text-gold-deep"
             }`}
           >
             <span

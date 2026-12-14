@@ -44,7 +44,7 @@ function BreakdownBar({ label, percent }: { label: string; percent: number }) {
     <div>
       <div className="flex items-baseline justify-between mb-1.5">
         <span className="text-sm font-semibold text-navy">{label}</span>
-        <span className="text-xs text-slate/60">{percent}%</span>
+        <span className="text-xs text-slate">{percent}%</span>
       </div>
       <ProgressBar percent={percent} size="sm" label={`${label} contribution to productivity score`} />
     </div>

@@ -52,7 +52,7 @@ export default function MasteredLibrary({
           >
             <span className="min-w-0">
               <span className="block text-sm font-semibold text-navy truncate">{ch.name}</span>
-              <span className="block text-xs text-slate/60 mt-0.5">
+              <span className="block text-xs text-slate mt-0.5">
                 {progress.percent}% &middot; {progress.completedRounds}/{progress.totalRounds} revisions
                 {lastRevisedAt && ` · revised ${formatRelativeTime(lastRevisedAt)}`}
               </span>

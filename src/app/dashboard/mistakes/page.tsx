@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function MistakesPage() {
   return (
-    <main className="bg-ivory">
+    <div className="bg-ivory">
       <PageHero eyebrow="My progress" title="Your mistake notebook" description="Categorise what went wrong, add your own explanation, and resolve or reopen each one." />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
         <StudyNav current="/dashboard/mistakes" />
@@ -24,6 +24,6 @@ export default function MistakesPage() {
           <DashboardClient chapters={dashboardChapterMeta()} view="mistakes" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

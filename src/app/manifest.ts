@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: siteConfig.name,
     short_name: "Ajay Sahu Physics",
     description:
-      "Premium physics coaching for JEE Main, JEE Advanced, and NEET aspirants — chapter-wise notes, formula sheets, daily practice problems, and previous year questions.",
+      "Physics learning resources for Class 11, Class 12, JEE and NEET by Ajay Sahu — chapter-wise notes, formula sheets, practice questions and previous year questions, being rebuilt.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

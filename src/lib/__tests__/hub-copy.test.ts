@@ -57,9 +57,15 @@ describe("hub marketing copy", () => {
     expect(availabilityClaims(String(root.openGraph?.description))).toEqual([]);
     const baseline = readFileSync(path.join(SRC, "..", "scripts", "baseline", "home-social.txt"), "utf8");
     expect(baseline).toContain(`<meta property="og:description" content="${APPROVED_SITE_OG_DESCRIPTION}"/>`);
-    // Everything else in the social baseline is unchanged.
+    // Everything else in the social baseline is unchanged, except two
+    // deliberate corrections (website-quality batch): twitter:description now
+    // uses the approved og:description instead of "Premium physics coaching",
+    // and the homepage-only og:url is gone because it was inherited by every page.
     expect(baseline).toContain(`<meta property="og:image" content="https://ajaysahuphysics.com/og-image.png"/>`);
-    expect(baseline).toContain(`<meta name="twitter:description" content="Premium physics coaching for JEE Main, JEE Advanced, and NEET aspirants."/>`);
+    expect(baseline).toContain(`<meta name="twitter:description" content="${APPROVED_SITE_OG_DESCRIPTION}"/>`);
+    expect(root.twitter?.description).toBe(APPROVED_SITE_OG_DESCRIPTION);
+    expect(baseline).not.toMatch(/premium/i);
+    expect(baseline).not.toContain(`og:url`);
   }, 30_000);
 
 

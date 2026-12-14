@@ -32,7 +32,7 @@ export default function RecommendedToday({ items }: { items: PriorityItem[] }) {
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-semibold text-navy truncate">{item.name}</span>
-              <span className="block text-xs text-slate/60 mt-0.5">{item.reason}</span>
+              <span className="block text-xs text-slate mt-0.5">{item.reason}</span>
             </span>
             <span className="shrink-0 text-sm font-semibold text-gold-deep">Open &rarr;</span>
           </Link>

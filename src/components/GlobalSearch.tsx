@@ -476,7 +476,7 @@ export default function GlobalSearch() {
           <path d="m21 21-4.35-4.35" />
         </svg>
         <span className="hidden sm:inline">Search</span>
-        <span className="hidden sm:inline text-xs text-slate/50 border border-navy/15 rounded px-1.5 py-0.5">
+        <span className="hidden sm:inline text-xs text-slate border border-navy/15 rounded px-1.5 py-0.5">
           /
         </span>
       </button>
@@ -506,7 +506,7 @@ export default function GlobalSearch() {
             strokeWidth="2"
             strokeLinecap="round"
             aria-hidden="true"
-            className="shrink-0 text-slate/50"
+            className="shrink-0 text-slate"
           >
             <circle cx="11" cy="11" r="7" />
             <path d="m21 21-4.35-4.35" />
@@ -527,13 +527,13 @@ export default function GlobalSearch() {
               activeIndex >= 0 ? `global-search-option-${activeIndex}` : undefined
             }
             autoComplete="off"
-            className="flex-1 border-0 outline-none text-navy placeholder:text-slate/40 py-1"
+            className="flex-1 border-0 outline-none text-navy placeholder:text-slate py-1"
           />
           <button
             type="button"
             onClick={close}
             aria-label="Close search"
-            className="shrink-0 rounded-md p-1 text-slate/50 hover:text-navy focus-visible:outline-2 focus-visible:outline-gold"
+            className="shrink-0 rounded-md p-1 text-slate hover:text-navy focus-visible:outline-2 focus-visible:outline-gold"
           >
             Esc
           </button>
@@ -605,7 +605,7 @@ export default function GlobalSearch() {
             >
               {(["11", "12"] as const).map((cls) => (
                 <div key={cls}>
-                  <p className="px-2 pt-1.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate/50">
+                  <p className="px-2 pt-1.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate">
                     Class {cls}
                   </p>
                   {CHAPTER_OPTIONS.filter((c) => c.cls === cls).map((c) => (
@@ -644,7 +644,7 @@ export default function GlobalSearch() {
               type="button"
               onClick={clearAllFilters}
               aria-label="Clear all filters"
-              className="text-xs font-semibold text-slate/60 underline-offset-2 hover:text-navy hover:underline"
+              className="text-xs font-semibold text-slate underline-offset-2 hover:text-navy hover:underline"
             >
               Clear all
             </button>
@@ -659,7 +659,7 @@ export default function GlobalSearch() {
         >
           {!showResultsMode && recentSearches.length > 0 && (
             <div className="px-3 py-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate/50 mb-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate mb-2">
                 Recent Searches
               </p>
               <ul className="flex flex-col gap-1">
@@ -687,7 +687,7 @@ export default function GlobalSearch() {
                       onClick={() => setQuery(q)}
                       className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-medium text-navy hover:bg-ivory transition-colors"
                     >
-                      <ClockIcon className="shrink-0 text-slate/40" />
+                      <ClockIcon className="shrink-0 text-slate" />
                       {q}
                     </button>
                   </li>
@@ -697,7 +697,7 @@ export default function GlobalSearch() {
           )}
           {!showResultsMode && popular.items.length > 0 && (
             <div className="px-3 py-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate/50 mb-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate mb-2">
                 {popular.source === "history" ? "Frequently Visited" : "Popular Resources"}
               </p>
               <ul className="flex flex-col gap-1">
@@ -725,12 +725,12 @@ export default function GlobalSearch() {
                         onClick={close}
                         className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-ivory transition-colors"
                       >
-                        <ChapterIcon className="shrink-0 text-slate/40" />
+                        <ChapterIcon className="shrink-0 text-slate" />
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-medium text-navy">
                             {p.title}
                           </span>
-                          <span className="block truncate text-xs text-slate/50">
+                          <span className="block truncate text-xs text-slate">
                             {p.subtitle}
                           </span>
                         </span>
@@ -742,21 +742,21 @@ export default function GlobalSearch() {
             </div>
           )}
           {!showResultsMode && recentSearches.length === 0 && popular.items.length === 0 && (
-            <p className="px-3 py-6 text-center text-sm text-slate/60">
+            <p className="px-3 py-6 text-center text-sm text-slate">
               Start typing a chapter name, class, or resource type — like
               &ldquo;kinematics&rdquo;, &ldquo;class 12&rdquo;, or &ldquo;formula
               sheet&rdquo;.
             </p>
           )}
           {showResultsMode && (
-            <p className="px-3 pt-1 pb-2 text-xs font-medium text-slate/50" aria-live="polite">
+            <p className="px-3 pt-1 pb-2 text-xs font-medium text-slate" aria-live="polite">
               {results.length === 0
                 ? "No results"
                 : `${results.length} ${results.length === 1 ? "result" : "results"}`}
             </p>
           )}
           {showResultsMode && results.length === 0 && (
-            <p className="px-3 pb-6 text-center text-sm text-slate/60">
+            <p className="px-3 pb-6 text-center text-sm text-slate">
               {query.trim() !== ""
                 ? <>No chapters match &ldquo;{query}&rdquo;. Try a different search.</>
                 : "No chapters match the selected filters."}
@@ -783,7 +783,7 @@ export default function GlobalSearch() {
                 }`}
               >
                 <div className="flex items-start gap-2">
-                  <ChapterIcon className="mt-0.5 shrink-0 text-slate/40" />
+                  <ChapterIcon className="mt-0.5 shrink-0 text-slate" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                       <Link
@@ -793,7 +793,7 @@ export default function GlobalSearch() {
                       >
                         {highlightRanges(entry.name, nameRanges)}
                       </Link>
-                      <span className="text-xs text-slate/60">
+                      <span className="text-xs text-slate">
                         Class {entry.cls} &middot; {entry.subject}
                       </span>
                     </div>

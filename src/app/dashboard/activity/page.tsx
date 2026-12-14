@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ActivityPage() {
   return (
-    <main className="bg-ivory">
+    <div className="bg-ivory">
       <PageHero eyebrow="My progress" title="Your study activity" description="Your streak, the last four weeks, and a timeline of what you've done." />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
         <StudyNav current="/dashboard/activity" />
@@ -24,6 +24,6 @@ export default function ActivityPage() {
           <DashboardClient chapters={dashboardChapterMeta()} view="activity" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

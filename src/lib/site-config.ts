@@ -1,17 +1,23 @@
 export const siteConfig = {
   name: "Ajay Sahu Physics",
-  tagline: "Physics that makes you score",
+  tagline: "Build clarity. Master Physics.",
   url: "https://ajaysahuphysics.com",
   email: "ajaysahuphysics.team@gmail.com",
-  phone: "+91 8081005662",
-  whatsappNumber: "918081005662",
   instagram: "https://instagram.com/ajaysahu_36",
   instagramHandle: "@ajaysahu_36",
   linkedin: "https://linkedin.com/in/ajay-sahu-66962a1a4",
 };
 
-export const whatsappLink = (message: string) =>
-  `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
+/**
+ * The site's only contact path (owner decision AD-12: email only).
+ *
+ * A mailto: link to the published contact address with a prefilled subject.
+ * Only the subject is prefilled: there is no body parameter, so no name,
+ * class, exam or other detail about the student is ever put in the link.
+ * Nothing is sent until the visitor sends the email from their own app.
+ */
+export const contactEmailLink = (subject: string) =>
+  `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}`;
 
 export type NavLink = {
   label: string;
@@ -60,4 +66,5 @@ export const footerSiteLinks: NavLink[] = [
   { label: "About Ajay Sir", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy notice", href: "/privacy" },
 ];

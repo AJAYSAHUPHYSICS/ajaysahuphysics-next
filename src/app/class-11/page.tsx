@@ -4,12 +4,14 @@ import ClassExamPicker from "@/components/ClassExamPicker";
 import ChapterGrid from "@/components/ChapterGrid";
 import { class11Chapters } from "@/lib/chapters";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { hubRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: "Class 11 Physics",
   description:
     "Class 11 Physics chapters (mechanics, thermodynamics, oscillations, and waves). Notes, formula sheets, practice questions and PYQs are being rebuilt chapter by chapter.",
   alternates: { canonical: "/class-11" },
+  robots: hubRobots("class-11"),
 };
 
 export default function Class11Page() {
@@ -32,7 +34,7 @@ export default function Class11Page() {
           <ClassExamPicker cls="11" />
 
           <details className="mt-10 group">
-            <summary className="cursor-pointer text-sm font-semibold text-navy/60 hover:text-gold-deep transition-colors marker:content-none">
+            <summary className="cursor-pointer py-1 text-sm font-semibold text-navy/70 hover:text-gold-deep transition-colors marker:content-none">
               Just want to browse every chapter directly?{" "}
               <span className="text-gold-deep group-open:hidden">Show all &rarr;</span>
             </summary>

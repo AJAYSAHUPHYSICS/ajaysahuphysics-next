@@ -33,7 +33,7 @@ const FREQUENCY_STYLES: Record<Frequency, string> = {
   "very-high": "bg-gold/15 text-gold-deep border-gold/40",
   high: "bg-gold/10 text-gold-deep border-gold/25",
   medium: "bg-navy/5 text-navy/70 border-navy/15",
-  low: "bg-navy/5 text-navy/50 border-navy/10",
+  low: "bg-navy/5 text-navy/70 border-navy/10",
 };
 
 export function FrequencyBadge({ level }: { level: Frequency }) {

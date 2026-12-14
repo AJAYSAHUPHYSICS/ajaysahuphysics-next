@@ -44,7 +44,7 @@ export default function ResourceNav({ items }: { items: ResourceNavItem[] }) {
               key={item.key}
               aria-disabled="true"
               title="Coming soon"
-              className="shrink-0 px-4 py-2.5 rounded-md text-sm font-semibold whitespace-nowrap text-navy/30 cursor-not-allowed"
+              className="shrink-0 px-4 py-2.5 rounded-md text-sm font-semibold whitespace-nowrap text-navy/70 cursor-not-allowed"
             >
               {item.label}
               {/* "Coming soon" was only in the title tooltip, which screen

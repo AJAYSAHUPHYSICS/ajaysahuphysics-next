@@ -34,12 +34,12 @@ export default function ResourceGapsCard({ gaps }: { gaps: ResourceGap[] }) {
     <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4">
       {withRemaining.map((g) => (
         <div key={g.label}>
-          <dt className="text-xs font-semibold uppercase tracking-wider text-slate/60">{g.label}</dt>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-slate">{g.label}</dt>
           <dd className="text-2xl font-display text-navy mt-1">{g.remaining}</dd>
         </div>
       ))}
       <div className="col-span-2 sm:col-span-3 pt-2">
-        <Link href="/dashboard/progress#all-chapters" className="text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
+        <Link href="/dashboard/progress#all-chapters" className="inline-flex items-center min-h-6 text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
           Browse chapters &rarr;
         </Link>
       </div>

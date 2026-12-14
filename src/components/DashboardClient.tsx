@@ -392,7 +392,7 @@ export default function DashboardClient({ chapters, view = "overview" }: { chapt
                     >
                       <span>
                         <span className="block text-sm font-semibold text-navy">{r.chapterName}</span>
-                        <span className="block text-xs text-slate/60 mt-0.5">
+                        <span className="block text-xs text-slate mt-0.5">
                           {r.resourceLabel} &middot; opened {formatRelativeTime(r.visitedAt)}
                         </span>
                       </span>
@@ -467,7 +467,7 @@ export default function DashboardClient({ chapters, view = "overview" }: { chapt
           <div className="rounded-lg border border-navy/10 bg-white p-7 sm:p-9">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
               <h2 className="font-display text-xl text-navy">Mistakes to retry</h2>
-              <Link href="/dashboard/mistakes" className="text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
+              <Link href="/dashboard/mistakes" className="inline-flex items-center min-h-6 text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
                 Mistake notebook &rarr;
               </Link>
             </div>
@@ -479,7 +479,7 @@ export default function DashboardClient({ chapters, view = "overview" }: { chapt
           <div className="rounded-lg border border-navy/10 bg-white p-7 sm:p-9">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
               <h2 className="font-display text-xl text-navy">Study streak</h2>
-              <Link href="/dashboard/activity" className="text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
+              <Link href="/dashboard/activity" className="inline-flex items-center min-h-6 text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
                 Activity &rarr;
               </Link>
             </div>
@@ -592,7 +592,7 @@ export default function DashboardClient({ chapters, view = "overview" }: { chapt
                       <div key={r.key}>
                         <div className="flex items-baseline justify-between mb-1.5">
                           <span className="text-sm font-semibold text-navy">{r.label}</span>
-                          <span className="text-xs text-slate/60">
+                          <span className="text-xs text-slate">
                             {r.completed}/{r.total} chapters ({pct}%)
                           </span>
                         </div>
@@ -602,7 +602,7 @@ export default function DashboardClient({ chapters, view = "overview" }: { chapt
                   })}
               </div>
               <div className="mt-6 pt-5 border-t border-navy/10">
-                <Link href={allChaptersHref} className="text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
+                <Link href={allChaptersHref} className="inline-flex items-center min-h-6 text-sm font-semibold text-gold-deep hover:text-navy transition-colors">
                   Browse chapters &rarr;
                 </Link>
               </div>
@@ -841,7 +841,7 @@ export default function DashboardClient({ chapters, view = "overview" }: { chapt
                 <div className="mt-6 pt-5 border-t border-navy/10">
                   <Link
                     href={continueHref}
-                    className="text-sm font-semibold text-gold-deep hover:text-navy transition-colors"
+                    className="inline-flex items-center min-h-6 text-sm font-semibold text-gold-deep hover:text-navy transition-colors"
                   >
                     Continue studying &rarr;
                   </Link>
@@ -878,7 +878,7 @@ export default function DashboardClient({ chapters, view = "overview" }: { chapt
                       <span>
                         {r.chapterName} — {r.resourceLabel}
                       </span>
-                      <span className="text-xs text-slate/50 shrink-0">{formatRelativeTime(r.visitedAt)}</span>
+                      <span className="text-xs text-slate shrink-0">{formatRelativeTime(r.visitedAt)}</span>
                     </Link>
                   </li>
                 ))}
@@ -903,7 +903,7 @@ function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div>
       <p className="text-3xl font-display text-navy">{value}</p>
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate/60 mt-1">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate mt-1">{label}</p>
     </div>
   );
 }
@@ -920,7 +920,7 @@ function WeakGroup({
     return (
       <div>
         <h3 className="font-semibold text-navy text-sm mb-2.5">{title}</h3>
-        <p className="text-xs text-slate/50">None — nice work.</p>
+        <p className="text-xs text-slate">None — nice work.</p>
       </div>
     );
   }
@@ -928,7 +928,7 @@ function WeakGroup({
   return (
     <div>
       <h3 className="font-semibold text-navy text-sm mb-2.5">
-        {title} <span className="text-slate/50 font-normal">({entries.length})</span>
+        {title} <span className="text-slate font-normal">({entries.length})</span>
       </h3>
       <ul className="space-y-2">
         {entries.slice(0, 5).map((e) => (
@@ -938,7 +938,7 @@ function WeakGroup({
               className="block text-sm text-navy hover:text-gold-deep transition-colors focus-visible:outline-2 focus-visible:outline-gold rounded"
             >
               {e.name}
-              <span className="block text-xs text-slate/50">{e.detail}</span>
+              <span className="block text-xs text-slate">{e.detail}</span>
             </Link>
           </li>
         ))}
@@ -972,7 +972,7 @@ function RecommendationLink({
         className="block rounded-md border border-navy/10 px-3.5 py-2.5 hover:border-gold hover:bg-ivory transition-colors focus-visible:outline-2 focus-visible:outline-gold"
       >
         <span className="block text-sm font-semibold text-navy">{primary}</span>
-        {secondary && <span className="block text-xs text-slate/60 mt-0.5">{secondary}</span>}
+        {secondary && <span className="block text-xs text-slate mt-0.5">{secondary}</span>}
       </Link>
     </li>
   );

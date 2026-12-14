@@ -26,7 +26,7 @@ export default function ConceptAnalysisCard({ concepts }: { concepts: ConceptSta
           <li key={c.concept}>
             <div className="flex items-baseline justify-between mb-1">
               <span className="text-sm font-semibold text-navy">{c.concept}</span>
-              <span className="text-xs text-slate/60">
+              <span className="text-xs text-slate">
                 {c.unresolvedCount > 0
                   ? `${c.unresolvedCount} unresolved`
                   : `${c.totalCount} resolved`}

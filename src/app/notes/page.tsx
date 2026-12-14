@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ExamTabs from "@/components/ExamTabs";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { hubRobots } from "@/lib/indexing";
 
 export const metadata: Metadata = {
   title: "Notes",
   description:
     "Chapter-wise physics notes for Class 11, Class 12, JEE and NEET, being rebuilt from openly licensed resources and independently written material.",
   alternates: { canonical: "/notes" },
+  robots: hubRobots("notes"),
 };
 
 export default function NotesPage() {

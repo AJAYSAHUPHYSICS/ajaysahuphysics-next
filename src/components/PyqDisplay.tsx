@@ -287,7 +287,7 @@ export default function PyqDisplay({
             <h3 className="font-display text-lg text-navy mb-1">
               JEE Main PYQs
             </h3>
-            <p className="text-xs text-slate/70 mb-4">
+            <p className="text-xs text-slate mb-4">
               {jeeMain.length} question{jeeMain.length > 1 ? "s" : ""}
             </p>
             <div className="space-y-5">
@@ -312,7 +312,7 @@ export default function PyqDisplay({
             <h3 className="font-display text-lg text-navy mb-1">
               JEE Advanced PYQs
             </h3>
-            <p className="text-xs text-slate/70 mb-4">
+            <p className="text-xs text-slate mb-4">
               {jeeAdvanced.length} question{jeeAdvanced.length > 1 ? "s" : ""}
             </p>
             <div className="space-y-5">
@@ -337,7 +337,7 @@ export default function PyqDisplay({
             <h3 className="font-display text-lg text-navy mb-1">
               NEET / Other PYQs
             </h3>
-            <p className="text-xs text-slate/70 mb-4">
+            <p className="text-xs text-slate mb-4">
               {others.length} question{others.length > 1 ? "s" : ""}
             </p>
             <div className="space-y-5">
