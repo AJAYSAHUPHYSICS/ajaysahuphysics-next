@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="365" viewBox="0 0 660 365" role="img" aria-labelledby="t d">
+<title id="t">The metre bridge</title>
+<desc id="d">A metre bridge: a uniform wire AB one metre long along a scale, with a thick metal strip above it containing two gaps. The unknown resistance X sits in the left gap and a known resistance R in the right gap. A galvanometer connects the middle of the strip to a jockey touching the wire at D, a distance l from A. A cell connects A to B. At balance, X/R = l/(100 − l).</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="365" fill="#ffffff"/>
+<line x1="100" y1="230" x2="560" y2="230" stroke="#b8860b" stroke-width="2.2"/>
+<circle cx="100" cy="230" r="5" fill="#0b1f3a"/>
+<circle cx="560" cy="230" r="5" fill="#0b1f3a"/>
+<text x="92" y="236" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<text x="568" y="236" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<line x1="100" y1="230" x2="100" y2="110" stroke="#0b1f3a" stroke-width="5"/>
+<line x1="100" y1="110" x2="170" y2="110" stroke="#0b1f3a" stroke-width="5"/>
+<path d="M170,110 L172.92,103 L178.75,117 L184.58,103 L190.42,117 L196.25,103 L202.08,117 L207.92,103 L213.75,117 L219.58,103 L225.42,117 L231.25,103 L237.08,117 L240,110" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="240" y1="110" x2="420" y2="110" stroke="#0b1f3a" stroke-width="5"/>
+<path d="M420,110 L422.92,103 L428.75,117 L434.58,103 L440.42,117 L446.25,103 L452.08,117 L457.92,103 L463.75,117 L469.58,103 L475.42,117 L481.25,103 L487.08,117 L490,110" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="490" y1="110" x2="560" y2="110" stroke="#0b1f3a" stroke-width="5"/>
+<line x1="560" y1="110" x2="560" y2="230" stroke="#0b1f3a" stroke-width="5"/>
+<text x="205" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">X</text>
+<text x="455" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R</text>
+<line x1="330" y1="110" x2="330" y2="146" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="330" cy="160" r="14" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.8"/>
+<text x="330" y="165" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">G</text>
+<line x1="330" y1="174" x2="284" y2="224" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M280,224 L284,232 L288,224 Z" fill="#0b1f3a" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="284" y="252" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">D</text>
+<line x1="100" y1="268" x2="284" y2="268" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="192" y="262" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">l</text>
+<line x1="284" y1="268" x2="560" y2="268" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="422" y="262" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">100 − l</text>
+<line x1="100" y1="230" x2="100" y2="300" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="100" y1="300" x2="320" y2="300" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="320" y1="284" x2="320" y2="316" stroke="#0b1f3a" stroke-width="2.6"/>
+<line x1="328" y1="292" x2="328" y2="308" stroke="#0b1f3a" stroke-width="4"/>
+<line x1="328" y1="300" x2="560" y2="300" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="560" y1="300" x2="560" y2="230" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="330" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">balance: X/R = l/(100 − l)</text>
+<text x="330" y="334" text-anchor="middle" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">slide the jockey until the galvanometer reads zero</text>
+<text x="652" y="359" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

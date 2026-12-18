@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" role="img" aria-labelledby="t d">
+<title id="t">Capillary rise and depression</title>
+<desc id="d">Left: a narrow glass tube dipped in water; water rises in the tube to height h above the outside level, with a concave meniscus, and the angle of contact θ is acute. Right: a glass tube dipped in mercury; the mercury is depressed below the outside level with a convex meniscus and an obtuse contact angle.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="360" fill="#ffffff"/>
+<rect x="40" y="160" width="220" height="140" rx="0" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<rect x="41" y="200" width="218" height="99" rx="0" fill="#d6e6f5" stroke="none" stroke-width="1.6"/>
+<line x1="41" y1="200" x2="259" y2="200" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="150" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">water in glass: rises (θ &lt; 90°)</text>
+<rect x="142" y="110" width="16" height="90" rx="0" fill="#d6e6f5" stroke="none" stroke-width="1.6"/>
+<line x1="140" y1="40" x2="140" y2="260" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="160" y1="40" x2="160" y2="260" stroke="#0b1f3a" stroke-width="2"/>
+<path d="M140,104 Q150,118 160,104" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="141" y="196" width="18" height="64" rx="0" fill="#d6e6f5" stroke="none" stroke-width="1.6"/>
+<line x1="185" y1="200" x2="185" y2="110" stroke="#b8860b" stroke-width="2" marker-end="url(#ahg)" marker-start="url(#ahg)"/>
+<text x="193" y="158" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">h</text>
+<text x="120" y="100" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<rect x="380" y="160" width="220" height="140" rx="0" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<rect x="381" y="200" width="218" height="99" rx="0" fill="#c9ced6" stroke="none" stroke-width="1.6"/>
+<line x1="381" y1="200" x2="599" y2="200" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="490" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">mercury in glass: falls (θ &gt; 90°)</text>
+<line x1="480" y1="120" x2="480" y2="280" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="500" y1="120" x2="500" y2="280" stroke="#0b1f3a" stroke-width="2"/>
+<rect x="481" y="240" width="18" height="40" rx="0" fill="#c9ced6" stroke="none" stroke-width="1.6"/>
+<rect x="481" y="196" width="18" height="44" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<path d="M480,244 Q490,230 500,244" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="525" y1="200" x2="525" y2="238" stroke="#b8860b" stroke-width="2" marker-end="url(#ahg)" marker-start="url(#ahg)"/>
+<text x="533" y="224" text-anchor="start" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">depression</text>
+<text x="330" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">h = 2S cos θ/(ρgr)</text>
+<text x="652" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

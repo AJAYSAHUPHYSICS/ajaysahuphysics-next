@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+<title id="t">Crossing a river: shortest time versus shortest path</title>
+<desc id="d">Two river diagrams with banks at the top and bottom and current w to the right. Left (shortest time): the boat heads straight across with velocity v relative to the water; its ground velocity is the slanted resultant, so it lands downstream by drift wd/v after time d/v. Right (shortest path): the boat heads upstream at angle θ from the perpendicular with sin θ = w/v, so the resultant points straight across; time is d/√(v² − w²).</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<rect x="30" y="60" width="330" height="200" rx="0" fill="#e3eef9" stroke="none" stroke-width="1.6"/>
+<line x1="30" y1="60" x2="360" y2="60" stroke="#0b1f3a" stroke-width="3"/>
+<line x1="30" y1="260" x2="360" y2="260" stroke="#0b1f3a" stroke-width="3"/>
+<text x="195" y="35" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Shortest time</text>
+<line x1="260" y1="230" x2="330" y2="230" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#ahb)"/>
+<text x="295" y="222" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">w</text>
+<line x1="44" y1="255" x2="44" y2="65" stroke="#5b6675" stroke-width="1.2" marker-end="url(#ahy)" marker-start="url(#ahy)"/>
+<text x="52" y="165" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">d</text>
+<rect x="400" y="60" width="330" height="200" rx="0" fill="#e3eef9" stroke="none" stroke-width="1.6"/>
+<line x1="400" y1="60" x2="730" y2="60" stroke="#0b1f3a" stroke-width="3"/>
+<line x1="400" y1="260" x2="730" y2="260" stroke="#0b1f3a" stroke-width="3"/>
+<text x="565" y="35" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Shortest path (zero drift)</text>
+<line x1="630" y1="230" x2="700" y2="230" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#ahb)"/>
+<text x="665" y="222" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">w</text>
+<line x1="414" y1="255" x2="414" y2="65" stroke="#5b6675" stroke-width="1.2" marker-end="url(#ahy)" marker-start="url(#ahy)"/>
+<text x="422" y="165" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">d</text>
+<line x1="110" y1="260" x2="110" y2="62" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="100" y="140" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v</text>
+<line x1="110" y1="260" x2="230" y2="62" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="185" y="120" text-anchor="start" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">ground velocity</text>
+<line x1="110" y1="62" x2="230" y2="62" stroke="#a61b1b" stroke-width="2"/>
+<text x="170" y="82" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">drift = wd/v</text>
+<text x="195" y="290" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">t = d/v</text>
+<line x1="560" y1="260" x2="452" y2="116" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="450" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v</text>
+<line x1="560" y1="260" x2="560" y2="62" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="568" y="120" text-anchor="start" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">ground velocity</text>
+<path d="M560,210 A50,50 0 0 0 530,220" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="545" y="198" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="565" y="290" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">sin θ = w/v,  t = d/√(v² − w²)</text>
+<text x="752" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

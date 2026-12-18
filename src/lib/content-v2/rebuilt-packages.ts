@@ -1,32 +1,31 @@
 import { isRebuiltResourcePublic, type RebuiltResource } from "@/lib/content-policy/publication";
-import { formulaSheetPublicationGaps, validateChapterPackage, type ChapterPackage } from "./chapter-package";
+import { ATLAS_PROVISIONAL_PACKAGES } from "@/content/atlas";
+import { formulaSheetPublicationGaps, provisionalPublicationErrors, validateChapterPackage, type ChapterPackage } from "./chapter-package";
 
 // ─────────────────────────────────────────────────────────────────
 // Rebuilt content packages, by existing route slug (server-side only).
 //
-// PUBLIC INFRASTRUCTURE ONLY. This repository is public, so unpublished
-// learning drafts are NOT kept here: they live in a private store outside
-// the repository and are never imported by this code. This registry is
-// therefore EMPTY until a chapter is approved for publication.
+// This repository is public: a package file added here is public by design.
+// Unpublished drafts stay in the private store outside the repository.
 //
-// Process for introducing a chapter (each step separately approved):
-//   1. Independent academic review completes in the private store; every
-//      block carries a named, dated, independent approval.
-//   2. The package file is added to this repository (it becomes public at
-//      this point, by design) and registered below.
-//   3. Its publication switches in REBUILT_PUBLICATION are turned on in
-//      the same reviewed change.
+// Two publication tiers:
+//   - "published": every block carries a named, dated, independent approval
+//     (validateChapterPackage at status "published").
+//   - "provisional" (PROVISIONAL / BETA; owner authorisation 2026-12-18):
+//     AI-assisted and AI-reviewed content, shown under a visible label that
+//     human academic review is pending. It must claim no approval and carry
+//     no PYQs (provisionalPublicationErrors). The 30 Project Atlas chapters
+//     (src/content/atlas, exported from the private library) are in this tier.
 //
 // A package is served for a chapter resource only when ALL gates pass:
-//   1. its publication switch is on (REBUILT_PUBLICATION; all off);
-//   2. the package status is "published";
-//   3. validateChapterPackage() reports no errors (named, independent,
-//      dated approvals; licence evidence; references; structure);
+//   1. its publication switch is on (REBUILT_PUBLICATION);
+//   2. the package status is "published" or "provisional";
+//   3. the validator for that status reports no errors;
 //   4. the package actually has valid content for that resource.
 // Any exception while checking counts as a failure (fail closed).
 // ─────────────────────────────────────────────────────────────────
 
-export const REBUILT_PACKAGES: Readonly<Record<string, ChapterPackage>> = {};
+export const REBUILT_PACKAGES: Readonly<Record<string, ChapterPackage>> = ATLAS_PROVISIONAL_PACKAGES;
 
 /** Does the package contain valid content to show for this resource? */
 export function packageHasResource(pkg: ChapterPackage, resource: RebuiltResource): boolean {
@@ -44,16 +43,36 @@ export function packageHasResource(pkg: ChapterPackage, resource: RebuiltResourc
   }
 }
 
+/** Validator result per package object (packages are immutable module data; the build checks them many times). */
+const validity = new WeakMap<ChapterPackage, boolean>();
+
+function passesStatusRules(pkg: ChapterPackage): boolean {
+  const cached = validity.get(pkg);
+  if (cached !== undefined) return cached;
+  const ok =
+    pkg.status === "published"
+      ? validateChapterPackage(pkg).length === 0
+      : pkg.status === "provisional"
+        ? provisionalPublicationErrors(pkg).length === 0
+        : false;
+  validity.set(pkg, ok);
+  return ok;
+}
+
 /** Gates 2–4 for a package. Fails closed: malformed data or any thrown error means "not servable". */
 export function isPackageServable(pkg: ChapterPackage | undefined | null, resource: RebuiltResource): boolean {
   if (!pkg) return false;
   try {
-    return pkg.status === "published" && validateChapterPackage(pkg).length === 0 && packageHasResource(pkg, resource);
+    return passesStatusRules(pkg) && packageHasResource(pkg, resource);
   } catch {
     return false;
   }
 }
 
+/** Whether a package is a PROVISIONAL / BETA edition (pages must show the provisional label). */
+export function isProvisionalPackage(pkg: ChapterPackage): boolean {
+  return pkg.status === "provisional";
+}
 /** All four gates, with the switch and package supplied explicitly (pure; used by tests and by the live lookup). */
 export function resolveServablePackage(
   switchOn: boolean,

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330" role="img" aria-labelledby="t d">
+<title id="t">The electromagnetic spectrum</title>
+<desc id="d">A horizontal bar divided into bands on a logarithmic wavelength scale running from about 1000 m on the left to 10⁻¹³ m on the right: radio, microwave, infrared, a very narrow visible band, ultraviolet, X-rays and gamma rays. Arrows show frequency and photon energy increasing to the right and wavelength increasing to the left.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="330" fill="#ffffff"/>
+<rect x="60" y="130" width="140" height="60" rx="0" fill="#dfe7f1" stroke="#0b1f3a" stroke-width="1"/>
+<text x="130" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">radio</text>
+<rect x="200" y="130" width="70" height="60" rx="0" fill="#cfdcec" stroke="#0b1f3a" stroke-width="1"/>
+<text x="235" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">microwave</text>
+<rect x="270" y="130" width="110.43" height="60" rx="0" fill="#f2d6cf" stroke="#0b1f3a" stroke-width="1"/>
+<text x="325.21" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">infrared</text>
+<rect x="380.43" y="130" width="8.5" height="60" rx="0" fill="#e3b34a" stroke="#0b1f3a" stroke-width="1"/>
+<rect x="388.93" y="130" width="91.07" height="60" rx="0" fill="#e2d5ef" stroke="#0b1f3a" stroke-width="1"/>
+<text x="434.47" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">UV</text>
+<rect x="480" y="130" width="105" height="60" rx="0" fill="#d6e8d8" stroke="#0b1f3a" stroke-width="1"/>
+<text x="532.5" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">X-rays</text>
+<rect x="585" y="130" width="35" height="60" rx="0" fill="#c8d6c9" stroke="#0b1f3a" stroke-width="1"/>
+<text x="602.5" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">γ</text>
+<line x1="384.68" y1="130" x2="384.68" y2="96" stroke="#b8860b" stroke-width="1.4"/>
+<text x="384.68" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">visible (700–400 nm)</text>
+<line x1="95" y1="190" x2="95" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="95" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">2</tspan></text>
+<line x1="165" y1="190" x2="165" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="165" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">0</tspan></text>
+<line x1="235" y1="190" x2="235" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="235" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">-2</tspan></text>
+<line x1="305" y1="190" x2="305" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="305" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">-4</tspan></text>
+<line x1="375" y1="190" x2="375" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="375" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">-6</tspan></text>
+<line x1="445" y1="190" x2="445" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="445" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">-8</tspan></text>
+<line x1="515" y1="190" x2="515" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="515" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">-10</tspan></text>
+<line x1="585" y1="190" x2="585" y2="198" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="585" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10<tspan baseline-shift="super" font-size="72%">-12</tspan></text>
+<text x="640" y="216" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">λ (m)</text>
+<line x1="180" y1="50" x2="520" y2="50" stroke="#a61b1b" stroke-width="2" marker-end="url(#ahr)"/>
+<text x="350" y="40" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">frequency and photon energy increase →</text>
+<line x1="520" y1="250" x2="180" y2="250" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="350" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">← wavelength increases</text>
+<text x="340" y="308" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">all travel at c in vacuum; c = νλ</text>
+<text x="672" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">Simple pendulum and its period by dimensional analysis</title>
+<desc id="d">Left: a simple pendulum, a bob of mass m on a string of length l hanging from a fixed support and displaced through a small angle from the vertical; an arrow shows the acceleration due to gravity g acting downward. Right: the dimensional working. Assume T = k m^x l^y g^z. Then [T] = [M]^x [L]^y [L T⁻²]^z. Matching powers: M gives x = 0, L gives y + z = 0, T gives −2z = 1. So z = −½, y = ½ and T = k√(l/g).</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="360" fill="#ffffff"/>
+<line x1="70" y1="60" x2="230" y2="60" stroke="#0b1f3a" stroke-width="2"/><line x1="76" y1="60" x2="68" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="88" y1="60" x2="80" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="100" y1="60" x2="92" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="112" y1="60" x2="104" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="124" y1="60" x2="116" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="136" y1="60" x2="128" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="148" y1="60" x2="140" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="160" y1="60" x2="152" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="172" y1="60" x2="164" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="184" y1="60" x2="176" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="196" y1="60" x2="188" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="208" y1="60" x2="200" y2="52" stroke="#5b6675" stroke-width="1"/><line x1="220" y1="60" x2="212" y2="52" stroke="#5b6675" stroke-width="1"/>
+<line x1="150" y1="60" x2="150" y2="280" stroke="#5b6675" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="150" y1="60" x2="211.8" y2="250.21" stroke="#0b1f3a" stroke-width="1.8"/>
+<path d="M150,110 A50,50 0 0 0 165.45,107.55" fill="none" stroke="#0b1f3a" stroke-width="1.2"/>
+<circle cx="211.8" cy="250.21" r="17" fill="#b8860b" stroke="#0b1f3a" stroke-width="1.5"/>
+<text x="211.8" y="255.21" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif">m</text>
+<text x="194.9" y="155.11" text-anchor="start" font-size="15" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">l</text>
+<line x1="211.8" y1="274.21" x2="211.8" y2="316.21" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#ahb)"/>
+<text x="221.8" y="306.21" text-anchor="start" font-size="15" font-weight="bold" font-style="italic" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">g</text>
+<text x="330" y="80" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">assume T = k m<tspan baseline-shift="super" font-size="72%">x</tspan> l<tspan baseline-shift="super" font-size="72%">y</tspan> g<tspan baseline-shift="super" font-size="72%">z</tspan></text>
+<text x="330" y="112" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">[T] = [M]<tspan baseline-shift="super" font-size="72%">x</tspan> [L]<tspan baseline-shift="super" font-size="72%">y</tspan> [L T<tspan baseline-shift="super" font-size="72%">−2</tspan>]<tspan baseline-shift="super" font-size="72%">z</tspan></text>
+<text x="330" y="144" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">M:  x = 0</text>
+<text x="330" y="176" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">L:  y + z = 0</text>
+<text x="330" y="208" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T:  −2z = 1</text>
+<text x="330" y="240" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">⇒ z = −½, y = ½</text>
+<rect x="326" y="272" width="200" height="36" rx="6" fill="rgba(184,134,11,0.18)" stroke="#b8860b" stroke-width="1.4"/>
+<text x="426" y="296" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T = k √(l/g)</text>
+<text x="320" y="340" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">dimensions fix the powers, not the constant k (experiment: k = 2π)</text>
+<text x="632" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

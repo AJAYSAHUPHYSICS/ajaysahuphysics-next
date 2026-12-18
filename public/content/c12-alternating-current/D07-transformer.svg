@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="370" viewBox="0 0 660 370" role="img" aria-labelledby="t d">
+<title id="t">A transformer</title>
+<desc id="d">A rectangular laminated iron core. The primary coil, with N_p turns, is wound on the left limb and connected to the AC input V_p. The secondary coil, with more turns N_s, is wound on the right limb and connected to the output V_s. Arrows show the alternating flux circulating round the core and linking both coils.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="370" fill="#ffffff"/>
+<rect x="200" y="60" width="260" height="220" rx="0" fill="#d9dee5" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="250" y="110" width="160" height="120" rx="0" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M190,105 C170,111 170,119 190,118 L260,109" fill="none" stroke="#a61b1b" stroke-width="2.2"/>
+<path d="M190,131 C170,137 170,145 190,144 L260,135" fill="none" stroke="#a61b1b" stroke-width="2.2"/>
+<path d="M190,157 C170,163 170,171 190,170 L260,161" fill="none" stroke="#a61b1b" stroke-width="2.2"/>
+<path d="M190,183 C170,189 170,197 190,196 L260,187" fill="none" stroke="#a61b1b" stroke-width="2.2"/>
+<path d="M190,209 C170,215 170,223 190,222 L260,213" fill="none" stroke="#a61b1b" stroke-width="2.2"/>
+<path d="M190,235 C170,241 170,249 190,248 L260,239" fill="none" stroke="#a61b1b" stroke-width="2.2"/>
+<path d="M470,90 C490,94 490,100 470,99 L400,93" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,106 C490,110 490,116 470,115 L400,109" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,122 C490,126 490,132 470,131 L400,125" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,138 C490,142 490,148 470,147 L400,141" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,154 C490,158 490,164 470,163 L400,157" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,170 C490,174 490,180 470,179 L400,173" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,186 C490,190 490,196 470,195 L400,189" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,202 C490,206 490,212 470,211 L400,205" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,218 C490,222 490,228 470,227 L400,221" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,234 C490,238 490,244 470,243 L400,237" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M470,250 C490,254 490,260 470,259 L400,253" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="180" y1="108" x2="90" y2="108" stroke="#a61b1b" stroke-width="1.6"/>
+<line x1="180" y1="244" x2="90" y2="244" stroke="#a61b1b" stroke-width="1.6"/>
+<text x="80" y="180" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">p</tspan></text>
+<text x="120" y="290" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">primary N<tspan baseline-shift="sub" font-size="72%">p</tspan></text>
+<line x1="480" y1="92" x2="570" y2="92" stroke="#1f5fa8" stroke-width="1.6"/>
+<line x1="480" y1="260" x2="570" y2="260" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="580" y="180" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+<text x="540" y="290" text-anchor="middle" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">secondary N<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+<line x1="290" y1="85" x2="370" y2="85" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<line x1="370" y1="255" x2="290" y2="255" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="330" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Φ</text>
+<text x="330" y="175" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">laminated</text>
+<text x="330" y="192" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">iron core</text>
+<text x="330" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">s</tspan>/V<tspan baseline-shift="sub" font-size="72%">p</tspan> = N<tspan baseline-shift="sub" font-size="72%">s</tspan>/N<tspan baseline-shift="sub" font-size="72%">p</tspan> (step-up here, N<tspan baseline-shift="sub" font-size="72%">s</tspan> &gt; N<tspan baseline-shift="sub" font-size="72%">p</tspan>)</text>
+<text x="652" y="364" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

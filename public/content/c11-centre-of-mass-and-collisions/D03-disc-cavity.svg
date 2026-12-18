@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+<title id="t">Disc with a circular hole: negative-mass method</title>
+<desc id="d">A uniform disc of radius R centred at O with a circular hole of radius R/2 cut out, the hole touching the rim on the right with its centre at x = R/2. The centre of mass of the remaining plate, marked in gold, lies on the line of centres at x = −R/6, on the side away from the hole.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="300" fill="#ffffff"/>
+<circle cx="230" cy="140" r="110" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="285" cy="140" r="55" fill="#ffffff" stroke="#0b1f3a" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="80" y1="140" x2="380" y2="140" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="230" cy="140" r="4" fill="#0b1f3a"/>
+<text x="228" y="160" text-anchor="end" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<circle cx="285" cy="140" r="4" fill="#0b1f3a"/>
+<text x="289" y="160" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R/2</text>
+<circle cx="211.67" cy="140" r="6" fill="#b8860b"/>
+<text x="211.67" y="126" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">CM</text>
+<text x="500" y="110" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x<tspan baseline-shift="sub" font-size="72%">cm</tspan> = (M·0 − (M/4)(R/2))/(M − M/4)</text>
+<text x="500" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">= −R/6</text>
+<text x="500" y="170" text-anchor="middle" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">(mass ∝ area)</text>
+<text x="320" y="280" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">the CM moves away from the hole</text>
+<text x="632" y="294" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" role="img" aria-labelledby="t d">
+<title id="t">Spherical and plane wavefronts</title>
+<desc id="d">Left: a point source with concentric circular arcs (spherical wavefronts) around it and rays drawn as arrows pointing radially outward, perpendicular to the arcs. Right: a set of parallel straight lines (plane wavefronts) with parallel arrows (rays) crossing them at right angles.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="360" fill="#ffffff"/>
+<circle cx="150" cy="170" r="6" fill="#b8860b"/>
+<text x="120" y="200" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">point source</text>
+<path d="M170,204.64 A40,40 0 0 0 170,135.36" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<path d="M187.5,234.95 A75,75 0 0 0 187.5,105.05" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<path d="M205,265.26 A110,110 0 0 0 205,74.74" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="160.72" y1="179" x2="257.25" y2="259.99" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<line x1="164" y1="170" x2="290" y2="170" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<line x1="160.72" y1="161" x2="257.25" y2="80.01" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<text x="170" y="300" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">spherical wavefronts, diverging rays</text>
+<line x1="420" y1="70" x2="420" y2="270" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="470" y1="70" x2="470" y2="270" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="520" y1="70" x2="520" y2="270" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="570" y1="70" x2="570" y2="270" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="390" y1="110" x2="610" y2="110" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<line x1="390" y1="170" x2="610" y2="170" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<line x1="390" y1="230" x2="610" y2="230" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<text x="500" y="300" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">plane wavefronts, parallel rays</text>
+<text x="330" y="340" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">rays are perpendicular to wavefronts (surfaces of constant phase)</text>
+<text x="652" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

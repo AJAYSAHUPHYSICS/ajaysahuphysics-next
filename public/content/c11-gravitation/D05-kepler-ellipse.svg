@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" role="img" aria-labelledby="t d">
+<title id="t">Kepler's second law: equal areas in equal times</title>
+<desc id="d">An elliptical orbit with the Sun at one focus. Two shaded sectors of equal area are swept by the line from the Sun to the planet in equal times: a short, wide sector near perihelion (closest point), where the planet moves fast, and a long, narrow sector near aphelion, where it moves slowly.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="340" fill="#ffffff"/>
+<path d="M520,160 A220,125 0 1 0 80,160 A220,125 0 1 0 520,160" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<path d="M481.04,160 L502.63,208.68 L504.85,205.59 L506.91,202.47 L508.83,199.32 L510.6,196.14 L512.22,192.94 L513.69,189.71 L515.01,186.46 L516.18,183.2 L517.19,179.91 L518.05,176.62 L518.75,173.31 L519.3,169.99 L519.69,166.66 L519.92,163.33 L520,160 L519.92,156.67 L519.69,153.34 L519.3,150.01 L518.75,146.69 L518.05,143.38 L517.19,140.09 L516.18,136.8 L515.01,133.54 L513.69,130.29 L512.22,127.06 L510.6,123.86 L508.83,120.68 L506.91,117.53 L504.85,114.41 L502.63,111.32 Z" fill="#f3e3b5" stroke="#b8860b" stroke-width="1.6"/>
+<path d="M481.04,160 L80.21,154.55 L80.18,154.91 L80.16,155.28 L80.13,155.64 L80.11,156 L80.09,156.37 L80.08,156.73 L80.06,157.09 L80.05,157.46 L80.03,157.82 L80.02,158.18 L80.01,158.55 L80.01,158.91 L80,159.27 L80,159.64 L80,160 L80,160.36 L80,160.73 L80.01,161.09 L80.01,161.45 L80.02,161.82 L80.03,162.18 L80.05,162.54 L80.06,162.91 L80.08,163.27 L80.09,163.63 L80.11,164 L80.13,164.36 L80.16,164.72 L80.18,165.09 L80.21,165.45 Z" fill="#cfe0f3" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="481.04" cy="160" r="11" fill="#b8860b" stroke="#b8860b" stroke-width="1.6"/>
+<text x="463.04" y="194" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Sun (focus)</text>
+<text x="530" y="156" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">perihelion</text>
+<text x="530" y="172" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">(fast)</text>
+<text x="70" y="156" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">aphelion</text>
+<text x="70" y="172" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">(slow)</text>
+<text x="320" y="312" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">equal shaded areas in equal times;  v<tspan baseline-shift="sub" font-size="72%">p</tspan> r<tspan baseline-shift="sub" font-size="72%">p</tspan> = v<tspan baseline-shift="sub" font-size="72%">a</tspan> r<tspan baseline-shift="sub" font-size="72%">a</tspan></text>
+<text x="632" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

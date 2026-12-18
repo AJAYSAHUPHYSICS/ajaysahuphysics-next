@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="370" viewBox="0 0 600 370" role="img" aria-labelledby="t d">
+<title id="t">Angle of repose: a block about to slide</title>
+<desc id="d">A block on an incline whose angle θ is being increased. Forces on the block: weight mg down, normal force N = mg cos θ perpendicular to the surface, and limiting friction μ_s N up the slope. Sliding begins when mg sin θ equals μ_s mg cos θ, that is when tan θ = μ_s.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="600" height="370" fill="#ffffff"/>
+<path d="M60,300 L420,300 L420,47.93 Z" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M240,173.96 L297.34,133.81 L270.96,96.13 L213.62,136.28 Z" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="255.48" y1="135.05" x2="255.48" y2="235.05" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="263.48" y="235.05" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="255.48" y1="135.05" x2="203.86" y2="61.32" stroke="#0b1f3a" stroke-width="3" marker-end="url(#ahn)"/>
+<text x="194.41" y="56.41" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">N</text>
+<line x1="255.48" y1="135.05" x2="329.2" y2="83.43" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="342.12" y="79.98" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">μ<tspan baseline-shift="sub" font-size="72%">s</tspan> N</text>
+<path d="M120,300 A60,60 0 0 0 109.15,265.59" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="134" y="288" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="300" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">about to slide: mg sin θ = μ<tspan baseline-shift="sub" font-size="72%">s</tspan> mg cos θ ⇒ tan θ = μ<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+<text x="592" y="364" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

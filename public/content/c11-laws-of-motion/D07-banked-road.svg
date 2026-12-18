@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" role="img" aria-labelledby="t d">
+<title id="t">Forces on a car on a banked curve (at maximum speed)</title>
+<desc id="d">Cross-section of a road banked at angle θ, with the centre of the curve to the left. A car on the road experiences weight mg vertically down, normal force N perpendicular to the road surface (tilted toward the centre), and friction μN acting down the slope (toward the centre) because at maximum speed the car tends to slide outward. The horizontal components of N and friction provide mv²/r toward the centre.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="340" fill="#ffffff"/>
+<path d="M80,290 L531.05,125.83 L531.05,290 Z" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M263.24,223.31 L347.81,192.52 L335.5,158.7 L250.93,189.48 Z" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="299.37" y1="191" x2="299.37" y2="301" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="307.37" y="299" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="299.37" y1="191" x2="254.91" y2="68.84" stroke="#0b1f3a" stroke-width="3" marker-end="url(#ahn)"/>
+<text x="252.86" y="57.2" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">N</text>
+<line x1="299.37" y1="191" x2="214.8" y2="221.78" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="205.16" y="239.83" text-anchor="end" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">μN</text>
+<path d="M150,290 A70,70 0 0 0 145.78,266.06" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="164" y="282" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<line x1="200" y1="60" x2="80" y2="60" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
+<text x="140" y="50" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">toward centre</text>
+<text x="380" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">max</tspan>² = rg(μ + tan θ)/(1 − μ tan θ)</text>
+<text x="632" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

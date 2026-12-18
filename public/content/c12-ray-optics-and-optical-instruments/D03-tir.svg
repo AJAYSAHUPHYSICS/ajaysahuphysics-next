@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="405" viewBox="0 0 660 405" role="img" aria-labelledby="t d">
+<title id="t">Critical angle and total internal reflection</title>
+<desc id="d">A point source inside glass below a glass–air boundary sends three rays upwards. The first, with angle of incidence less than the critical angle, refracts into the air bending away from the normal (a weak reflected ray also returns). The second, at the critical angle, refracts along the surface. The third, at more than the critical angle, is totally reflected back into the glass.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="405" fill="#ffffff"/>
+<rect x="40" y="180" width="580" height="170" rx="0" fill="rgba(31,95,168,0.12)" stroke="none" stroke-width="1.6"/>
+<line x1="40" y1="180" x2="620" y2="180" stroke="#1f5fa8" stroke-width="2"/>
+<text x="610" y="202" text-anchor="end" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">glass (n = 1.5)</text>
+<text x="610" y="170" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">air</text>
+<circle cx="160" cy="320" r="6" fill="#b8860b"/>
+<line x1="160" y1="320" x2="225.28" y2="180" stroke="#a61b1b" stroke-width="2"/>
+<line x1="225.28" y1="180" x2="315.45" y2="70" stroke="#a61b1b" stroke-width="2" marker-end="url(#ahr)"/>
+<line x1="225.28" y1="180" x2="253.26" y2="240" stroke="#a61b1b" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="321.45" y="68" text-anchor="start" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">i &lt; C</text>
+<line x1="160" y1="320" x2="285.22" y2="180" stroke="#2e7d32" stroke-width="2"/>
+<line x1="285.22" y1="178" x2="380.22" y2="178" stroke="#2e7d32" stroke-width="2" marker-end="url(#ahk)"/>
+<text x="335.22" y="168" text-anchor="middle" font-size="12" font-weight="normal" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">i = C (grazes)</text>
+<line x1="160" y1="320" x2="423.3" y2="180" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="423.3" y1="180" x2="554.95" y2="250" stroke="#0b1f3a" stroke-width="2" marker-end="url(#ahn)"/>
+<text x="554.95" y="272" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">i &gt; C: totally reflected</text>
+<line x1="225.28" y1="130" x2="225.28" y2="230" stroke="#5b6675" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="285.22" y1="130" x2="285.22" y2="230" stroke="#5b6675" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="423.3" y1="130" x2="423.3" y2="230" stroke="#5b6675" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="330" y="385" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">sin C = 1/n (≈ 42° for glass); beyond C no light leaves the glass</text>
+<text x="652" y="399" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

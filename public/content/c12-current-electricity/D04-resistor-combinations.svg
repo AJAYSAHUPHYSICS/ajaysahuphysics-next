@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" role="img" aria-labelledby="t d">
+<title id="t">Resistors in series and in parallel</title>
+<desc id="d">Left: three resistors R₁, R₂ and R₃ joined end to end in series; the same current flows through each and the resistances add. Right: three resistors connected in parallel between two junctions; each has the same potential difference and the reciprocals of the resistances add.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="700" height="300" fill="#ffffff"/>
+<text x="180" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">series</text>
+<text x="530" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">parallel</text>
+<line x1="30" y1="130" x2="60" y2="130" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M60,130 L62.5,123 L67.5,137 L72.5,123 L77.5,137 L82.5,123 L87.5,137 L92.5,123 L97.5,137 L102.5,123 L107.5,137 L112.5,123 L117.5,137 L120,130" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="120" y1="130" x2="150" y2="130" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M150,130 L152.5,123 L157.5,137 L162.5,123 L167.5,137 L172.5,123 L177.5,137 L182.5,123 L187.5,137 L192.5,123 L197.5,137 L202.5,123 L207.5,137 L210,130" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="210" y1="130" x2="240" y2="130" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M240,130 L242.5,123 L247.5,137 L252.5,123 L257.5,137 L262.5,123 L267.5,137 L272.5,123 L277.5,137 L282.5,123 L287.5,137 L292.5,123 L297.5,137 L300,130" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="300" y1="130" x2="330" y2="130" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="30" cy="130" r="4" fill="#0b1f3a"/>
+<circle cx="330" cy="130" r="4" fill="#0b1f3a"/>
+<text x="90" y="108" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R₁</text>
+<text x="180" y="108" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R₂</text>
+<text x="270" y="108" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R₃</text>
+<text x="180" y="190" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">same current I through each</text>
+<text x="180" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R = R₁ + R₂ + R₃</text>
+<line x1="410" y1="90" x2="500" y2="90" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M500,90 L502.5,83 L507.5,97 L512.5,83 L517.5,97 L522.5,83 L527.5,97 L532.5,83 L537.5,97 L542.5,83 L547.5,97 L552.5,83 L557.5,97 L560,90" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="560" y1="90" x2="650" y2="90" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="410" y1="145" x2="500" y2="145" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M500,145 L502.5,138 L507.5,152 L512.5,138 L517.5,152 L522.5,138 L527.5,152 L532.5,138 L537.5,152 L542.5,138 L547.5,152 L552.5,138 L557.5,152 L560,145" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="560" y1="145" x2="650" y2="145" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="410" y1="200" x2="500" y2="200" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M500,200 L502.5,193 L507.5,207 L512.5,193 L517.5,207 L522.5,193 L527.5,207 L532.5,193 L537.5,207 L542.5,193 L547.5,207 L552.5,193 L557.5,207 L560,200" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="560" y1="200" x2="650" y2="200" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="410" y1="90" x2="410" y2="200" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="650" y1="90" x2="650" y2="200" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="380" y1="145" x2="410" y2="145" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="650" y1="145" x2="680" y2="145" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="380" cy="145" r="4" fill="#0b1f3a"/>
+<circle cx="680" cy="145" r="4" fill="#0b1f3a"/>
+<text x="530" y="74" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R₁</text>
+<text x="530" y="129" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R₂</text>
+<text x="530" y="184" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R₃</text>
+<text x="530" y="240" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">same potential difference V across each</text>
+<text x="530" y="266" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">1/R = 1/R₁ + 1/R₂ + 1/R₃</text>
+<text x="692" y="294" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

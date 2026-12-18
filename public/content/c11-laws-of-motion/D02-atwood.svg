@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="370" viewBox="0 0 700 370" role="img" aria-labelledby="t d">
+<title id="t">Atwood machine and free-body diagrams</title>
+<desc id="d">A light pulley fixed to a ceiling with a light string over it. Mass m₁ hangs on the left and the smaller mass m₂ on the right. Arrows show m₁ accelerating down and m₂ accelerating up with the same magnitude a. Beside each block its free-body diagram shows tension T upward and weight downward: m₁g for the left block and m₂g for the right.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="700" height="370" fill="#ffffff"/>
+<rect x="80" y="20" width="240" height="12" rx="0" fill="#5b6675" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="200" y1="32" x2="200" y2="70" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="200" cy="90" r="26" fill="#e8edf3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="200" cy="90" r="3" fill="#0b1f3a"/>
+<line x1="174" y1="90" x2="174" y2="230" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="226" y1="90" x2="226" y2="180" stroke="#0b1f3a" stroke-width="2"/>
+<rect x="144" y="230" width="60" height="60" rx="0" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/><text x="174" y="265" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m₁</text>
+<rect x="201" y="180" width="50" height="46" rx="0" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/><text x="226" y="208" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m₂</text>
+<line x1="120" y1="240" x2="120" y2="290" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="110" y="270" text-anchor="end" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">a</text>
+<line x1="275" y1="220" x2="275" y2="175" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="285" y="200" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">a</text>
+<circle cx="450" cy="160" r="5" fill="#0b1f3a"/>
+<line x1="450" y1="160" x2="450" y2="90" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="458" y="100" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<line x1="450" y1="160" x2="450" y2="250" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="458" y="250" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">m₁g</text>
+<text x="450" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">FBD of m₁</text>
+<text x="450" y="290" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m₁g − T = m₁a</text>
+<circle cx="610" cy="160" r="5" fill="#0b1f3a"/>
+<line x1="610" y1="160" x2="610" y2="90" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="618" y="100" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<line x1="610" y1="160" x2="610" y2="208" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="618" y="208" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">m₂g</text>
+<text x="610" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">FBD of m₂</text>
+<text x="610" y="290" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T − m₂g = m₂a</text>
+<text x="350" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a = (m₁ − m₂)g/(m₁ + m₂),  T = 2m₁m₂g/(m₁ + m₂)</text>
+<text x="692" y="364" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

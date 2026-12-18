@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" role="img" aria-labelledby="t d">
+<title id="t">Sharing charge between two capacitors</title>
+<desc id="d">Two capacitors side by side joined by wires along the top and bottom, with an open switch S in the top wire. The left capacitor C₁ is charged to V₁ and the right capacitor C₂ is at V₂. When the switch is closed, charge flows until both reach the common potential (C₁V₁ + C₂V₂)/(C₁ + C₂), and some stored energy is lost.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="300" fill="#ffffff"/>
+<line x1="140" y1="80" x2="210" y2="80" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="250" y1="80" x2="320" y2="80" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="140" y1="220" x2="320" y2="220" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="140" y1="80" x2="140" y2="144" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="140" y1="156" x2="140" y2="220" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="320" y1="80" x2="320" y2="144" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="320" y1="156" x2="320" y2="220" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="114" y1="144" x2="166" y2="144" stroke="#0b1f3a" stroke-width="3"/>
+<line x1="114" y1="156" x2="166" y2="156" stroke="#0b1f3a" stroke-width="3"/>
+<line x1="294" y1="144" x2="346" y2="144" stroke="#0b1f3a" stroke-width="3"/>
+<line x1="294" y1="156" x2="346" y2="156" stroke="#0b1f3a" stroke-width="3"/>
+<circle cx="210" cy="80" r="4" fill="#0b1f3a"/>
+<circle cx="250" cy="80" r="4" fill="#0b1f3a"/>
+<line x1="210" y1="80" x2="244" y2="60" stroke="#0b1f3a" stroke-width="2"/>
+<text x="230" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">S</text>
+<text x="176" y="140" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">C₁</text>
+<text x="176" y="166" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">at V₁</text>
+<text x="356" y="140" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">C₂</text>
+<text x="356" y="166" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">at V₂</text>
+<text x="440" y="110" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">common V = (C₁V₁ + C₂V₂)/(C₁ + C₂)</text>
+<text x="440" y="140" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">charge is conserved</text>
+<text x="440" y="176" text-anchor="start" font-size="13" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">energy lost = C₁C₂(V₁ − V₂)²/2(C₁ + C₂)</text>
+<text x="340" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">closing S: charge flows until both capacitors are at the same potential</text>
+<text x="672" y="294" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

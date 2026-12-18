@@ -8,7 +8,7 @@ import { hubRobots } from "@/lib/indexing";
 export const metadata: Metadata = {
   title: "NEET Physics",
   description:
-    "NEET physics with Ajay Sahu, focused on NEET's exam pattern. Chapter-wise notes, formula sheets, practice questions and PYQs are being rebuilt from openly licensed and independently written material.",
+    "NEET physics with Ajay Sahu, focused on NEET's exam pattern. Beta chapter-wise notes and practice questions are available (AI-reviewed; human academic review pending); formula sheets and PYQs are still being rebuilt.",
   alternates: { canonical: "/neet" },
   robots: hubRobots("neet"),
 };
@@ -40,7 +40,7 @@ export default function NeetPage() {
       <PageHero
         eyebrow="NEET Track"
         title="Physics preparation focused entirely on NEET's exam pattern."
-        description="NEET physics is often the difference-maker between a good and a great score. We're rebuilding chapter-wise notes, formula sheets, practice questions and previous year questions, all tuned for NEET. Chapters appear as they're reviewed."
+        description="NEET physics is often the difference-maker between a good and a great score. Chapter-wise notes, short notes and practice questions are available as a beta edition (AI-reviewed; human academic review pending). Formula sheets and previous year questions are still being rebuilt."
       >
         <EmailButton subject="NEET physics question">
           Email Ajay Sir about NEET physics

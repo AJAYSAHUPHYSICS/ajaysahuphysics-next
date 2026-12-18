@@ -16,6 +16,8 @@ import ReattemptListCard from "@/components/ReattemptListCard";
 // ─────────────────────────────────────────────────────────────────
 
 const RESOURCE_KEYS = ["notes", "short-notes", "formula-sheet", "dpp", "jee-notes", "jee-dpp", "pyq"];
+/** Published as the PROVISIONAL / BETA edition for every chapter (owner authorisation 2026-12-18); the rest stay withheld. */
+const BETA = ["notes", "short-notes", "dpp"];
 
 // Every chapter exactly as the dashboard builds it: all four checklist slots available.
 const chapters: ChapterMeta[] = allChapters.map((c) => ({
@@ -47,9 +49,9 @@ describe("study-link guard", () => {
     expect(resourceOfPath("/notes")).toBeNull();
   });
 
-  it("blocks every withheld resource page and allows everything else", () => {
+  it("blocks every withheld resource page and allows everything else (beta notes, short notes and DPP included)", () => {
     for (const c of allChapters) {
-      for (const k of RESOURCE_KEYS) expect(isAvailableStudyPath(`/class-${c.cls}/${c.slug}/${k}`)).toBe(false);
+      for (const k of RESOURCE_KEYS) expect(isAvailableStudyPath(`/class-${c.cls}/${c.slug}/${k}`), `${c.slug}/${k}`).toBe(BETA.includes(k));
       expect(isAvailableStudyPath(`/class-${c.cls}/${c.slug}`)).toBe(true);
       expect(isAvailableStudyPath(`/class-${c.cls}/${c.slug}#revision-rounds`)).toBe(true);
     }
@@ -68,17 +70,18 @@ describe("daily study plan", () => {
 
   it("never links a task to a withheld resource page", () => {
     for (const t of plan.tasks) expect(isAvailableStudyPath(t.path)).toBe(true);
-    for (const cat of ["incomplete-pyq", "incomplete-dpp", "formula-sheet", "notes", "unresolved-mistakes"]) {
+    // PYQs and formula sheets stay withheld, so the planner never assigns them.
+    for (const cat of ["incomplete-pyq", "formula-sheet"]) {
       expect(plan.tasks.some((t) => t.category === cat)).toBe(false);
     }
   });
 
   it("keeps chapter-level tasks (weak chapters, chapter bookmarks)", () => {
-    expect(plan.tasks.every((t) => /^\/class-1[12]\/[a-z0-9-]+(#[a-z-]+)?$/.test(t.path))).toBe(true);
+    expect(plan.tasks.every((t) => /^\/class-1[12]\/[a-z0-9-]+(\/(notes|short-notes|dpp))?\/?(#[a-z0-9-]+)?$/.test(t.path))).toBe(true);
     expect(plan.tasks.some((t) => t.category === "weak-chapter")).toBe(true);
   });
 
-  it("a fresh student gets no resource tasks at all (none are available)", () => {
+  it("a fresh student gets only available tasks", () => {
     const fresh = buildDailyStudyPlan(chapters, {}, {}, [], [], 1_700_000_000_000);
     for (const t of fresh.tasks) expect(isAvailableStudyPath(t.path)).toBe(true);
   });
@@ -102,8 +105,14 @@ describe("re-attempt list", () => {
     expect(html).toContain("Mark resolved");
   });
 
-  it("doesn't link to the withheld practice page, and says why", () => {
-    expect(html).not.toContain('href="/class-11/kinematics/dpp"');
-    expect(html).toContain("being rebuilt");
+  it("links to the (beta) practice page, which is available again", () => {
+    expect(html).toContain('href="/class-11/kinematics/dpp"');
+    expect(html).not.toContain("being rebuilt");
+  });
+
+  it("doesn't link to a withheld page (PYQ), and says why", () => {
+    const pyq = renderToStaticMarkup(createElement(Fragment, null, createElement(ReattemptListCard, { items: [mistake({ resourceType: "pyq" })] })));
+    expect(pyq).not.toContain('href="/class-11/kinematics/pyq"');
+    expect(pyq).toContain("being rebuilt");
   });
 });

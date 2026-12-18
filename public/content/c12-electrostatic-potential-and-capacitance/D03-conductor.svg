@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" role="img" aria-labelledby="t d">
+<title id="t">Charge and field on a charged conductor</title>
+<desc id="d">An irregularly shaped charged conductor, rounded at one end and pointed at the other. Positive charges sit only on its surface and crowd together at the pointed end. Field arrows leave the surface at right angles and are longest at the point. Inside, the field is zero and the whole conductor is at one potential.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="340" fill="#ffffff"/>
+<path d="M165,170 L168,140 L185,112 L225,93 L270,88 L320,94 L365,108 L410,128 L445,145 L472,157 L500,166 L472,176 L445,187 L410,203 L365,222 L320,238 L270,244 L225,240 L185,224 L168,200 Z" fill="#eef2f7" stroke="#0b1f3a" stroke-width="2"/>
+<text x="165" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="168" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="185" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="225" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="270" y="93" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="320" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="365" y="113" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="410" y="133" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="445" y="150" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="472" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="500" y="171" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="472" y="181" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="445" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="410" y="208" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="365" y="227" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="320" y="243" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="270" y="249" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="225" y="245" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="185" y="229" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="168" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="452" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="490" y="166" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="490" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="452" y="187" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<line x1="506" y1="166" x2="590" y2="166" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<line x1="270" y1="84" x2="270" y2="44" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<line x1="270" y1="248" x2="270" y2="288" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<line x1="160" y1="170" x2="118" y2="170" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="300" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E = 0 inside</text>
+<text x="300" y="192" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V the same everywhere</text>
+<text x="548" y="150" text-anchor="middle" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">strongest field</text>
+<text x="520" y="212" text-anchor="start" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">charge crowds at</text>
+<text x="520" y="228" text-anchor="start" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">the sharp end</text>
+<text x="284" y="50" text-anchor="start" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">E ⟂ surface, E = σ/ε₀</text>
+<text x="320" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">net charge lives on the surface; the conductor is an equipotential</text>
+<text x="632" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

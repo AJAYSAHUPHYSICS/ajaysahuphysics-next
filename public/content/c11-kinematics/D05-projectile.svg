@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="t d">
+<title id="t">Projectile motion: trajectory, components and key quantities</title>
+<desc id="d">A parabolic path from the origin O to landing point at range R. At launch the velocity u at angle θ is resolved into u cos θ horizontally and u sin θ vertically. At the top, at height H, the velocity is horizontal (u cos θ) and the acceleration g points down. At an intermediate point the velocity is tangent to the path with a constant horizontal component and a smaller vertical component. Labels give T = 2u sin θ/g, H = u² sin²θ/2g, R = u² sin 2θ/g.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="760" height="380" fill="#ffffff"/>
+<line x1="40" y1="300" x2="720" y2="300" stroke="#5b6675" stroke-width="1.6"/>
+<path d="M70,300 L73,296.22 L76,292.48 L79,288.77 L82,285.1 L85,281.48 L88,277.88 L91,274.33 L94,270.82 L97,267.34 L100,263.9 L103,260.5 L106,257.14 L109,253.81 L112,250.52 L115,247.28 L118,244.06 L121,240.89 L124,237.76 L127,234.66 L130,231.6 L133,228.58 L136,225.6 L139,222.65 L142,219.74 L145,216.88 L148,214.04 L151,211.25 L154,208.5 L157,205.78 L160,203.1 L163,200.46 L166,197.86 L169,195.29 L172,192.76 L175,190.28 L178,187.82 L181,185.41 L184,183.04 L187,180.7 L190,178.4 L193,176.14 L196,173.92 L199,171.73 L202,169.58 L205,167.48 L208,165.4 L211,163.37 L214,161.38 L217,159.42 L220,157.5 L223,155.62 L226,153.78 L229,151.97 L232,150.2 L235,148.48 L238,146.78 L241,145.13 L244,143.52 L247,141.94 L250,140.4 L253,138.9 L256,137.44 L259,136.01 L262,134.62 L265,133.28 L268,131.96 L271,130.69 L274,129.46 L277,128.26 L280,127.1 L283,125.98 L286,124.9 L289,123.85 L292,122.84 L295,121.88 L298,120.94 L301,120.05 L304,119.2 L307,118.38 L310,117.6 L313,116.86 L316,116.16 L319,115.49 L322,114.86 L325,114.28 L328,113.72 L331,113.21 L334,112.74 L337,112.3 L340,111.9 L343,111.54 L346,111.22 L349,110.93 L352,110.68 L355,110.48 L358,110.3 L361,110.17 L364,110.08 L367,110.02 L370,110 L373,110.02 L376,110.08 L379,110.17 L382,110.3 L385,110.48 L388,110.68 L391,110.93 L394,111.22 L397,111.54 L400,111.9 L403,112.3 L406,112.74 L409,113.21 L412,113.72 L415,114.28 L418,114.86 L421,115.49 L424,116.16 L427,116.86 L430,117.6 L433,118.38 L436,119.2 L439,120.05 L442,120.94 L445,121.88 L448,122.84 L451,123.85 L454,124.9 L457,125.98 L460,127.1 L463,128.26 L466,129.46 L469,130.69 L472,131.96 L475,133.28 L478,134.62 L481,136.01 L484,137.44 L487,138.9 L490,140.4 L493,141.94 L496,143.52 L499,145.13 L502,146.78 L505,148.48 L508,150.2 L511,151.97 L514,153.78 L517,155.62 L520,157.5 L523,159.42 L526,161.38 L529,163.37 L532,165.4 L535,167.48 L538,169.58 L541,171.73 L544,173.92 L547,176.14 L550,178.4 L553,180.7 L556,183.04 L559,185.41 L562,187.82 L565,190.28 L568,192.76 L571,195.29 L574,197.86 L577,200.46 L580,203.1 L583,205.78 L586,208.5 L589,211.25 L592,214.04 L595,216.88 L598,219.74 L601,222.65 L604,225.6 L607,228.58 L610,231.6 L613,234.66 L616,237.76 L619,240.89 L622,244.06 L625,247.28 L628,250.52 L631,253.81 L634,257.14 L637,260.5 L640,263.9 L643,267.34 L646,270.82 L649,274.33 L652,277.88 L655,281.48 L658,285.1 L661,288.77 L664,292.48 L667,296.22 L670,300" fill="none" stroke="#b8860b" stroke-width="2.8"/>
+<line x1="70" y1="300" x2="124.49" y2="222.18" stroke="#0b1f3a" stroke-width="2.8" marker-end="url(#ahn)"/>
+<text x="140" y="200" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">u</text>
+<line x1="70" y1="300" x2="124.49" y2="300" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#ahb)"/>
+<text x="130" y="320" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">u cos θ</text>
+<line x1="70" y1="300" x2="70" y2="222.18" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#ahb)"/>
+<text x="62" y="250" text-anchor="end" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">u sin θ</text>
+<path d="M100,300 A30,30 0 0 0 87.21,275.43" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="110" y="288" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<circle cx="370" cy="110" r="5" fill="#0b1f3a"/>
+<line x1="370" y1="110" x2="440" y2="110" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
+<text x="446" y="115" text-anchor="start" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">v = u cos θ</text>
+<line x1="370" y1="110" x2="370" y2="165" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<text x="378" y="162" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">g</text>
+<line x1="370" y1="110" x2="370" y2="300" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="362" y="240" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">H</text>
+<circle cx="202" cy="169.58" r="4" fill="#0b1f3a"/>
+<line x1="202" y1="169.58" x2="258.23" y2="124.61" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="272" y="139.58" text-anchor="start" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">v (tangent)</text>
+<line x1="70" y1="325" x2="670" y2="325" stroke="#0b1f3a" stroke-width="1.4" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="370" y="345" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R = u² sin 2θ / g   ·   T = 2u sin θ / g   ·   H = u² sin²θ / 2g</text>
+<text x="60" y="318" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<text x="752" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

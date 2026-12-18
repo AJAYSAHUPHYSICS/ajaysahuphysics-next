@@ -33,6 +33,10 @@ const ROOT = path.resolve(__dirname, "..", "..", "..");
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+/** Resources published as the PROVISIONAL / BETA edition for every chapter (owner authorisation 2026-12-18). */
+const BETA: readonly string[] = ["notes", "short-notes", "dpp"];
+const isBeta = (key: string) => BETA.includes(key);
+const BETA_LABEL = "Independent human academic review is still pending";
 const render = (key: (typeof RESOURCE_ORDER)[number], slug: string) =>
   renderToStaticMarkup(createElement(Fragment, null, resourceRegistry[key].render(slug)));
 
@@ -45,14 +49,14 @@ describe("central publication policy", () => {
     for (const s of LEGACY_CONTENT_SOURCES) expect(isLegacyContentPublic(s)).toBe(false);
   });
 
-  it("no chapter resource is public, for any of the 30 chapters", () => {
+  it("only the beta resources (notes, short notes, DPP) are public, for all 30 chapters; the rest stay withheld", () => {
     expect(allChapters).toHaveLength(30);
     for (const c of allChapters) {
       for (const key of RESOURCE_ORDER) {
-        expect(isChapterResourcePublic(key, c.slug)).toBe(false);
-        expect(resourceRegistry[key].isPublic(c.slug)).toBe(false);
+        expect(isChapterResourcePublic(key, c.slug), `${c.slug}/${key}`).toBe(isBeta(key));
+        expect(resourceRegistry[key].isPublic(c.slug), `${c.slug}/${key}`).toBe(isBeta(key));
       }
-      expect(chapterHasPublicResource(c.slug)).toBe(false);
+      expect(chapterHasPublicResource(c.slug)).toBe(true);
     }
   });
 });
@@ -71,11 +75,18 @@ describe("generated HTML: no legacy content leaks", () => {
     expect(new Set(strings.map((s) => s.source)).size).toBe(Object.keys(LEGACY).length);
   });
 
-  it("renders all 172 resource pages as notices", () => {
+  it("renders all 172 resource pages: beta pages with the provisional label, every other page as a notice", () => {
     expect(pages).toHaveLength(172);
     for (const p of pages) {
       const key = p.id.split("/")[1] as (typeof RESOURCE_ORDER)[number];
-      expect(p.html).toContain(escapeHtml(REBUILDING_COPY[key].heading));
+      if (isBeta(key)) {
+        expect(p.html, p.id).toContain(BETA_LABEL);
+        expect(p.html, p.id).not.toContain(escapeHtml(REBUILDING_COPY[key].heading));
+        expect(p.html, p.id).not.toMatch(/human[- ]certified|officially approved|error[- ]free/i);
+      } else {
+        expect(p.html, p.id).toContain(escapeHtml(REBUILDING_COPY[key].heading));
+        expect(p.html, p.id).not.toContain(BETA_LABEL);
+      }
     }
   });
 
@@ -88,7 +99,7 @@ describe("generated HTML: no legacy content leaks", () => {
   });
 
   it("notices link only to working pages (chapter overview and progress)", () => {
-    for (const p of pages) {
+    for (const p of pages.filter((x) => !isBeta(x.id.split("/")[1]))) {
       const hrefs = [...p.html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
       const slug = p.id.split("/")[0];
       for (const h of hrefs) expect(h === "/dashboard" || /^\/class-1[12]\/[a-z-]+$/.test(h) && h.endsWith(slug)).toBe(true);
@@ -125,18 +136,18 @@ describe("routes, checklist and student progress are preserved", () => {
 });
 
 describe("discovery: nothing advertises withheld content", () => {
-  it("no resource page is linked from chapter pages, indexed or in the sitemap", () => {
+  it("only beta resource pages are linked from chapter pages, indexed and in the sitemap", () => {
     for (const c of allChapters) {
       for (const key of RESOURCE_ORDER) {
-        expect(isResourceLinked(resourceRegistry[key], c.slug)).toBe(false);
-        expect(isResourceIndexable(resourceRegistry[key], c.slug)).toBe(false);
+        expect(isResourceLinked(resourceRegistry[key], c.slug), `${c.slug}/${key}`).toBe(isBeta(key));
+        expect(isResourceIndexable(resourceRegistry[key], c.slug), `${c.slug}/${key}`).toBe(isBeta(key));
       }
     }
   });
 
-  it("global search still lists all 30 chapters but no resource links", () => {
+  it("global search lists all 30 chapters with only their beta resource links", () => {
     expect(searchIndex).toHaveLength(30);
-    for (const e of searchIndex) expect(e.resources).toEqual([]);
+    for (const e of searchIndex) expect(e.resources.map((r) => r.key).sort()).toEqual([...BETA].sort());
   });
 });
 

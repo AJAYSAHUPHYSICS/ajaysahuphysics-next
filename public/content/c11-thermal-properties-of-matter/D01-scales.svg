@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="380" viewBox="0 0 620 380" role="img" aria-labelledby="t d">
+<title id="t">Celsius, Fahrenheit and Kelvin scales</title>
+<desc id="d">Three thermometers side by side. Celsius: ice point 0 °C, steam point 100 °C. Fahrenheit: ice point 32 °F, steam point 212 °F. Kelvin: ice point 273.15 K, steam point 373.15 K. Horizontal dashed lines join the ice points and the steam points, showing 100, 180 and 100 divisions between them.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="620" height="380" fill="#ffffff"/>
+<line x1="60" y1="250" x2="560" y2="250" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="60" y1="80" x2="560" y2="80" stroke="#a61b1b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="120" y="50" width="20" height="230" rx="10" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="130" cy="290" r="16" fill="#a61b1b" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="126" y="160" width="8" height="130" rx="0" fill="#a61b1b" stroke="none" stroke-width="1.6"/>
+<text x="152" y="72" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">100 °C</text>
+<text x="152" y="242" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">0 °C</text>
+<text x="130" y="36" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Celsius</text>
+<text x="152" y="165" text-anchor="start" font-size="11" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">100 divisions</text>
+<rect x="290" y="50" width="20" height="230" rx="10" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="300" cy="290" r="16" fill="#a61b1b" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="296" y="160" width="8" height="130" rx="0" fill="#a61b1b" stroke="none" stroke-width="1.6"/>
+<text x="322" y="72" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">212 °F</text>
+<text x="322" y="242" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">32 °F</text>
+<text x="300" y="36" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Fahrenheit</text>
+<text x="322" y="165" text-anchor="start" font-size="11" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">180 divisions</text>
+<rect x="460" y="50" width="20" height="230" rx="10" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="470" cy="290" r="16" fill="#a61b1b" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="466" y="160" width="8" height="130" rx="0" fill="#a61b1b" stroke="none" stroke-width="1.6"/>
+<text x="492" y="72" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">373.15 K</text>
+<text x="492" y="242" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">273.15 K</text>
+<text x="470" y="36" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Kelvin</text>
+<text x="492" y="165" text-anchor="start" font-size="11" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">100 divisions</text>
+<text x="40" y="85" text-anchor="end" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">steam</text>
+<text x="40" y="255" text-anchor="end" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">ice</text>
+<text x="310" y="345" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">t<tspan baseline-shift="sub" font-size="72%">C</tspan>/100 = (t<tspan baseline-shift="sub" font-size="72%">F</tspan> − 32)/180 = (T − 273.15)/100</text>
+<text x="612" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

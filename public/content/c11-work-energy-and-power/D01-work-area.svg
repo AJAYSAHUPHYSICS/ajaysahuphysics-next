@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">Work as the area under a force–displacement graph</title>
+<desc id="d">Graph of force F against position x. The force rises linearly from 0 to 10 N between x = 0 and 2 m, stays at 10 N until x = 4 m, then falls linearly to −5 N at x = 7 m, crossing zero at x = 6 m. The area above the axis is shaded gold and labelled positive work; the small triangle below the axis between 6 m and 7 m is shaded blue and labelled negative work.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="330" fill="#ffffff"/>
+<path d="M70,183.33 L195,55.56 L320,55.56 L445,183.33 Z" fill="#f3e3b5" stroke="none" stroke-width="1.6"/>
+<path d="M445,183.33 L507.5,247.22 L507.5,183.33 Z" fill="#cfe0f3" stroke="none" stroke-width="1.6"/>
+<line x1="66" y1="183.33" x2="586" y2="183.33" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="70" y1="264" x2="70" y2="14" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="588" y="201.33" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x (m)</text>
+<text x="78" y="10" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F (N)</text>
+<line x1="195" y1="179.33" x2="195" y2="187.33" stroke="#0b1f3a" stroke-width="1"/>
+<text x="195" y="201.33" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2</text>
+<line x1="320" y1="179.33" x2="320" y2="187.33" stroke="#0b1f3a" stroke-width="1"/>
+<text x="320" y="201.33" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">4</text>
+<line x1="445" y1="179.33" x2="445" y2="187.33" stroke="#0b1f3a" stroke-width="1"/>
+<text x="445" y="201.33" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">6</text>
+<line x1="507.5" y1="179.33" x2="507.5" y2="187.33" stroke="#0b1f3a" stroke-width="1"/>
+<text x="507.5" y="201.33" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">7</text>
+<line x1="66" y1="55.56" x2="74" y2="55.56" stroke="#0b1f3a" stroke-width="1"/>
+<text x="62" y="59.56" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10</text>
+<line x1="66" y1="247.22" x2="74" y2="247.22" stroke="#0b1f3a" stroke-width="1"/>
+<text x="62" y="251.22" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−5</text>
+<path d="M70,183.33 L195,55.56 L320,55.56 L507.5,247.22" fill="none" stroke="#b8860b" stroke-width="3"/>
+<text x="282.5" y="119.44" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">W &gt; 0 (area above axis)</text>
+<text x="513.75" y="221.67" text-anchor="start" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">W &lt; 0</text>
+<text x="320" y="312" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">W = ∫F dx = signed area under the F–x graph</text>
+<text x="632" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" role="img" aria-labelledby="t d">
+<title id="t">Astronomical telescope in normal adjustment</title>
+<desc id="d">A long-focus objective lens on the left and a short-focus eyepiece on the right share a common focal point. Parallel rays from a distant object arrive at a small angle α to the axis, converge to a point in the common focal plane, then pass through the eyepiece and emerge parallel at a larger angle β, inclined the other way: the final image is at infinity and inverted.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="380" fill="#ffffff"/>
+<line x1="30" y1="180" x2="640" y2="180" stroke="#5b6675" stroke-width="1"/>
+<path d="M120,120 Q136,180 120,240 Q104,180 120,120 Z" fill="rgba(31,95,168,0.12)" stroke="#1f5fa8" stroke-width="1.8"/>
+<path d="M480,115 Q496,180 480,245 Q464,180 480,115 Z" fill="rgba(31,95,168,0.12)" stroke="#1f5fa8" stroke-width="1.8"/>
+<line x1="420" y1="130" x2="420" y2="240" stroke="#5b6675" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="420" y="124" text-anchor="middle" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">common focus</text>
+<line x1="40" y1="140.4" x2="120" y2="150" stroke="#a61b1b" stroke-width="1.6"/>
+<line x1="120" y1="150" x2="480" y2="229.2" stroke="#a61b1b" stroke-width="1.6"/>
+<line x1="480" y1="229.2" x2="620" y2="145.2" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<line x1="40" y1="170.4" x2="120" y2="180" stroke="#b8860b" stroke-width="1.6"/>
+<line x1="120" y1="180" x2="480" y2="223.2" stroke="#b8860b" stroke-width="1.6"/>
+<line x1="480" y1="223.2" x2="620" y2="139.2" stroke="#b8860b" stroke-width="1.6" marker-end="url(#ahg)"/>
+<line x1="40" y1="200.4" x2="120" y2="210" stroke="#1f5fa8" stroke-width="1.6"/>
+<line x1="120" y1="210" x2="480" y2="217.2" stroke="#1f5fa8" stroke-width="1.6"/>
+<line x1="480" y1="217.2" x2="620" y2="133.2" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#ahb)"/>
+<text x="120" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">objective (f<tspan baseline-shift="sub" font-size="72%">o</tspan>)</text>
+<text x="480" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">eyepiece (f<tspan baseline-shift="sub" font-size="72%">e</tspan>)</text>
+<text x="60" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">α</text>
+<text x="600" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">β</text>
+<line x1="120" y1="290" x2="420" y2="290" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="270" y="308" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">f<tspan baseline-shift="sub" font-size="72%">o</tspan></text>
+<line x1="420" y1="290" x2="480" y2="290" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="450" y="308" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">f<tspan baseline-shift="sub" font-size="72%">e</tspan></text>
+<text x="340" y="342" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m = β/α = f<tspan baseline-shift="sub" font-size="72%">o</tspan>/f<tspan baseline-shift="sub" font-size="72%">e</tspan>; tube length f<tspan baseline-shift="sub" font-size="72%">o</tspan> + f<tspan baseline-shift="sub" font-size="72%">e</tspan>; final image at infinity, inverted</text>
+<text x="672" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

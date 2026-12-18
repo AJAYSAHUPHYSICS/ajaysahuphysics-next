@@ -28,11 +28,12 @@ describe("resource registry: withheld PYQs", () => {
     for (const c of allChapters) expect(resourceRegistry["jee-notes"].describe(c.name, c.slug)).not.toMatch(/cengage/i);
   });
 
-  it("keeps every other resource route too (content withheld since the open-source migration)", () => {
+  it("keeps every other resource route too; only the beta notes, short notes and DPP are indexable", () => {
+    const beta = ["notes", "short-notes", "dpp"];
     for (const key of RESOURCE_ORDER.filter((k) => k !== "pyq")) {
       for (const c of allChapters) {
         const def = resourceRegistry[key];
-        if (def.hasData(c.slug)) expect(isResourceIndexable(def, c.slug)).toBe(false);
+        if (def.hasData(c.slug)) expect(isResourceIndexable(def, c.slug), `${c.slug}/${key}`).toBe(beta.includes(key));
       }
     }
   });

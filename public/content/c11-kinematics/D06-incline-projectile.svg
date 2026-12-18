@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="340" viewBox="0 0 700 340" role="img" aria-labelledby="t d">
+<title id="t">Projectile on an inclined plane: tilted axes</title>
+<desc id="d">An incline at angle α to the horizontal. A projectile is launched from the bottom with speed u at angle β above the incline and lands further up the slope at distance R. Tilted axes are drawn: x′ along the incline and y′ perpendicular to it. Gravity g, pointing vertically down, is resolved into g sin α down the slope and g cos α perpendicular into the slope.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="700" height="340" fill="#ffffff"/>
+<path d="M80,300 L587.53,300 L587.53,63.33 Z" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M80,300 L84.98,292.96 L89.97,286.08 L94.95,279.36 L99.94,272.8 L104.92,266.4 L109.91,260.16 L114.89,254.08 L119.88,248.16 L124.86,242.4 L129.85,236.8 L134.83,231.36 L139.82,226.08 L144.8,220.96 L149.79,216 L154.77,211.2 L159.76,206.55 L164.74,202.07 L169.72,197.75 L174.71,193.59 L179.69,189.59 L184.68,185.74 L189.66,182.06 L194.65,178.54 L199.63,175.17 L204.62,171.97 L209.6,168.93 L214.59,166.04 L219.57,163.32 L224.56,160.76 L229.54,158.35 L234.53,156.11 L239.51,154.02 L244.49,152.1 L249.48,150.33 L254.46,148.73 L259.45,147.28 L264.43,146 L269.42,144.87 L274.4,143.9 L279.39,143.1 L284.37,142.45 L289.36,141.96 L294.34,141.64 L299.33,141.47 L304.31,141.46 L309.3,141.62 L314.28,141.93 L319.27,142.4 L324.25,143.03 L329.23,143.83 L334.22,144.78 L339.2,145.89 L344.19,147.16 L349.17,148.59 L354.16,150.18 L359.14,151.93 L364.13,153.84 L369.11,155.92 L374.1,158.15 L379.08,160.54" fill="none" stroke="#b8860b" stroke-width="2.8"/>
+<circle cx="379.08" cy="160.54" r="5" fill="#0b1f3a"/>
+<text x="385.08" y="150.54" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">lands</text>
+<line x1="80" y1="300" x2="137.36" y2="218.08" stroke="#0b1f3a" stroke-width="2.8" marker-end="url(#ahn)"/>
+<text x="145.65" y="214.81" text-anchor="start" font-size="16" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">u</text>
+<path d="M140,300 A60,60 0 0 0 134.38,274.64" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="152" y="292" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">α</text>
+<path d="M118.06,282.25 A42,42 0 0 0 104.09,265.6" fill="none" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="132" y="254" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">β</text>
+<line x1="261.26" y1="215.48" x2="342.83" y2="177.44" stroke="#5b6675" stroke-width="1.6" marker-end="url(#ahy)"/>
+<text x="348.27" y="192.9" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x′</text>
+<line x1="261.26" y1="215.48" x2="231.68" y2="152.03" stroke="#5b6675" stroke-width="1.6" marker-end="url(#ahy)"/>
+<text x="219.14" y="146.6" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y′</text>
+<line x1="560" y1="120" x2="560" y2="210" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="568" y="212" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">g</text>
+<line x1="560" y1="120" x2="525.53" y2="136.07" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="490" y="118" text-anchor="middle" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">g sin α</text>
+<line x1="560" y1="120" x2="594.47" y2="193.93" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="612" y="190" text-anchor="start" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">g cos α</text>
+<text x="350" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T = 2u sin β / (g cos α)</text>
+<text x="692" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

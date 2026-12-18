@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" role="img" aria-labelledby="t d">
+<title id="t">Stress–strain curve of a ductile metal</title>
+<desc id="d">Stress against strain for a ductile metal wire. From the origin O the graph is a straight line to A, the proportional limit; it bends slightly to B, the elastic limit or yield point; then rises in the plastic region to a maximum at D, the ultimate tensile strength; then falls to E, where the wire fractures. A dashed line from a point in the plastic region, parallel to OA, meets the strain axis at a non-zero value, showing permanent set on unloading.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="360" fill="#ffffff"/>
+<line x1="66" y1="290" x2="606" y2="290" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="70" y1="294" x2="70" y2="14" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="608" y="308" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">strain</text>
+<text x="78" y="10" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">stress</text>
+<line x1="70" y1="290" x2="132.4" y2="166.19" stroke="#b8860b" stroke-width="3"/>
+<path d="M132.4,166.2 C135.0,163.7 142.8,154.6 148.0,151.3 C153.2,148.0 155.8,148.4 163.6,146.4 C171.4,144.3 182.7,143.5 194.8,139.0 C206.9,134.4 220.8,126.6 236.4,119.1 C252.0,111.7 271.1,101.8 288.4,94.4 C305.7,87.0 323.1,79.1 340.4,74.6 C357.7,70.0 376.8,67.1 392.4,67.1 C408.0,67.1 421.0,70.4 434.0,74.6 C447.0,78.7 460.0,85.7 470.4,91.9 C480.8,98.1 492.1,108.4 496.4,111.7" fill="none" stroke="#b8860b" stroke-width="3"/>
+<line x1="288.4" y1="94.38" x2="189.81" y2="290" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="210.4" y="282" text-anchor="start" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">permanent set</text>
+<circle cx="132.4" cy="166.19" r="4.5" fill="#0b1f3a"/>
+<text x="122.4" y="158.19" text-anchor="end" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<circle cx="163.6" cy="146.38" r="4.5" fill="#0b1f3a"/>
+<text x="153.6" y="138.38" text-anchor="end" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<circle cx="392.4" cy="67.14" r="4.5" fill="#0b1f3a"/>
+<text x="392.4" y="55.14" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">D</text>
+<circle cx="496.4" cy="111.71" r="4.5" fill="#0b1f3a"/>
+<text x="508.4" y="115.71" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E</text>
+<text x="62" y="306" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<text x="111.6" y="54.76" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A proportional limit · B elastic limit (yield)</text>
+<text x="111.6" y="72.76" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">D ultimate strength · E fracture</text>
+<text x="330" y="334" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">elastic: O→B;  plastic: beyond B</text>
+<text x="652" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

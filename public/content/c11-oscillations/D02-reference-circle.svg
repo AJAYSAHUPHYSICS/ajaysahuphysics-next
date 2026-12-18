@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">SHM as the projection of uniform circular motion</title>
+<desc id="d">A point P moves anticlockwise round a circle of radius A at angular speed ω. Its angle from the x-axis is ωt + φ. The foot of the perpendicular from P to the horizontal diameter, Q, moves back and forth between −A and +A in SHM with x = A cos(ωt + φ). P's tangential velocity Aω and centripetal acceleration Aω² are shown; their x-components are the velocity and acceleration of Q.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="360" fill="#ffffff"/>
+<circle cx="220" cy="180" r="110" fill="none" stroke="#5b6675" stroke-width="1.6"/>
+<line x1="80" y1="180" x2="370" y2="180" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="374" y="185" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<line x1="220" y1="180" x2="290.71" y2="95.74" stroke="#0b1f3a" stroke-width="2"/>
+<text x="264" y="152" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<path d="M252,180 A32,32 0 0 0 240.57,155.49" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="264" y="170" text-anchor="start" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">ωt + φ</text>
+<line x1="290.71" y1="95.74" x2="290.71" y2="180" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="290.71" cy="95.74" r="6" fill="#0b1f3a"/>
+<text x="300.71" y="89.74" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">P</text>
+<circle cx="290.71" cy="180" r="6" fill="#1f5fa8"/>
+<text x="294.71" y="202" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">Q</text>
+<line x1="290.71" y1="95.74" x2="248.57" y2="60.38" stroke="#2e7d32" stroke-width="2.4" marker-end="url(#ahk)"/>
+<text x="242.57" y="56.38" text-anchor="end" font-size="14" font-weight="bold" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">Aω</text>
+<line x1="290.71" y1="95.74" x2="261.78" y2="130.21" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<text x="255.78" y="134.21" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Aω²</text>
+<text x="110" y="202" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−A</text>
+<text x="338" y="202" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+A</text>
+<path d="M209.02,54.48 A126,126 0 0 0 147.73,76.79" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="190" y="48" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">ω</text>
+<text x="420" y="120" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">P: uniform circular motion</text>
+<text x="420" y="150" text-anchor="start" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">Q: its projection, in SHM</text>
+<text x="420" y="190" text-anchor="start" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x = A cos(ωt + φ)</text>
+<text x="320" y="335" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">phase of the SHM = angle of P on the reference circle</text>
+<text x="632" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

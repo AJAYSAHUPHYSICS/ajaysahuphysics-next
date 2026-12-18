@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">Phasor diagram of a series LCR circuit</title>
+<desc id="d">Phasor diagram with the common current I along the horizontal. V_R lies along I. V_L points up and V_C points down, shorter than V_L. Their difference V_L − V_C is added to V_R, and the resultant supply voltage V makes angle φ with the current.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="360" fill="#ffffff"/>
+<line x1="120" y1="220" x2="460" y2="220" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#ahb)"/>
+<text x="466" y="225" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<line x1="120" y1="220" x2="380" y2="220" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="250" y="242" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">R</tspan> = IR</text>
+<line x1="120" y1="220" x2="120" y2="50" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="112" y="54" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">L</tspan> = IX<tspan baseline-shift="sub" font-size="72%">L</tspan></text>
+<line x1="120" y1="220" x2="120" y2="290" stroke="#2e7d32" stroke-width="2.6" marker-end="url(#ahk)"/>
+<text x="112" y="290" text-anchor="end" font-size="14" font-weight="bold" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">C</tspan> = IX<tspan baseline-shift="sub" font-size="72%">C</tspan></text>
+<line x1="380" y1="220" x2="380" y2="120" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="388" y="174" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">L</tspan> − V<tspan baseline-shift="sub" font-size="72%">C</tspan></text>
+<line x1="120" y1="220" x2="380" y2="120" stroke="#0b1f3a" stroke-width="3" marker-end="url(#ahn)"/>
+<text x="386" y="114" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V</text>
+<path d="M200,220 A80,80 0 0 0 194.67,191.28" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="210" y="208" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">φ</text>
+<text x="500" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V² = V<tspan baseline-shift="sub" font-size="72%">R</tspan>² + (V<tspan baseline-shift="sub" font-size="72%">L</tspan> − V<tspan baseline-shift="sub" font-size="72%">C</tspan>)²</text>
+<text x="500" y="146" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">tan φ = (X<tspan baseline-shift="sub" font-size="72%">L</tspan> − X<tspan baseline-shift="sub" font-size="72%">C</tspan>)/R</text>
+<text x="320" y="340" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">here X<tspan baseline-shift="sub" font-size="72%">L</tspan> &gt; X<tspan baseline-shift="sub" font-size="72%">C</tspan>: the circuit is inductive and V leads I</text>
+<text x="632" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="330" viewBox="0 0 700 330" role="img" aria-labelledby="t d">
+<title id="t">Why uniform circular motion has an acceleration toward the centre</title>
+<desc id="d">Left: a circle of radius r with centre C. At points P and Q, separated by a small angle Δθ, velocity vectors v₁ and v₂ of equal length are drawn tangent to the circle. Right: the two vectors are redrawn tail to tail; the small vector joining their tips is Δv, of magnitude about v Δθ, pointing toward the centre. Hence a = v²/r toward the centre.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="700" height="330" fill="#ffffff"/>
+<circle cx="180" cy="175" r="120" fill="none" stroke="#cfd8e3" stroke-width="2"/>
+<circle cx="180" cy="175" r="4" fill="#0b1f3a"/>
+<text x="190" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">C</text>
+<line x1="180" y1="175" x2="240" y2="71.08" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="180" y1="175" x2="159.16" y2="56.82" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="250" y="135" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
+<path d="M195,149.02 A30,30 0 0 0 174.79,145.46" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="184" y="135" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Δθ</text>
+<line x1="240" y1="71.08" x2="162.06" y2="26.08" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<text x="188.06" y="30.08" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">v₁</text>
+<line x1="159.16" y1="56.82" x2="70.53" y2="72.45" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="54.53" y="68.45" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v₂</text>
+<circle cx="240" cy="71.08" r="4" fill="#0b1f3a"/>
+<text x="250" y="75.08" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">P</text>
+<circle cx="159.16" cy="56.82" r="4" fill="#0b1f3a"/>
+<text x="149.16" y="50.82" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Q</text>
+<line x1="520" y1="250" x2="381.44" y2="170" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<line x1="520" y1="250" x2="362.43" y2="277.78" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<line x1="381.44" y1="170" x2="362.43" y2="277.78" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="391.44" y="166" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">v₁</text>
+<text x="350.43" y="295.78" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v₂</text>
+<text x="357.93" y="223.89" text-anchor="end" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Δv ≈ v Δθ</text>
+<text x="520" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Δv points toward the centre ⇒ a = v²/r = ω²r</text>
+<text x="692" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

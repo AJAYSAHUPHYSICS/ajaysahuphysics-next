@@ -20,14 +20,14 @@
 export type HubIndexing = { indexable: boolean; reason: string };
 
 export const HUB_INDEXING = {
-  notes: { indexable: false, reason: "Lists only coming-soon chapters: no reviewed notes are public yet." },
+  notes: { indexable: false, reason: "Beta notes (AI-reviewed) are public for all 30 chapters, but none is human-reviewed yet (owner rule 2026-12-13: index a hub only for reviewed material)." },
   "formula-sheet": { indexable: false, reason: "Lists only coming-soon chapters: no reviewed formula sheets are public yet." },
-  dpp: { indexable: false, reason: "Lists only coming-soon chapters: no reviewed practice questions are public yet." },
+  dpp: { indexable: false, reason: "Beta practice questions (AI-reviewed) are public for all 30 chapters, but none is human-reviewed yet." },
   pyq: { indexable: false, reason: "No PYQ has been verified against an official paper and published yet." },
-  "class-11": { indexable: false, reason: "Links only to chapter overviews, none of which has a public resource yet." },
-  "class-12": { indexable: false, reason: "Links only to chapter overviews, none of which has a public resource yet." },
-  jee: { indexable: false, reason: "Exam hub with no public JEE resources yet." },
-  neet: { indexable: false, reason: "Exam hub with no public NEET resources yet." },
+  "class-11": { indexable: false, reason: "Chapters have beta (AI-reviewed) resources only; none is human-reviewed yet." },
+  "class-12": { indexable: false, reason: "Chapters have beta (AI-reviewed) resources only; none is human-reviewed yet." },
+  jee: { indexable: false, reason: "Exam hub: beta (AI-reviewed) resources only; none is human-reviewed yet." },
+  neet: { indexable: false, reason: "Exam hub: beta (AI-reviewed) resources only; none is human-reviewed yet." },
 } as const satisfies Record<string, HubIndexing>;
 
 export type Hub = keyof typeof HUB_INDEXING;

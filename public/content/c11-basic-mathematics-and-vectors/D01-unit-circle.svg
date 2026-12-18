@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">Trigonometric ratios on the unit circle</title>
+<desc id="d">A circle of radius 1 centred at the origin. A radius at angle θ above the +x axis meets the circle at P. Dashed lines drop from P to the axes: the horizontal distance is cos θ and the vertical distance is sin θ. The four quadrants are labelled with the ratios that are positive there: All (I), Sin (II), Tan (III), Cos (IV).</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="380" fill="#ffffff"/>
+<line x1="50" y1="190" x2="395" y2="190" stroke="#0b1f3a" stroke-width="1.4" marker-end="url(#ahn)"/>
+<line x1="220" y1="355" x2="220" y2="20" stroke="#0b1f3a" stroke-width="1.4" marker-end="url(#ahn)"/>
+<text x="398" y="208" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<text x="232" y="30" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y</text>
+<circle cx="220" cy="190" r="130" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="220" y1="190" x2="319.59" y2="106.44" stroke="#b8860b" stroke-width="3"/>
+<circle cx="319.59" cy="106.44" r="4" fill="#b8860b"/>
+<line x1="319.59" y1="106.44" x2="319.59" y2="190" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="319.59" y1="106.44" x2="220" y2="106.44" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M258,190 A38,38 0 0 0 249.11,165.57" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="272" y="178" text-anchor="middle" font-size="16" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="329.59" y="98.44" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">P(cos θ, sin θ)</text>
+<text x="269.79" y="208" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">cos θ</text>
+<text x="327.59" y="152.22" text-anchor="start" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">sin θ</text>
+<text x="251.79" y="142.22" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">1</text>
+<text x="315" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I: All +</text>
+<text x="125" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">II: sin +</text>
+<text x="125" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">III: tan +</text>
+<text x="315" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">IV: cos +</text>
+<rect x="410" y="70" width="210" height="150" rx="0" fill="#fbf7ec" stroke="#b8860b" stroke-width="1.6"/>
+<text x="515" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Unit circle (r = 1)</text>
+<text x="425" y="125" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x-coordinate = cos θ</text>
+<text x="425" y="150" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y-coordinate = sin θ</text>
+<text x="425" y="175" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">slope of OP = tan θ</text>
+<text x="425" y="200" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">cos²θ + sin²θ = 1</text>
+<text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="t d">
+<title id="t">Heat, work and internal energy for a gas in a cylinder</title>
+<desc id="d">Gas in a cylinder closed by a movable piston. Heat Q flows into the gas from below; the gas expands, pushing the piston up and doing work W on the surroundings; the remainder raises the gas's internal energy by ΔU = Q − W.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="600" height="340" fill="#ffffff"/>
+<path d="M180,60 L180,260 L360,260 L360,60" fill="none" stroke="#0b1f3a" stroke-width="3"/>
+<rect x="182" y="120" width="176" height="138" rx="0" fill="#e3ebf5" stroke="none" stroke-width="1.6"/>
+<rect x="182" y="104" width="176" height="16" rx="0" fill="#5b6675" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="270" y1="104" x2="270" y2="50" stroke="#0b1f3a" stroke-width="3"/>
+<text x="270" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">gas: U</text>
+<line x1="270" y1="320" x2="270" y2="266" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="282" y="306" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Q in</text>
+<line x1="320" y1="100" x2="320" y2="56" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="330" y="70" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">W by gas</text>
+<text x="480" y="170" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Q = ΔU + W</text>
+<text x="592" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

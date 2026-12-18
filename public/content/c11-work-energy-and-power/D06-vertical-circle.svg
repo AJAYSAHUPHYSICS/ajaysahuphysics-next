@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="390" viewBox="0 0 620 390" role="img" aria-labelledby="t d">
+<title id="t">Bob on a string in a vertical circle</title>
+<desc id="d">A vertical circle of radius R centred at O. At the lowest point the bob has speed u ≥ √(5gR); tension T_bottom acts up toward O and weight mg acts down. At the highest point the bob has speed v ≥ √(gR); both tension T_top and weight mg act downward toward O. A note states T_bottom − T_top = 6mg.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="620" height="390" fill="#ffffff"/>
+<circle cx="220" cy="180" r="120" fill="none" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="220" cy="180" r="4" fill="#0b1f3a"/>
+<text x="208" y="184" text-anchor="end" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<line x1="220" y1="180" x2="220" y2="300" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="220" y1="180" x2="220" y2="60" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="220" cy="300" r="11" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="220" cy="60" r="11" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="234" y1="296" x2="234" y2="238" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
+<text x="240" y="250" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">bottom</tspan></text>
+<line x1="220" y1="312" x2="220" y2="358" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<text x="228" y="350" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="234" y1="64" x2="234" y2="114" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
+<text x="240" y="106" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">top</tspan></text>
+<line x1="206" y1="64" x2="206" y2="114" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<text x="200" y="106" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="216" y1="318" x2="150" y2="318" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="144" y="322" text-anchor="end" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">u</text>
+<line x1="224" y1="42" x2="290" y2="42" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="296" y="46" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">v</text>
+<text x="210" y="244" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R</text>
+<text x="480" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Complete circle (string):</text>
+<text x="480" y="146" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">u ≥ √(5gR)</text>
+<text x="480" y="172" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">top</tspan> ≥ √(gR)</text>
+<text x="480" y="198" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">bottom</tspan> − T<tspan baseline-shift="sub" font-size="72%">top</tspan> = 6mg</text>
+<text x="612" y="384" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

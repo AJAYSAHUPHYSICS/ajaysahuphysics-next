@@ -12,7 +12,7 @@ const resourceCards = [
   {
     title: "Notes",
     href: "/notes",
-    desc: "Chapter-wise notes for Class 11 and Class 12, being rebuilt from openly licensed resources and independently written material.",
+    desc: "Chapter-wise notes and short notes for all 30 Class 11 and Class 12 chapters, in a beta edition (AI-reviewed; human academic review pending).",
   },
   {
     title: "Formula Sheet",
@@ -22,7 +22,7 @@ const resourceCards = [
   {
     title: "Practice Questions",
     href: "/dpp",
-    desc: "New chapter-wise practice questions, being written with solutions by AjaySahuPhysics.",
+    desc: "Chapter-wise practice questions with worked solutions, in a beta edition (AI-reviewed; human academic review pending).",
   },
   {
     title: "PYQ",
@@ -103,12 +103,13 @@ export default function Home() {
             <div>
               <div className="gold-rule mb-4" />
               <h2 className="font-display text-2xl sm:text-3xl text-navy">
-                Free study resources, being rebuilt
+                Free study resources (beta)
               </h2>
               <p className="mt-3 text-slate leading-relaxed max-w-2xl">
-                Every chapter is being rebuilt from openly licensed educational
-                resources and material written independently by AjaySahuPhysics.
-                Chapters go live as they&apos;re reviewed.
+                Notes, short notes and practice questions for every chapter are
+                available as a beta edition, written independently by
+                AjaySahuPhysics and AI-reviewed; independent human academic review
+                is still pending. Formula sheets and PYQs are still being rebuilt.
               </p>
             </div>
           </div>
@@ -145,9 +146,8 @@ export default function Home() {
               <p className="mt-4 text-slate leading-relaxed">
                 Whether you&apos;re preparing for engineering entrance or
                 medical entrance, the physics fundamentals are the same — the
-                application is not. As they&apos;re rebuilt, notes, practice
-                questions and PYQs are organized separately for each exam and
-                class.
+                application is not. Notes and practice questions are organized
+                for each exam and class; PYQs are still being rebuilt.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link

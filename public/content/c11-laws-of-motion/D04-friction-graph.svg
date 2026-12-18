@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="t d">
+<title id="t">Friction force versus applied force</title>
+<desc id="d">Graph of friction force against applied horizontal force. From the origin the friction rises along a straight line of slope 1 (static friction equals the applied force) up to the limiting value μ_s N. At that point the block starts to slide and friction drops to the constant kinetic value μ_k N, shown as a horizontal line. Regions are labelled static (no motion) and kinetic (sliding).</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="320" fill="#ffffff"/>
+<line x1="66" y1="260" x2="566" y2="260" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="70" y1="264" x2="70" y2="24" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="568" y="278" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">applied force F</text>
+<text x="78" y="20" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">friction f</text>
+<line x1="66" y1="102.86" x2="74" y2="102.86" stroke="#0b1f3a" stroke-width="1"/>
+<text x="62" y="106.86" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">μ<tspan baseline-shift="sub" font-size="72%">s</tspan> N</text>
+<line x1="66" y1="140.57" x2="74" y2="140.57" stroke="#0b1f3a" stroke-width="1"/>
+<text x="62" y="144.57" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">μ<tspan baseline-shift="sub" font-size="72%">k</tspan> N</text>
+<line x1="70" y1="260" x2="310" y2="102.86" stroke="#b8860b" stroke-width="3"/>
+<line x1="310" y1="102.86" x2="310" y2="140.57" stroke="#b8860b" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="310" y1="140.57" x2="530.8" y2="140.57" stroke="#1f5fa8" stroke-width="3"/>
+<text x="175.6" y="128" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">static: f = F</text>
+<text x="425.2" y="121.71" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">kinetic: f = μ<tspan baseline-shift="sub" font-size="72%">k</tspan> N</text>
+<line x1="310" y1="260" x2="310" y2="102.86" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="310" y="294" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">sliding starts</text>
+<text x="632" y="314" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

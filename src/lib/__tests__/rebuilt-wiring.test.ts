@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { allChapters } from "@/lib/chapters";
 import { REBUILT_PUBLICATION, isChapterResourcePublic, isRebuiltResourcePublic, type RebuiltResource } from "@/lib/content-policy/publication";
-import { formulaSheetPublicationGaps, validateChapterPackage, type ChapterPackage } from "@/lib/content-v2/chapter-package";
+import { formulaSheetPublicationGaps, provisionalPublicationErrors, validateChapterPackage, type ChapterPackage } from "@/lib/content-v2/chapter-package";
 import { REBUILT_PACKAGES, getServableRebuiltPackage, isPackageServable, resolveServablePackage } from "@/lib/content-v2/rebuilt-packages";
 import { decideRendering, isResourceIndexable, renderRebuiltResource, resourceRegistry } from "@/lib/resource-registry";
 import { approved, syntheticKinematics, syntheticPackage } from "./fixtures/synthetic-packages";
@@ -21,11 +21,21 @@ const html = (node: unknown) => renderToStaticMarkup(createElement(Fragment, nul
 const units = approved(syntheticPackage("physical-world-and-measurement"));
 // Everything approved except the package status, which stays in review.
 const kin: ChapterPackage = { ...approved(syntheticKinematics()), status: "in-review" };
+// A provisional (beta) package: nothing approved, every block AI-declared.
+const prov: ChapterPackage = { ...syntheticPackage("physical-world-and-measurement"), status: "provisional" };
 
 describe("private draft separation", () => {
-  it("no drafts folder exists in the repository and the package registry is empty", () => {
+  it("no drafts folder exists; the registry holds exactly the 30 provisional packages, one per existing route", () => {
     expect(existsSync(path.join(SRC, "lib", "content-v2", "drafts"))).toBe(false);
-    expect(Object.keys(REBUILT_PACKAGES)).toEqual([]);
+    expect(Object.keys(REBUILT_PACKAGES).sort()).toEqual(allChapters.map((c) => c.slug).sort());
+    for (const [slug, pkg] of Object.entries(REBUILT_PACKAGES)) {
+      expect(pkg.slug, slug).toBe(slug);
+      expect(allChapters.find((c) => c.slug === slug)?.cls, slug).toBe(pkg.cls);
+      expect(pkg.status, slug).toBe("provisional");
+      expect(provisionalPublicationErrors(pkg), slug).toEqual([]);
+      expect(pkg.pyqs, slug).toEqual([]);
+      expect(JSON.stringify(pkg), slug).not.toContain('"status":"approved"');
+    }
   });
 
   it("no source file imports anything from a drafts folder", () => {
@@ -54,11 +64,12 @@ describe("private draft separation", () => {
   });
 });
 
-describe("publication switches (all off)", () => {
-  it("all 8 rebuilt switches are false", () => {
-    const values = Object.values(REBUILT_PUBLICATION).flatMap((row) => RESOURCES.map((r) => row[r]));
-    expect(values).toHaveLength(8);
-    expect(values.every((v) => v === false)).toBe(true);
+describe("publication switches (provisional beta: notes, short notes, DPP)", () => {
+  it("every chapter has a row; notes, short notes and DPP are on and every formula sheet is off", () => {
+    expect(Object.keys(REBUILT_PUBLICATION).sort()).toEqual(allChapters.map((c) => c.slug).sort());
+    for (const [slug, row] of Object.entries(REBUILT_PUBLICATION)) {
+      expect(row, slug).toEqual({ notes: true, "short-notes": true, "formula-sheet": false, dpp: true });
+    }
   });
 
   it("switch rows exist only for real routes; any switch that is on would need a servable registered package", () => {
@@ -69,20 +80,27 @@ describe("publication switches (all off)", () => {
     }
   });
 
-  it("no chapter resource is public, rebuilt or legacy, and every page renders the notice", () => {
+  it("every beta resource is served from its provisional package with the beta label; formula sheets show the notice", () => {
     for (const c of allChapters) {
       for (const r of RESOURCES) {
-        expect(isRebuiltResourcePublic(r, c.slug)).toBe(false);
-        expect(getServableRebuiltPackage(r, c.slug)).toBeNull();
-        expect(isChapterResourcePublic(r, c.slug)).toBe(false);
-        expect(isResourceIndexable(resourceRegistry[r], c.slug)).toBe(false);
+        const on = r !== "formula-sheet";
+        expect(isRebuiltResourcePublic(r, c.slug), `${c.slug}/${r}`).toBe(on);
+        expect(getServableRebuiltPackage(r, c.slug), `${c.slug}/${r}`).toBe(on ? REBUILT_PACKAGES[c.slug] : null);
+        expect(isChapterResourcePublic(r, c.slug), `${c.slug}/${r}`).toBe(on);
+        expect(isResourceIndexable(resourceRegistry[r], c.slug), `${c.slug}/${r}`).toBe(on);
       }
     }
-    for (const slug of ["physical-world-and-measurement", "kinematics"]) {
+    for (const slug of ["physical-world-and-measurement", "kinematics", "nuclei"]) {
       for (const r of RESOURCES) {
         const page = html(resourceRegistry[r].render(slug));
-        expect(page).toMatch(/being rebuilt/);
-        expect(page).not.toContain("Sources and licences");
+        if (r === "formula-sheet") {
+          expect(page).toMatch(/being rebuilt/);
+          expect(page).not.toContain("Sources and licences");
+        } else {
+          expect(page).toContain("Independent human academic review is still pending");
+          expect(page).toContain("Sources and licences");
+          expect(page).not.toMatch(/being rebuilt/);
+        }
       }
     }
   });
@@ -108,6 +126,11 @@ describe("the four gates (fail closed)", () => {
     ["switch on, non-commercial licence", true, { ...units, sources: [{ ...units.sources[0], licence: "CC-BY-NC-4.0" as never }] }, "notes"],
     ["switch on, formula sheet with editorial gap", true, { ...units, formulaSheet: [{ ...units.formulaSheet[0], frequency: undefined }, units.formulaSheet[1]] }, "formula-sheet"],
     ["switch on, malformed package (notes missing)", true, { ...units, notes: undefined as never }, "notes"],
+    ["switch on, provisional package claiming an approval", true, { ...units, status: "provisional" }, "notes"],
+    ["switch on, provisional package without AI declaration", true, { ...prov, notes: [{ ...prov.notes[0], provenance: { ...prov.notes[0].provenance, aiAssisted: undefined as never } }, ...prov.notes.slice(1)] }, "notes"],
+    ["switch on, provisional package carrying a PYQ", true, { ...prov, pyqs: [{} as never] }, "notes"],
+    ["switch on, provisional package failing structure (broken formula ref)", true, { ...prov, notes: [{ ...prov.notes[0], formulaRefs: ["f-missing"] }, ...prov.notes.slice(1)] }, "notes"],
+    ["switch off, valid provisional package", false, prov, "notes"],
   ];
 
   it.each(cases)("%s → not servable", (_name, switchOn, pkg, resource) => {
@@ -118,6 +141,11 @@ describe("the four gates (fail closed)", () => {
   it("only a valid, published, independently approved package with that resource passes all four gates", () => {
     expect(validateChapterPackage(units)).toEqual([]);
     for (const r of RESOURCES) expect(resolveServablePackage(true, units, r)).toBe(units);
+  });
+
+  it("a valid provisional package (no approvals claimed, AI declared, no PYQs) passes", () => {
+    expect(provisionalPublicationErrors(prov)).toEqual([]);
+    expect(resolveServablePackage(true, prov, "notes")).toBe(prov);
   });
 });
 

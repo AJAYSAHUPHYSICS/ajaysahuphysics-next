@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">Torque on a magnet in a uniform field</title>
+<desc id="d">A bar magnet in a uniform horizontal field pointing right, with its magnetic moment m at angle θ above the field direction. A curved arrow shows the torque mB sin θ turning the magnet clockwise, towards alignment with the field.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="380" fill="#ffffff"/>
+<line x1="40" y1="60" x2="600" y2="60" stroke="#5b6675" stroke-width="1.4" marker-end="url(#ahy)"/>
+<line x1="40" y1="320" x2="600" y2="320" stroke="#5b6675" stroke-width="1.4" marker-end="url(#ahy)"/>
+<text x="608" y="64" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<path d="M200.77,235.59 L269.72,177.74 L290.28,202.26 L221.34,260.11 Z" fill="#cfe0f5" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M269.72,177.74 L338.66,119.89 L359.23,144.41 L290.28,202.26 Z" fill="#f3c9c9" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="248.74" y="222.76" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">S</text>
+<text x="317.69" y="164.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">N</text>
+<line x1="280" y1="190" x2="430" y2="190" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="350.48" y1="130.86" x2="387.25" y2="100.01" stroke="#a61b1b" stroke-width="2.8" marker-end="url(#ahr)"/>
+<text x="394.91" y="93.58" text-anchor="middle" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">m</text>
+<path d="M405,190 A125,125 0 0 0 375.76,109.65" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="405.92" y="150.17" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<path d="M269.58,130.91 A60,60 0 0 0 234.04,151.43" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="266.5" y1="131.54" x2="273.73" y2="130.33" stroke="#0b1f3a" stroke-width="2" marker-end="url(#ahn)"/>
+<text x="240" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">τ</text>
+<text x="460" y="160" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">τ = mB sin θ</text>
+<text x="460" y="186" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">U = −mB cos θ</text>
+<text x="460" y="212" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">net force = 0</text>
+<text x="320" y="346" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">the torque turns m towards B (clockwise here)</text>
+<text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

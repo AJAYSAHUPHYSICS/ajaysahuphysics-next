@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">Refraction through a prism at minimum deviation</title>
+<desc id="d">An equilateral glass prism with apex at the top. A ray enters the left face going up and to the right, is refracted so that it travels parallel to the base inside the prism, and leaves the right face going down and to the right, symmetrically. Dashed extensions of the incident and emergent rays meet above the ray, and the angle between them is marked as the deviation δ.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="380" fill="#ffffff"/>
+<path d="M320,70 L200,278 L440,278 Z" fill="rgba(31,95,168,0.12)" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="117.83" y1="221.82" x2="256" y2="175" stroke="#a61b1b" stroke-width="2.2" marker-end="url(#ahr)"/>
+<line x1="260" y1="174" x2="380" y2="174" stroke="#a61b1b" stroke-width="2.2"/>
+<line x1="380" y1="174" x2="522.17" y2="221.82" stroke="#a61b1b" stroke-width="2.2" marker-end="url(#ahr)"/>
+<line x1="260" y1="174" x2="421.13" y2="119.81" stroke="#a61b1b" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="320" y1="153.82" x2="380" y2="174" stroke="#a61b1b" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M363.6,168.48 A46,46 0 0 0 363.6,139.15" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="376" y="159.82" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">δ<tspan baseline-shift="sub" font-size="72%">m</tspan></text>
+<text x="320" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<text x="120" y="250" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">incident</text>
+<text x="520" y="250" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">emergent</text>
+<text x="320" y="260" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">base</text>
+<text x="320" y="348" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">at δ<tspan baseline-shift="sub" font-size="72%">m</tspan> the ray inside is parallel to the base: n = sin[(A + δ<tspan baseline-shift="sub" font-size="72%">m</tspan>)/2]/sin(A/2)</text>
+<text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

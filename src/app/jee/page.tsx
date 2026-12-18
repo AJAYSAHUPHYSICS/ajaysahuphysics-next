@@ -8,7 +8,7 @@ import { hubRobots } from "@/lib/indexing";
 export const metadata: Metadata = {
   title: "JEE Physics",
   description:
-    "JEE Main and JEE Advanced physics with Ajay Sahu. Chapter-wise notes, formula sheets, practice questions and PYQs are being rebuilt from openly licensed and independently written material.",
+    "JEE Main and JEE Advanced physics with Ajay Sahu. Beta chapter-wise notes and practice questions are available (AI-reviewed; human academic review pending); formula sheets and PYQs are still being rebuilt.",
   alternates: { canonical: "/jee" },
   robots: hubRobots("jee"),
 };
@@ -25,7 +25,7 @@ export default function JeePage() {
       <PageHero
         eyebrow="JEE Track"
         title="Physics preparation built for both JEE Main and JEE Advanced."
-        description="From Class 11 mechanics to Class 12 modern physics, we're rebuilding notes, formula sheets, practice questions and previous year questions for every chapter, tuned to JEE's exam pattern. Chapters appear as they're reviewed."
+        description="From Class 11 mechanics to Class 12 modern physics, notes, short notes and practice questions for every chapter are available as a beta edition (AI-reviewed; human academic review pending). Formula sheets and previous year questions are still being rebuilt."
       >
         <EmailButton subject="JEE physics question">
           Email Ajay Sir about JEE physics

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="240" viewBox="0 0 700 240" role="img" aria-labelledby="t d">
+<title id="t">Position, distance and displacement on a number line</title>
+<desc id="d">A number line marked from −6 m to +6 m with origin O. A particle starts at A (x = +2 m), moves right to B (x = +5 m), then left to C (x = −1 m). The path is drawn as curved arrows above the line: 3 m right then 6 m left, so the distance is 9 m. A straight gold arrow below the line from A to C shows the displacement of −3 m.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="700" height="240" fill="#ffffff"/>
+<line x1="33.2" y1="130" x2="676.4" y2="130" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="680.4" y="152" text-anchor="end" font-size="13" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x (m)</text>
+<line x1="62" y1="125" x2="62" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="62" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−6</text>
+<line x1="110" y1="125" x2="110" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="110" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−5</text>
+<line x1="158" y1="125" x2="158" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="158" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−4</text>
+<line x1="206" y1="125" x2="206" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="206" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−3</text>
+<line x1="254" y1="125" x2="254" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="254" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−2</text>
+<line x1="302" y1="125" x2="302" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="302" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−1</text>
+<line x1="350" y1="125" x2="350" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="350" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">0</text>
+<line x1="398" y1="125" x2="398" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="398" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">1</text>
+<line x1="446" y1="125" x2="446" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="446" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2</text>
+<line x1="494" y1="125" x2="494" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="494" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">3</text>
+<line x1="542" y1="125" x2="542" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="542" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">4</text>
+<line x1="590" y1="125" x2="590" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="590" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">5</text>
+<line x1="638" y1="125" x2="638" y2="135" stroke="#0b1f3a" stroke-width="1"/>
+<text x="638" y="152" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">6</text>
+<circle cx="350" cy="130" r="4" fill="#0b1f3a"/>
+<text x="350" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<path d="M446,122 C474.8,70 561.2,70 590,120" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="587.6" y1="116" x2="590" y2="122" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<path d="M590,122 C542,30 350,30 302,120" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="304.4" y1="116" x2="302" y2="122" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="518" y="74" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">3 m</text>
+<text x="446" y="38" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">6 m</text>
+<line x1="446" y1="185" x2="302" y2="185" stroke="#b8860b" stroke-width="3.2" marker-end="url(#ahg)"/>
+<text x="374" y="208" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">displacement Δx = −3 m</text>
+<circle cx="446" cy="130" r="5" fill="#0b1f3a"/>
+<text x="456" y="120" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<circle cx="590" cy="130" r="5" fill="#0b1f3a"/>
+<text x="600" y="120" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<circle cx="302" cy="130" r="5" fill="#0b1f3a"/>
+<text x="312" y="120" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">C</text>
+<text x="600" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">distance = 3 + 6 = 9 m</text>
+<text x="692" y="234" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

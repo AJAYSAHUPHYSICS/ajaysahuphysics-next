@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360" role="img" aria-labelledby="t d">
+<title id="t">Parallelogram law and the derivation of the resultant</title>
+<desc id="d">Vector A along OP on the x-axis and vector B drawn from P at angle θ to the x-axis, ending at Q. The resultant R runs from O to Q, making angle α with A. A dashed perpendicular from Q meets the extended x-axis at N; PN = B cos θ and QN = B sin θ. The completed parallelogram is shown with dotted lines.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="360" fill="#ffffff"/>
+<line x1="70" y1="290" x2="532.13" y2="290" stroke="#cfd8e3" stroke-width="1"/>
+<line x1="90" y1="290" x2="212.13" y2="144.45" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 4"/>
+<line x1="212.13" y1="144.45" x2="492.13" y2="144.45" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 4"/>
+<line x1="90" y1="290" x2="370" y2="290" stroke="#0b1f3a" stroke-width="3" marker-end="url(#ahn)"/>
+<line x1="370" y1="290" x2="492.13" y2="144.45" stroke="#1f5fa8" stroke-width="3" marker-end="url(#ahb)"/>
+<line x1="90" y1="290" x2="492.13" y2="144.45" stroke="#b8860b" stroke-width="3.4" marker-end="url(#ahg)"/>
+<line x1="370" y1="290" x2="492.13" y2="290" stroke="#5b6675" stroke-width="1.4"/>
+<line x1="492.13" y1="144.45" x2="492.13" y2="290" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="482.13" y="280" width="10" height="10" rx="0" fill="none" stroke="#5b6675" stroke-width="1"/>
+<path d="M404,290 A34,34 0 0 0 391.85,263.95" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="416" y="276" text-anchor="middle" font-size="16" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<path d="M150,290 A60,60 0 0 0 146.42,269.58" fill="none" stroke="#b8860b" stroke-width="1.6"/>
+<text x="162" y="280" text-anchor="middle" font-size="16" font-weight="normal" font-style="italic" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">α</text>
+<text x="78" y="308" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<text x="370" y="310" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">P</text>
+<text x="498.13" y="136.45" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Q</text>
+<text x="498.13" y="310" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">N</text>
+<text x="230" y="312" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<text x="413.06" y="217.23" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<text x="281.06" y="205.23" text-anchor="middle" font-size="16" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">R = A + B</text>
+<text x="431.06" y="326" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">PN = B cos θ</text>
+<text x="502.13" y="217.23" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">QN = B sin θ</text>
+<text x="340" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R² = (A + B cos θ)² + (B sin θ)² = A² + B² + 2AB cos θ</text>
+<text x="672" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

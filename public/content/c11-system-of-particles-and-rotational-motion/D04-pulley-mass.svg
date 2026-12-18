@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="385" viewBox="0 0 560 385" role="img" aria-labelledby="t d">
+<title id="t">Block on a string wound round a massive pulley</title>
+<desc id="d">A uniform disc pulley of mass M and radius R mounted on a fixed horizontal axle. A light string wound round it hangs down on the right to a block of mass m. Forces on the block: tension T up, weight mg down; the block accelerates down with a. The tension exerts torque TR on the pulley, giving angular acceleration α = a/R.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="560" height="385" fill="#ffffff"/>
+<rect x="150" y="20" width="200" height="12" rx="0" fill="#5b6675" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="250" y1="32" x2="250" y2="110" stroke="#0b1f3a" stroke-width="3"/>
+<circle cx="250" cy="130" r="70" fill="#e8edf3" stroke="#0b1f3a" stroke-width="2.4"/>
+<circle cx="250" cy="130" r="5" fill="#0b1f3a"/>
+<text x="250" y="118" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">M, R</text>
+<path d="M250,130 L320,130" fill="none" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="320" y1="130" x2="320" y2="250" stroke="#0b1f3a" stroke-width="2"/>
+<rect x="290" y="250" width="60" height="50" rx="0" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/><text x="320" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m</text>
+<line x1="320" y1="245" x2="320" y2="195" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
+<text x="330" y="215" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<line x1="320" y1="305" x2="320" y2="350" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<text x="330" y="345" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="380" y1="260" x2="380" y2="310" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="390" y="290" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">a</text>
+<path d="M318.94,187.85 A90,90 0 0 0 334.57,99.22" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="352" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">α</text>
+<text x="130" y="260" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg − T = ma</text>
+<text x="130" y="284" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">TR = Iα, a = αR</text>
+<text x="130" y="314" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a = mg/(m + I/R²)</text>
+<text x="552" y="379" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

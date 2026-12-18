@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="t d">
+<title id="t">Resolving a vector into components; weight on an incline</title>
+<desc id="d">Left: vector A at angle θ to the +x axis, with dashed projections giving the x-component A cos θ and the y-component A sin θ. Right: a block on an incline of angle θ; its weight mg points vertically down and is resolved into mg sin θ along the incline (down the slope) and mg cos θ perpendicular to the incline (into the surface).</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="760" height="360" fill="#ffffff"/>
+<line x1="120" y1="290" x2="390" y2="290" stroke="#0b1f3a" stroke-width="1.3" marker-end="url(#ahn)"/>
+<line x1="130" y1="300" x2="130" y2="90" stroke="#0b1f3a" stroke-width="1.3" marker-end="url(#ahn)"/>
+<line x1="130" y1="290" x2="318.4" y2="158.08" stroke="#b8860b" stroke-width="3.2" marker-end="url(#ahg)"/>
+<line x1="318.4" y1="158.08" x2="318.4" y2="290" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="318.4" y1="158.08" x2="130" y2="158.08" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="130" y1="290" x2="318.4" y2="290" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<line x1="130" y1="290" x2="130" y2="158.08" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<path d="M170,290 A40,40 0 0 0 162.77,267.06" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="182" y="280" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="326.4" y="152.08" text-anchor="start" font-size="17" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<text x="224.2" y="312" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">Aₓ = A cos θ</text>
+<text x="122" y="224.04" text-anchor="end" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">A<tspan baseline-shift="sub" font-size="72%">y</tspan> = A sin θ</text>
+<path d="M420,310 L730,310 L730,131.02 Z" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M566.25,225.56 L614.75,197.56 L592.75,159.46 L544.25,187.46 Z" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="579.5" y1="192.51" x2="579.5" y2="302.51" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="587.5" y="306.51" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="579.5" y1="192.51" x2="531.87" y2="220.01" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<line x1="579.5" y1="192.51" x2="627.13" y2="275.01" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<text x="461.87" y="212.01" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg sin θ</text>
+<text x="661.13" y="273.01" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg cos θ</text>
+<path d="M466,310 A46,46 0 0 0 459.84,287" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="480" y="302" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="752" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

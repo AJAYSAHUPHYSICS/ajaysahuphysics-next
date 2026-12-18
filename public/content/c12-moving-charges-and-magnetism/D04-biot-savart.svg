@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="345" viewBox="0 0 640 345" role="img" aria-labelledby="t d">
+<title id="t">Geometry of the Biot–Savart law</title>
+<desc id="d">A long wire carries current I upwards. A short element dl of the wire is at the origin of a vector r drawn to a point P on the right. The angle between dl and r is θ. The field dB at P due to the element points into the page, perpendicular to both dl and r.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="345" fill="#ffffff"/>
+<line x1="160" y1="30" x2="160" y2="300" stroke="#b8860b" stroke-width="2.2"/>
+<line x1="160" y1="280" x2="160" y2="250" stroke="#0b1f3a" stroke-width="2.2" marker-end="url(#ahn)"/>
+<text x="150" y="270" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<line x1="160" y1="225" x2="160" y2="190" stroke="#a61b1b" stroke-width="4" marker-end="url(#ahr)"/>
+<text x="150" y="205" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">dl</text>
+<line x1="160" y1="210" x2="430" y2="110" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#ahb)"/>
+<text x="295" y="182" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
+<path d="M197.51,196.11 A40,40 0 0 0 160,170" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="182" y="166" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<circle cx="430" cy="110" r="11" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="423.4" y1="103.4" x2="436.6" y2="116.6" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="423.4" y1="116.6" x2="436.6" y2="103.4" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="448" y="115" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">dB (into the page)</text>
+<text x="426" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">P</text>
+<text x="470" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">dB = (μ₀/4π) I dl sin θ/r²</text>
+<text x="470" y="226" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">dB ∝ dl × r̂</text>
+<text x="320" y="312" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">the element's field is perpendicular to both dl and r</text>
+<text x="632" y="339" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="360" viewBox="0 0 620 360" role="img" aria-labelledby="t d">
+<title id="t">Body rolling down an incline</title>
+<desc id="d">A round body of radius R rolls without slipping down an incline of angle θ. Forces: weight Mg acting down from the centre, normal force N perpendicular to the incline at the contact point, and static friction f acting up the incline at the contact point. The acceleration a of the centre is down the incline and the angular acceleration α is clockwise.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="620" height="360" fill="#ffffff"/>
+<path d="M560,300 L106.85,88.69 L106.85,300 Z" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="330.21" cy="142.09" r="46" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="330.21" cy="142.09" r="4" fill="#0b1f3a"/>
+<line x1="330.21" y1="142.09" x2="330.21" y2="242.09" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="338.21" y="238.09" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Mg</text>
+<line x1="310.77" y1="183.78" x2="365.71" y2="65.96" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="375.09" y="58.71" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">N</text>
+<line x1="310.77" y1="183.78" x2="247.32" y2="154.2" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<text x="241.89" y="173.66" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">f</text>
+<line x1="360.21" y1="72.09" x2="414.58" y2="97.45" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="422.58" y="97.45" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">a</text>
+<path d="M496.56,270.42 A70,70 0 0 0 490,300" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="474" y="290" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="310" y="336" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a = g sin θ/(1 + k²/R²);  f = Mg sin θ · k²/(k² + R²)</text>
+<text x="612" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

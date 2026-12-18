@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="400" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">Compound microscope</title>
+<desc id="d">Two converging lenses on an axis: a short-focus objective on the left and an eyepiece on the right. A small object just beyond the objective's focus gives a real, inverted, enlarged intermediate image just inside the eyepiece's focus. Rays leaving the eyepiece diverge; traced back (dashed), they come from a large, virtual, inverted final image far to the left.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="400" fill="#ffffff"/>
+<line x1="40" y1="180" x2="640" y2="180" stroke="#5b6675" stroke-width="1"/>
+<path d="M180,130 Q196,180 180,230 Q164,180 180,130 Z" fill="rgba(31,95,168,0.12)" stroke="#1f5fa8" stroke-width="1.8"/>
+<path d="M360,105 Q376,180 360,255 Q344,180 360,105 Z" fill="rgba(31,95,168,0.12)" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="150" cy="180" r="3.5" fill="#0b1f3a"/>
+<text x="150" y="198" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">o</tspan></text>
+<circle cx="210" cy="180" r="3.5" fill="#0b1f3a"/>
+<text x="210" y="170" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">o</tspan></text>
+<circle cx="280" cy="180" r="3.5" fill="#0b1f3a"/>
+<text x="280" y="170" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">e</tspan></text>
+<circle cx="440" cy="180" r="3.5" fill="#0b1f3a"/>
+<line x1="140" y1="180" x2="140" y2="168" stroke="#2e7d32" stroke-width="3" marker-end="url(#ahk)"/>
+<text x="140" y="160" text-anchor="middle" font-size="11" font-weight="normal" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">object</text>
+<line x1="140" y1="168" x2="180" y2="168" stroke="#a61b1b" stroke-width="1.6"/>
+<line x1="180" y1="168" x2="300" y2="216" stroke="#a61b1b" stroke-width="1.6"/>
+<line x1="300" y1="216" x2="360" y2="240" stroke="#a61b1b" stroke-width="1.6"/>
+<line x1="360" y1="240" x2="480" y2="198" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<line x1="300" y1="216" x2="360" y2="216" stroke="#1f5fa8" stroke-width="1.6"/>
+<line x1="360" y1="216" x2="480" y2="162" stroke="#1f5fa8" stroke-width="1.6" marker-end="url(#ahb)"/>
+<line x1="300" y1="216" x2="360" y2="180" stroke="#b8860b" stroke-width="1.6"/>
+<line x1="360" y1="180" x2="480" y2="108" stroke="#b8860b" stroke-width="1.6" marker-end="url(#ahg)"/>
+<line x1="360" y1="216" x2="120" y2="324" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="360" y1="180" x2="120" y2="324" stroke="#b8860b" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="360" y1="240" x2="120" y2="324" stroke="#a61b1b" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="300" y1="180" x2="300" y2="216" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="262" y="250" text-anchor="middle" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">intermediate image</text>
+<line x1="120" y1="180" x2="120" y2="324" stroke="#5b6675" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#ahy)"/>
+<text x="112" y="340" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">final image (virtual)</text>
+<text x="180" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">objective</text>
+<text x="360" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">eyepiece</text>
+<text x="520" y="150" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">to eye</text>
+<text x="340" y="380" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m = m<tspan baseline-shift="sub" font-size="72%">o</tspan> × m<tspan baseline-shift="sub" font-size="72%">e</tspan> ≈ (L/f<tspan baseline-shift="sub" font-size="72%">o</tspan>)(D/f<tspan baseline-shift="sub" font-size="72%">e</tspan>); final image inverted</text>
+<text x="672" y="394" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

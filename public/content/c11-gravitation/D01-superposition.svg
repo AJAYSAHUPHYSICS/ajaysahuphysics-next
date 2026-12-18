@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="t d">
+<title id="t">Superposition of gravitational forces</title>
+<desc id="d">Three equal masses m at the corners of an equilateral triangle of side a. On the top mass, two forces of magnitude Gm²/a² point toward the two lower masses, 60° apart. Their resultant √3 Gm²/a² points straight down toward the centre of the triangle.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="600" height="340" fill="#ffffff"/>
+<path d="M300,70 L180,278 L420,278 Z" fill="none" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="300" cy="70" r="14" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="180" cy="278" r="14" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="420" cy="278" r="14" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<text x="300" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m</text>
+<text x="180" y="283" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m</text>
+<text x="420" y="283" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">m</text>
+<line x1="300" y1="84" x2="250.03" y2="156.62" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<line x1="300" y1="84" x2="349.97" y2="156.62" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<text x="242.03" y="156.62" text-anchor="end" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">Gm²/a²</text>
+<text x="357.97" y="156.62" text-anchor="start" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">Gm²/a²</text>
+<line x1="300" y1="84" x2="300" y2="257" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="310" y="230" text-anchor="start" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">√3 Gm²/a²</text>
+<text x="212" y="196" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a</text>
+<text x="300" y="300" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a</text>
+<text x="592" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

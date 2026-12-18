@@ -9,7 +9,7 @@ import { hubRobots } from "@/lib/indexing";
 export const metadata: Metadata = {
   title: "Class 11 Physics",
   description:
-    "Class 11 Physics chapters (mechanics, thermodynamics, oscillations, and waves). Notes, formula sheets, practice questions and PYQs are being rebuilt chapter by chapter.",
+    "Class 11 Physics chapters (mechanics, thermodynamics, oscillations, and waves). Beta notes, short notes and practice questions for every chapter; formula sheets and PYQs are still being rebuilt.",
   alternates: { canonical: "/class-11" },
   robots: hubRobots("class-11"),
 };
@@ -26,7 +26,7 @@ export default function Class11Page() {
       <PageHero
         eyebrow="Class 11 Physics"
         title="The foundation chapters that decide how easy Class 12 feels."
-        description="Mechanics, thermodynamics, oscillations, and waves. We're rebuilding notes, formula sheets, practice questions and PYQs for each chapter; they appear as they're reviewed."
+        description="Mechanics, thermodynamics, oscillations, and waves. Notes, short notes and practice questions for each chapter are available as a beta edition (AI-reviewed; human academic review pending). Formula sheets and PYQs are still being rebuilt."
       />
 
       <section className="bg-ivory">

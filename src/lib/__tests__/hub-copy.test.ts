@@ -21,16 +21,17 @@ const METADATA: Record<(typeof HUB_PAGES)[number], Metadata> = {
 const PICKERS = ["ClassExamPicker", "JeeMainAdvancedPicker", "PyqExamPicker", "ExamTabs", "NeetResourceTabs", "SingleExamResourceTabs", "ChapterGrid"];
 
 describe("hub marketing copy", () => {
-  it.each(HUB_PAGES)("/%s: meta description states the rebuild and makes no availability claim", (hub) => {
+  it.each(HUB_PAGES)("/%s: meta description states the rebuild or labels the beta, and makes no availability claim", (hub) => {
     const d = String(METADATA[hub].description ?? "");
-    expect(d).toMatch(/being (rebuilt|written)/);
+    // Beta hubs (notes, DPP) must say the material is beta and that human review is pending.
+    expect(d).toMatch(/being (rebuilt|written)|beta edition[^.]*human academic review pending/);
     expect(availabilityClaims(d)).toEqual([]);
   });
 
   it.each(HUB_PAGES)("/%s: page source makes no availability claim and keeps its title", (hub) => {
     const src = readFileSync(path.join(SRC, "app", hub, "page.tsx"), "utf8");
     expect(availabilityClaims(src)).toEqual([]);
-    expect(src).toMatch(/rebuil|being written/);
+    expect(src).toMatch(/rebuil|being written|beta edition/);
     expect(METADATA[hub].title).toBeTruthy();
   });
 
