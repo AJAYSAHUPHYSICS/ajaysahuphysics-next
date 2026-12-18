@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { estimateReadingMinutes } from "@/lib/reading-time";
 import ReadingTimeBadge from "./ReadingTimeBadge";
+import { NotePaper, SolvedExample, DerivationSteps, AnswerLine, MathText } from "./notes";
 
 export type WorkedExample = {
   title: string;
@@ -29,57 +30,47 @@ export default function JeeNotesDisplay({ notes }: { notes: ChapterJeeNotes }) {
   );
 
   return (
-    <div>
+    <NotePaper>
       <div className="mb-4">
         <ReadingTimeBadge minutes={minutes} />
       </div>
-      <p className="text-sm text-slate mb-6">{notes.intro}</p>
-      <div className="space-y-5">
+      <p className="mb-7">{notes.intro}</p>
+      <div className="space-y-6">
         {notes.examples.map((ex, idx) => {
           const isRevealed = !!revealed[idx];
+          const solutionId = `jee-solution-${idx}`;
           return (
-            <div
-              key={ex.title}
-              className="rounded-lg border border-navy/10 bg-white p-5 sm:p-6"
-            >
-              <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-deep bg-gold/10 rounded-full px-2.5 py-0.5 mb-2.5">
-                {ex.title}
-              </span>
-              <p className="text-navy font-medium leading-relaxed">
-                {ex.problem}
-              </p>
-
-              {isRevealed ? (
-                <div className="mt-3.5 space-y-2">
-                  <ol className="space-y-1.5 list-decimal list-inside">
-                    {ex.solutionSteps.map((step, i) => (
-                      <li key={i} className="text-sm text-slate leading-relaxed">
-                        {step}
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="text-sm leading-relaxed bg-ivory rounded-md p-3 border border-gold/20">
-                    <span className="font-semibold text-gold-deep">
-                      Answer:{" "}
-                    </span>
-                    <span className="text-navy font-semibold">{ex.answer}</span>
-                  </p>
-                </div>
-              ) : (
-                <div className="mt-3">
-                  <button
-                    type="button"
-                    onClick={() => setRevealed((r) => ({ ...r, [idx]: true }))}
-                    className="text-xs font-semibold text-gold-deep hover:text-navy transition-colors focus-visible:outline-2 focus-visible:outline-gold rounded px-1 py-2 -mx-1"
-                  >
-                    Show solution
-                  </button>
-                </div>
-              )}
-            </div>
+            <SolvedExample key={ex.title} label={ex.title} problem={
+                <p>
+                  <MathText text={ex.problem} />
+                </p>
+              }>
+              <div className="mt-3 note-no-print">
+                <button
+                  type="button"
+                  aria-expanded={isRevealed}
+                  aria-controls={solutionId}
+                  onClick={() => setRevealed((r) => ({ ...r, [idx]: !r[idx] }))}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-gold/60 bg-white px-3 py-2 text-sm font-semibold text-gold-ink hover:border-navy hover:text-navy transition-colors focus-visible:outline-2 focus-visible:outline-gold"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true" className={isRevealed ? "rotate-90 transition-transform" : "transition-transform"}>
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                  {isRevealed ? "Hide solution" : "Show solution"}
+                </button>
+              </div>
+              <div id={solutionId} hidden={!isRevealed} className="mt-3">
+                {isRevealed ? (
+                  <>
+                    <DerivationSteps title="Solution" steps={ex.solutionSteps} />
+                    <AnswerLine>{ex.answer}</AnswerLine>
+                  </>
+                ) : null}
+              </div>
+            </SolvedExample>
           );
         })}
       </div>
-    </div>
+    </NotePaper>
   );
 }

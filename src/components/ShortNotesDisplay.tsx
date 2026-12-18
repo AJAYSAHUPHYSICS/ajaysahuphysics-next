@@ -3,7 +3,14 @@ import { slugify } from "@/lib/slugify";
 import { estimateReadingMinutes } from "@/lib/reading-time";
 import ReadingTimeBadge from "./ReadingTimeBadge";
 import TableOfContents from "./TableOfContents";
+import { NotePaper, KeyPoints } from "./notes";
 
+/**
+ * Short notes as a page of revision cards in the classroom-notebook
+ * style. Server component. Each group → a dashed-gold revision card with
+ * a handwritten heading; points → gold-pen bullets (body font, so the
+ * Unicode formulas inside points stay readable and selectable).
+ */
 export default function ShortNotesDisplay({
   notes,
 }: {
@@ -18,37 +25,37 @@ export default function ShortNotesDisplay({
   }));
 
   return (
-    <div className="rounded-lg border border-navy/10 bg-white p-7 sm:p-9">
+    <NotePaper>
       <div className="mb-4">
         <ReadingTimeBadge minutes={minutes} />
       </div>
 
-      <p className="text-sm text-slate mb-5">
+      <p className="text-[0.95rem] mb-6">
         Condensed revision points for {notes.chapterName} — for quick
         recall before exams, not a substitute for the full notes.
       </p>
 
       <TableOfContents items={tocItems} />
 
-      <div className="space-y-6">
-        {notes.groups.map((group) => (
-          <div key={group.heading} id={slugify(group.heading)} className="scroll-mt-24">
-            <h3 className="font-display text-base text-navy mb-2.5 pb-1.5 border-b border-gold/30">
-              {group.heading}
-            </h3>
-            <ul className="space-y-1.5">
-              {group.points.map((p) => (
-                <li key={p} className="flex items-start gap-2.5 text-[14px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />
-                  <span className="text-slate leading-snug font-mono text-[13.5px]">
-                    {p}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <div className="grid gap-5 lg:grid-cols-2">
+        {notes.groups.map((group) => {
+          const id = slugify(group.heading);
+          return (
+            <section
+              key={group.heading}
+              id={id}
+              aria-labelledby={`${id}-h`}
+              data-kind="revision"
+              className="note-callout scroll-mt-24 px-4 py-4 sm:px-5"
+            >
+              <h3 id={`${id}-h`} className="note-heading-rule font-hand text-[1.8rem] leading-[1.2] text-navy mb-2">
+                {group.heading}
+              </h3>
+              <KeyPoints points={group.points} dense />
+            </section>
+          );
+        })}
       </div>
-    </div>
+    </NotePaper>
   );
 }
