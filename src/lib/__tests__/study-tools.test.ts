@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Bookmark } from "@/lib/bookmarks";
 import type { Mistake } from "@/lib/mistakes";
-import { activityDays, activitySummary, filterBookmarks, filterMistakes, localDayKey, mistakeSummary, questionKey, repeatedQuestions, revisionOverview } from "@/lib/study-tools";
+import { activityDays, activitySummary, filterBookmarks, filterMistakes, localDayKey, mistakeSummary, BETA_DPP_LIVE_AT, isRetiredQuestionRef, mistakeQuestionLabel, questionKey, repeatedQuestions, revisionOverview } from "@/lib/study-tools";
 
 const day = 86_400_000;
 const NOW = new Date(2026, 10, 20, 15, 0, 0).getTime(); // local time
@@ -48,7 +48,8 @@ describe("mistakes", () => {
   });
   it("counts a question as repeated only when the SAME question (class, chapter, resource, number) went wrong again", () => {
     // "#4" in Kinematics DPP twice = repeated; "#4" in Atoms PYQ is a different question; no-question mistakes never count.
-    expect([...repeatedQuestions(list)]).toEqual([["11/kinematics/dpp#4", 2]]);
+    // (These fixtures predate the beta DPPs, so the DPP key is in the retired namespace.)
+    expect([...repeatedQuestions(list)]).toEqual([["11/kinematics/dpp@retired#4", 2]]);
     expect(questionKey(mk({ questionId: undefined }))).toBeNull();
   });
   it("summarises without inventing anything", () => {
@@ -128,5 +129,52 @@ describe("mistake store: categories, explanations and reopening (existing format
     expect(JSON.parse(store.get("atlas:mistakes")!)[0].resolvedAt).toBeNull();
     mod.updateMistake("nope", { note: "x" });
     expect(JSON.parse(store.get("atlas:mistakes")!)).toHaveLength(1);
+  });
+});
+
+describe("DPP mistakes saved against the retired (pre-beta) question set", () => {
+  const before = BETA_DPP_LIVE_AT - day;
+  const after = BETA_DPP_LIVE_AT + day;
+  it("are recognised by when they were saved, and only for DPP questions", () => {
+    expect(isRetiredQuestionRef(mk({ questionId: "3", createdAt: before }))).toBe(true);
+    expect(isRetiredQuestionRef(mk({ questionId: "3", createdAt: after }))).toBe(false);
+    expect(isRetiredQuestionRef(mk({ questionId: "3", createdAt: BETA_DPP_LIVE_AT }))).toBe(false);
+    // No question id: nothing to misattribute.
+    expect(isRetiredQuestionRef(mk({ questionId: undefined, createdAt: before }))).toBe(false);
+    // PYQ ids are original positions that never shift.
+    expect(isRetiredQuestionRef(mk({ resourceType: "pyq", questionId: "3", createdAt: before }))).toBe(false);
+  });
+  it("a record with no usable timestamp is never assumed to be a beta question", () => {
+    expect(isRetiredQuestionRef(mk({ questionId: "3", createdAt: undefined as unknown as number }))).toBe(true);
+    expect(isRetiredQuestionRef(mk({ questionId: "3", createdAt: Number.NaN }))).toBe(true);
+  });
+  it("never merge with the beta question of the same number", () => {
+    const list = [mk({ id: "old", questionId: "3", createdAt: before }), mk({ id: "new", questionId: "3", createdAt: after })];
+    expect(questionKey(list[0])).not.toBe(questionKey(list[1]));
+    expect(repeatedQuestions(list).size).toBe(0);
+    expect(repeatedQuestions([...list, mk({ id: "new2", questionId: "3", createdAt: after + day })])).toEqual(new Map([["11/kinematics/dpp#3", 2]]));
+  });
+  it("are kept: nothing is dropped, rewritten or remapped", () => {
+    const list = [mk({ id: "old", questionId: "3", createdAt: before })];
+    const copy = JSON.stringify(list);
+    expect(filterMistakes(list).map((m) => m.id)).toEqual(["old"]);
+    expect(mistakeSummary(list).total).toBe(1);
+    expect(JSON.stringify(list)).toBe(copy);
+    expect(list[0].questionId).toBe("3");
+  });
+});
+
+describe("mistake question labels", () => {
+  const after = BETA_DPP_LIVE_AT + day;
+  it("DPP numbers are shown as saved (already 1-based); PYQ positions are 0-based and get +1", () => {
+    expect(mistakeQuestionLabel(mk({ questionId: "1", createdAt: after }))).toBe("question 1");
+    expect(mistakeQuestionLabel(mk({ questionId: "12", createdAt: after }))).toBe("question 12");
+    expect(mistakeQuestionLabel(mk({ resourceType: "pyq", questionId: "0", createdAt: after }))).toBe("question 1");
+    expect(mistakeQuestionLabel(mk({ resourceType: "pyq", questionId: "16" }))).toBe("question 17");
+  });
+  it("marks retired DPP questions and leaves non-numeric ids and missing ids alone", () => {
+    expect(mistakeQuestionLabel(mk({ questionId: "3", createdAt: BETA_DPP_LIVE_AT - day }))).toBe("earlier question 3");
+    expect(mistakeQuestionLabel(mk({ resourceType: "pyq", questionId: "pyq-x", createdAt: after }))).toBe("question pyq-x");
+    expect(mistakeQuestionLabel(mk({ questionId: undefined }))).toBeNull();
   });
 });

@@ -40,16 +40,19 @@ export default function ResourceNav({ items }: { items: ResourceNavItem[] }) {
       {items.map((item) => {
         if (!item.href) {
           return (
+            // Not a link and not focusable, so it can't be clicked or tabbed
+            // to. It used to share the enabled links' colour, so it looked
+            // clickable: now it's muted, dashed-outlined and says "Coming
+            // soon" in visible text (read by screen readers too).
             <span
               key={item.key}
               aria-disabled="true"
-              title="Coming soon"
-              className="shrink-0 px-4 py-2.5 rounded-md text-sm font-semibold whitespace-nowrap text-navy/70 cursor-not-allowed"
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-dashed border-navy/20 text-sm font-semibold whitespace-nowrap text-navy/45 cursor-not-allowed select-none"
             >
               {item.label}
-              {/* "Coming soon" was only in the title tooltip, which screen
-                  readers announce unreliably and touch users never see. */}
-              <span className="sr-only"> (coming soon)</span>
+              <span className="rounded-full bg-navy/5 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-slate">
+                <span className="sr-only">(</span>Coming soon<span className="sr-only">)</span>
+              </span>
             </span>
           );
         }

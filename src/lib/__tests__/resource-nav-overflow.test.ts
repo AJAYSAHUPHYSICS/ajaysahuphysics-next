@@ -19,7 +19,15 @@ describe("chapter resource bar never widens the page", () => {
     expect(navClass.split(/\s+/)).toContain("relative");
   });
 
-  it("still announces unavailable resources to screen readers", () => {
-    expect(src).toContain('<span className="sr-only"> (coming soon)</span>');
+  it("unavailable resources look disabled and say so in visible text", () => {
+    const disabled = /if \(!item\.href\) \{([\s\S]*?)\n        \}/.exec(src)?.[1] ?? "";
+    expect(disabled).toContain('aria-disabled="true"');
+    // Visible to everyone (not only a tooltip or sr-only text)...
+    expect(disabled).toMatch(/>Coming soon</);
+    // ...muted and outlined, not the enabled links' colour...
+    expect(disabled).toContain("border-dashed");
+    expect(disabled).not.toContain("text-navy/70");
+    // ...and not a link or a tab stop.
+    expect(disabled).not.toMatch(/<Link|href=|tabIndex|onClick/);
   });
 });

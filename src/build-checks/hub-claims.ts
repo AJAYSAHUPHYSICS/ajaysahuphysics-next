@@ -32,9 +32,9 @@ export const AVAILABILITY_CLAIMS: readonly RegExp[] = [
   /alongside the notes, practice questions, and pyqs/i,
 ];
 
-/** The approved site-wide social-preview description (owner-approved 2026-11-19). */
+/** The approved site-wide social-preview description (owner-approved 2026-11-19, reworded with owner approval 2026-12-21). */
 export const APPROVED_SITE_OG_DESCRIPTION =
-  "Physics learning resources for Class 11, Class 12, JEE and NEET — being rebuilt with independently authored content and openly licensed sources.";
+  "Explore structured Physics notes, formulas and practice material for JEE and NEET preparation.";
 
 export function availabilityClaims(text: string): string[] {
   return AVAILABILITY_CLAIMS.filter((re) => re.test(text)).map((re) => re.source);

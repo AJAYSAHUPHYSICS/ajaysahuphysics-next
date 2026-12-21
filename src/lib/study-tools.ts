@@ -46,8 +46,44 @@ export function filterMistakes(list: readonly Mistake[], f: MistakeFilter = {}):
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 
-/** Identity of the question a mistake belongs to; null when it wasn't logged against a specific question. */
-export const questionKey = (m: Pick<Mistake, "cls" | "slug" | "resourceType" | "questionId">) => (m.questionId ? `${m.cls}/${m.slug}/${m.resourceType}#${m.questionId}` : null);
+/**
+ * When the beta practice questions went live (deploy run 50730358375 started
+ * 2026-12-21T04:45:53Z). A DPP mistake saves the question's number, and the
+ * beta DPPs number their questions from 1 exactly like the earlier, retired
+ * ones did, so "question 3" saved before this moment is the OLD question 3, a
+ * different question. The earlier DPPs were withdrawn on 2026-11-19 and nothing
+ * showed DPP questions in between, so createdAt is an unambiguous marker.
+ *
+ * No retired question is mapped to a beta one: the beta set was written
+ * independently (and checked not to reuse the earlier text), so no
+ * equivalence can be verified. Retired records are kept exactly as stored,
+ * only labelled and counted separately. PYQ mistakes are unaffected: they
+ * save the question's original position, which never shifts.
+ */
+export const BETA_DPP_LIVE_AT = Date.parse("2026-12-21T04:45:53Z");
+
+/** True for a DPP mistake that points at a question from the retired (pre-beta) question set.
+ * A record without a valid createdAt can't be shown to be a beta question, so it's treated as retired. */
+export const isRetiredQuestionRef = (m: Pick<Mistake, "resourceType" | "questionId" | "createdAt">) =>
+  m.resourceType === "dpp" && !!m.questionId && !(Number.isFinite(m.createdAt) && m.createdAt >= BETA_DPP_LIVE_AT);
+
+/** Identity of the question a mistake belongs to; null when it wasn't logged against a specific question.
+ * Retired-set questions get their own namespace so they never merge with a beta question of the same number. */
+export const questionKey = (m: Pick<Mistake, "cls" | "slug" | "resourceType" | "questionId" | "createdAt">) =>
+  m.questionId ? `${m.cls}/${m.slug}/${m.resourceType}${isRetiredQuestionRef(m) ? "@retired" : ""}#${m.questionId}` : null;
+
+/**
+ * How a mistake's question is shown ("question 3", "earlier question 3"), or
+ * null if it wasn't logged against a question. DPPs save the question's own
+ * 1-based number (Q3 → "3"); PYQs save a 0-based position ("2" → question 3).
+ * Only PYQ positions get +1: adding it to DPP numbers showed every DPP mistake
+ * one question too high.
+ */
+export function mistakeQuestionLabel(m: Pick<Mistake, "resourceType" | "questionId" | "createdAt">): string | null {
+  if (!m.questionId) return null;
+  const n = /^[0-9]+$/.test(m.questionId) ? Number(m.questionId) + (m.resourceType === "pyq" ? 1 : 0) : m.questionId;
+  return `${isRetiredQuestionRef(m) ? "earlier " : ""}question ${n}`;
+}
 
 /** Questions the student got wrong more than once: key → number of mistakes. */
 export function repeatedQuestions(list: readonly Mistake[]): Map<string, number> {

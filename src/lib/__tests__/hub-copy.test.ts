@@ -47,7 +47,9 @@ describe("hub marketing copy", () => {
     expect(home).toMatch(/being rebuilt/);
     const { metadata: root } = await import("@/app/layout");
     expect(availabilityClaims(String(root.description))).toEqual([]);
-    expect(String(root.description)).toMatch(/being rebuilt/);
+    // Reworded with owner approval on 2026-12-21 (notes and practice are live
+    // as a beta). It must still not imply formula sheets or PYQs are available.
+    expect(String(root.description)).not.toMatch(/being rebuilt|formula sheets?|previous year|pyq/i);
     // Importing the root layout pulls in every component (~1 s alone); under a
     // parallel full run it could exceed the 5 s default, so it gets 30 s.
   }, 30_000);
@@ -74,9 +76,10 @@ describe("hub marketing copy", () => {
     expect(availabilityClaims(readFileSync(path.join(SRC, "app", "videos", "page.tsx"), "utf8"))).toEqual([]);
   });
 
-  it("disabled chapter-nav items announce 'coming soon' to screen readers, not only in a tooltip", () => {
+  it("disabled chapter-nav items say 'Coming soon' in visible text, not only in a tooltip", () => {
     const nav = readFileSync(path.join(SRC, "components", "ResourceNav.tsx"), "utf8");
-    expect(nav).toMatch(/<span className="sr-only"> \(coming soon\)<\/span>/);
+    expect(nav).toMatch(/>Coming soon</);
+    expect(nav).not.toMatch(/title="Coming soon"/);
   });
 
   it("the claim detector catches the old wording", () => {

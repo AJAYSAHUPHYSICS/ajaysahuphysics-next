@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Ajay Sahu Physics",
   },
   description:
-    "Physics for Class 11, Class 12, JEE and NEET by Ajay Sahu. Chapter-wise notes, formula sheets, practice questions and previous year questions are being rebuilt.",
+    "Physics by Ajay Sahu for Class 11, Class 12, JEE and NEET. Explore structured Physics notes, formulas and practice material for JEE and NEET preparation.",
   metadataBase: new URL(siteConfig.url),
   // No openGraph.url here: a page that doesn't set its own openGraph inherits
   // this whole object, so a site-wide url made every page's og:url point at
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ajay Sahu Physics | Build clarity. Master Physics.",
     description:
-      "Physics learning resources for Class 11, Class 12, JEE and NEET — being rebuilt with independently authored content and openly licensed sources.",
+      "Explore structured Physics notes, formulas and practice material for JEE and NEET preparation.",
     siteName: "Ajay Sahu Physics",
     locale: "en_IN",
     type: "website",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ajay Sahu Physics | Build clarity. Master Physics.",
-    // Same wording as the owner-approved og:description.
+    // Same wording as the owner-approved og:description (2026-12-21).
     description:
-      "Physics learning resources for Class 11, Class 12, JEE and NEET — being rebuilt with independently authored content and openly licensed sources.",
+      "Explore structured Physics notes, formulas and practice material for JEE and NEET preparation.",
     images: ["/og-image.png"],
   },
 };
