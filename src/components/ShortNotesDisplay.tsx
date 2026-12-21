@@ -7,9 +7,9 @@ import { NotePaper, KeyPoints } from "./notes";
 
 /**
  * Short notes as a page of revision cards in the classroom-notebook
- * style. Server component. Each group → a dashed-gold revision card with
- * a handwritten heading; points → gold-pen bullets (body font, so the
- * Unicode formulas inside points stay readable and selectable).
+ * style. Server component. Each group → a dashed red-pen box with a red
+ * handwritten heading; points → ink-dot bullets in the blue-ink body font
+ * (Unicode formulas inside points stay real, selectable text).
  */
 export default function ShortNotesDisplay({
   notes,
@@ -30,7 +30,7 @@ export default function ShortNotesDisplay({
         <ReadingTimeBadge minutes={minutes} />
       </div>
 
-      <p className="text-[0.95rem] mb-6">
+      <p className="mb-6">
         Condensed revision points for {notes.chapterName} — for quick
         recall before exams, not a substitute for the full notes.
       </p>
@@ -45,10 +45,9 @@ export default function ShortNotesDisplay({
               key={group.heading}
               id={id}
               aria-labelledby={`${id}-h`}
-              data-kind="revision"
-              className="note-callout scroll-mt-24 px-4 py-4 sm:px-5"
+              className="note-box scroll-mt-24 px-4 py-4 sm:px-5"
             >
-              <h3 id={`${id}-h`} className="note-heading-rule font-hand text-[1.8rem] leading-[1.2] text-navy mb-2">
+              <h3 id={`${id}-h`} className="note-heading-rule note-topic font-hand text-[1.9rem] leading-[1.2] mb-2">
                 {group.heading}
               </h3>
               <KeyPoints points={group.points} dense />

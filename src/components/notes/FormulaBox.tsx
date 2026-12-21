@@ -18,8 +18,8 @@ export default function FormulaBox({
 }) {
   if (formulas.length === 0) return null;
   return (
-    <div className="note-formula my-4 rounded-md border border-gold/45 overflow-hidden bg-[var(--formula-bg)]">
-      <p className="font-hand text-[1.6rem] leading-none text-gold-ink px-4 pt-3 sm:px-5" aria-hidden="true">
+    <div className="note-formula my-5 overflow-hidden">
+      <p className="note-sub text-[1rem] leading-none px-4 pt-3 sm:px-5" aria-hidden="true">
         {title}
       </p>
       <div
@@ -32,9 +32,9 @@ export default function FormulaBox({
           {formulas.map((f, i) => (
             <div
               key={`${i}-${f.expression}`}
-              className="py-2 border-t border-dashed border-gold/40 first:border-t-0 sm:grid sm:grid-cols-[12rem_auto] sm:items-baseline sm:gap-5"
+              className="py-2 border-t border-dashed border-[var(--formula-border)]/25 first:border-t-0 sm:grid sm:grid-cols-[12rem_auto] sm:items-baseline sm:gap-5"
             >
-              <dt className="text-[0.8rem] font-semibold uppercase tracking-wide text-gold-ink whitespace-normal">
+              <dt className="font-ink text-[0.95rem] font-bold leading-snug text-[var(--note-purple)] whitespace-normal">
                 {f.label}
               </dt>
               <dd className="note-math mt-0.5 sm:mt-0">

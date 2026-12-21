@@ -23,7 +23,7 @@ export function ChapterTitle({
       {eyebrow ? (
         <p className="text-xs font-semibold uppercase tracking-wider text-gold-ink mb-1">{eyebrow}</p>
       ) : null}
-      <H className="note-heading-rule font-hand text-[2.5rem] sm:text-[3rem] leading-[1.2] text-navy">
+      <H className="note-heading-rule note-topic font-hand text-[2.5rem] sm:text-[3rem] leading-[1.2]">
         {children}
       </H>
     </header>
@@ -31,18 +31,20 @@ export function ChapterTitle({
 }
 
 /**
- * Topic heading: handwritten, navy, with the gold underline. A leading
- * "1." style number in the heading text is kept as-is (content is not
- * rewritten). `id` makes it a TOC anchor target.
+ * Topic heading: red handwriting with a wavy red underline, as in the
+ * reference notes. `numbered` prefixes a CSS-counter "1." (visual only;
+ * the heading text itself is not rewritten). `id` makes it a TOC anchor.
  */
 export function TopicHeading({
   children,
   id,
   level = 3,
+  numbered = false,
 }: {
   children: ReactNode;
   id?: string;
   level?: HeadingLevel;
+  numbered?: boolean;
 }) {
   const H = `h${level}` as const;
   const size =
@@ -52,7 +54,7 @@ export function TopicHeading({
         ? "text-[2rem] sm:text-[2.3rem]"
         : "text-[1.75rem] sm:text-[1.95rem]";
   return (
-    <H id={id} className={`note-heading-rule font-hand ${size} leading-[1.2] text-navy mb-3 scroll-mt-24`}>
+    <H id={id} className={`note-heading-rule note-topic font-hand ${size} leading-[1.2] mb-3 scroll-mt-24${numbered ? " note-topic--numbered" : ""}`}>
       {children}
     </H>
   );
@@ -60,7 +62,7 @@ export function TopicHeading({
 
 /**
  * Part divider: a heading-only section (toLegacyNotes emits one per
- * package part). Rendered as a gold-ruled handwritten band.
+ * package part). Rendered as a large centred red title with a wavy underline.
  */
 export function PartDivider({
   children,
@@ -73,12 +75,10 @@ export function PartDivider({
 }) {
   const H = `h${level}` as const;
   return (
-    <div className="flex items-center gap-3 pt-2" id={id}>
-      <span aria-hidden="true" className="h-px flex-1 bg-gold/60" />
-      <H className="font-hand text-[2.1rem] sm:text-[2.4rem] leading-tight text-gold-ink text-center scroll-mt-24">
-        {children}
+    <div className="pt-2 text-center scroll-mt-24" id={id}>
+      <H className="note-topic font-hand text-[2.4rem] sm:text-[2.9rem] leading-tight">
+        <span className="note-underline">{children}</span>
       </H>
-      <span aria-hidden="true" className="h-px flex-1 bg-gold/60" />
     </div>
   );
 }
@@ -88,7 +88,7 @@ export function MarginNote({ children }: { children: ReactNode }) {
   return (
     <aside
       aria-label="Margin note"
-      className="font-hand text-[1.55rem] leading-snug text-gold-ink -rotate-1 my-2 sm:text-right sm:pr-2"
+      className="font-hand text-[1.55rem] leading-snug text-[var(--note-red)] -rotate-1 my-2 sm:text-right sm:pr-2"
     >
       {children}
     </aside>
