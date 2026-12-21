@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import MathText from "./MathText";
 import Callout from "./Callout";
 
-/** Gold-pen bullet list for a section's key points. */
+/** Ink-dot bullet list for a section's key points. */
 export function KeyPoints({ points, dense = false }: { points: string[]; dense?: boolean }) {
   if (points.length === 0) return null;
   return (
@@ -33,13 +33,13 @@ export function DerivationSteps({
 }) {
   return (
     <div className="my-4">
-      {title ? <p className="font-hand text-[1.6rem] leading-none text-gold-ink mb-2">{title}</p> : null}
+      {title ? <p className="note-sub mb-2">{title}</p> : null}
       <ol className="space-y-2.5">
         {steps.map((s, i) => (
           <li key={i} className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className="font-hand text-[1.3rem] leading-none text-navy w-7 h-7 shrink-0 rounded-full border-[1.5px] border-gold flex items-center justify-center mt-0.5"
+              className="font-hand text-[1.3rem] leading-none text-[var(--note-red)] w-7 h-7 shrink-0 rounded-full border-[1.5px] border-[var(--note-red)] flex items-center justify-center mt-0.5"
             >
               {i + 1}
             </span>
@@ -49,8 +49,8 @@ export function DerivationSteps({
         ))}
       </ol>
       {result ? (
-        <div className="mt-3 note-formula-scroll rounded-md border border-gold/45 px-4 py-2" tabIndex={0} role="region" aria-label="Result">
-          <span className="font-hand text-[1.4rem] text-gold-ink mr-2" aria-hidden="true">∴</span>
+        <div className="mt-3 note-formula note-formula-scroll px-4 py-2" tabIndex={0} role="region" aria-label="Result">
+          <span className="font-hand text-[1.4rem] text-[var(--note-red)] mr-2" aria-hidden="true">∴</span>
           <span className="note-math">
             <MathText text={result} />
           </span>
@@ -63,8 +63,8 @@ export function DerivationSteps({
 /** Final answer line for a solved example. */
 export function AnswerLine({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-3 rounded-md border border-gold/50 bg-[var(--note-summary-bg)] px-4 py-2.5 text-navy font-semibold">
-      <span className="font-hand text-[1.55rem] text-gold-ink mr-2">Answer</span>
+    <p className="mt-3 note-answer">
+      <span className="mr-1.5">Ans:</span>
       <span className="min-w-0">{typeof children === "string" ? <MathText text={children} /> : children}</span>
     </p>
   );
@@ -91,13 +91,11 @@ export function SolvedExample({
     <article
       id={id}
       aria-label={label}
-      className="note-example relative rounded-lg border border-navy/12 bg-white/85 px-4 py-4 sm:px-6 sm:py-5 shadow-[0_1px_2px_rgba(11,31,69,0.05)]"
+      className="note-example note-question relative py-1"
     >
-      <p className="font-hand text-[1.65rem] leading-tight text-gold-ink mb-2.5">
-        <span className="note-underline">Solved example</span>
-      </p>
-      <h3 className="text-[0.95rem] font-semibold text-navy mb-2 leading-snug">{label}</h3>
-      <div className="text-navy leading-relaxed">{problem}</div>
+      <p className="font-hand note-qno text-[1.65rem] leading-tight mb-1">Solved example</p>
+      <h3 className="font-bold text-[var(--note-strong)] mb-1 leading-snug">{label}</h3>
+      <div className="text-[var(--note-strong)]">{problem}</div>
       {children}
     </article>
   );
@@ -123,7 +121,7 @@ export function PracticeQuestion({
         <ol className="grid gap-1.5 sm:grid-cols-2">
           {options.map((o, i) => (
             <li key={`${i}-${o}`} className="flex gap-2">
-              <span className="font-semibold text-gold-ink">({String.fromCharCode(65 + i)})</span>
+              <span className="font-bold text-[var(--note-strong)]">({String.fromCharCode(65 + i)})</span>
               <span className="min-w-0">{o}</span>
             </li>
           ))}
@@ -131,7 +129,7 @@ export function PracticeQuestion({
       ) : null}
       {hint ? (
         <p className="text-[0.95rem]">
-          <span className="font-hand text-[1.45rem] text-gold-ink mr-1.5">Hint:</span>
+          <span className="font-hand text-[1.45rem] note-sol mr-1.5">Hint:</span>
           {hint}
         </p>
       ) : null}
@@ -151,13 +149,13 @@ export function FigureFrame({
   number?: number | string;
 }) {
   return (
-    <figure className="my-5 rounded-lg border border-navy/12 bg-white p-3 sm:p-4">
+    <figure className="note-figure my-5">
       <div className="overflow-x-auto flex justify-center [&_img]:max-w-full [&_img]:h-auto [&_svg]:max-w-full [&_svg]:h-auto">
         {children}
       </div>
-      <figcaption className="mt-3 border-t border-dashed border-gold/50 pt-2 text-[0.95rem] text-note-text">
+      <figcaption className="mt-1 text-center text-[0.95rem] text-[var(--note-red)]">
         {number !== undefined ? (
-          <span className="font-hand text-[1.5rem] text-gold-ink mr-2">Fig. {number}</span>
+          <span className="font-hand text-[1.45rem] mr-2">Fig. {number}</span>
         ) : null}
         {caption}
       </figcaption>

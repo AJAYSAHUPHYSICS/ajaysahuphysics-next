@@ -38,7 +38,7 @@ export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
       </div>
 
       <div className="mb-7">
-        <p className="font-hand text-[1.6rem] leading-none text-gold-ink mb-1.5" aria-hidden="true">
+        <p className="note-sub mb-1" aria-hidden="true">
           Overview
         </p>
         <p>
@@ -62,7 +62,7 @@ export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
           const level = firstDivider !== -1 && i > firstDivider ? 4 : 3;
           return (
             <section key={section.heading} id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24">
-              <TopicHeading id={`${id}-h`} level={level}>
+              <TopicHeading id={`${id}-h`} level={level} numbered>
                 {section.heading}
               </TopicHeading>
               {section.body && (
