@@ -28,6 +28,6 @@
 <text x="273.33" y="89" text-anchor="start" font-size="12" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">i (lags by φ = 60°)</text>
 <text x="426.67" y="131" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">p = vi</text>
 <text x="240" y="165.83" text-anchor="middle" font-size="11" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">average</text>
-<text x="320" y="362" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">average power = V<tspan baseline-shift="sub" font-size="72%">rms</tspan>I<tspan baseline-shift="sub" font-size="72%">rms</tspan> cos φ; p &lt; 0 while energy returns to the source</text>
+<text x="320" y="362" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">average power = V<tspan baseline-shift="sub" font-size="72%">r</tspan>msI<tspan baseline-shift="sub" font-size="72%">r</tspan>ms cos φ; p &lt; 0 while energy returns to the source</text>
 <text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

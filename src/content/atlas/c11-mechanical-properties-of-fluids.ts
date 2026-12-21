@@ -429,7 +429,7 @@ export const c11MechanicalPropertiesOfFluids: ChapterPackage = {
     {
       "id": "surface-tension",
       "heading": "Surface tension and surface energy",
-      "body": "A molecule deep inside a liquid is pulled equally in all directions by its neighbours. A molecule at the surface has neighbours only on one side, so it is pulled inward; bringing molecules to the surface requires work. The surface therefore has extra energy and behaves like a stretched membrane.\n\nSurface energy. The extra energy per unit area of surface is the surface energy; to increase the area by ΔA, work W = SΔA is needed.\n\nSurface tension. Equivalently, the surface exerts a force per unit length along any line drawn on it, tangent to the surface and perpendicular to the line:\n\n  S = F/L  (unit N m⁻¹ = J m⁻²; dimensions M T⁻²).\n\nThe two definitions are the same quantity. A wire frame with a sliding wire of length l holding a soap film: the film has two surfaces, so the force on the wire is 2Sl, and moving it a distance d does work 2Sld = S × (increase in total area 2ld).\n\nTypical values: water ≈ 0.073 N m⁻¹ at 20 °C; mercury ≈ 0.47 N m⁻¹; soap solution ≈ 0.03 N m⁻¹. Surface tension decreases as temperature rises, and is lowered by detergents.\n\nConsequences. Small drops are spherical (least area for a given volume); some insects walk on water; a greased needle can float.\n\nMerging drops. When n small drops of radius r merge into one of radius R = n^{1/3}r, the total surface area decreases, releasing energy ΔE = 4πS(nr² − R²) — the drop warms slightly. Conversely, spraying a liquid into droplets needs energy.",
+      "body": "A molecule deep inside a liquid is pulled equally in all directions by its neighbours. A molecule at the surface has neighbours only on one side, so it is pulled inward; bringing molecules to the surface requires work. The surface therefore has extra energy and behaves like a stretched membrane.\n\nSurface energy. The extra energy per unit area of surface is the surface energy; to increase the area by ΔA, work W = SΔA is needed.\n\nSurface tension. Equivalently, the surface exerts a force per unit length along any line drawn on it, tangent to the surface and perpendicular to the line:\n\n  S = F/L  (unit N m⁻¹ = J m⁻²; dimensions M T⁻²).\n\nThe two definitions are the same quantity. A wire frame with a sliding wire of length l holding a soap film: the film has two surfaces, so the force on the wire is 2Sl, and moving it a distance d does work 2Sld = S × (increase in total area 2ld).\n\nTypical values: water ≈ 0.073 N m⁻¹ at 20 °C; mercury ≈ 0.47 N m⁻¹; soap solution ≈ 0.03 N m⁻¹. Surface tension decreases as temperature rises, and is lowered by detergents.\n\nConsequences. Small drops are spherical (least area for a given volume); some insects walk on water; a greased needle can float.\n\nMerging drops. When n small drops of radius r merge into one of radius R = n^(1/3)r, the total surface area decreases, releasing energy ΔE = 4πS(nr² − R²) — the drop warms slightly. Conversely, spraying a liquid into droplets needs energy.",
       "points": [
         "S = force per unit length = surface energy per unit area (N m⁻¹ = J m⁻²).",
         "Soap film has two surfaces: force 2Sl.",
@@ -772,7 +772,7 @@ export const c11MechanicalPropertiesOfFluids: ChapterPackage = {
     },
     {
       "id": "sn-018",
-      "text": "Merging n drops releases 4πS(nr² − R²), R = n^{1/3}r.",
+      "text": "Merging n drops releases 4πS(nr² − R²), R = n^(1/3)r.",
       "ref": "surface-tension",
       "provenance": {
         "origin": "original",
@@ -901,7 +901,7 @@ export const c11MechanicalPropertiesOfFluids: ChapterPackage = {
           "dimension": "[M L-3]"
         },
         {
-          "symbol": "V_{sub}",
+          "symbol": "V_sub",
           "name": "submerged volume",
           "unit": "m³",
           "dimension": "[L3]"
@@ -1707,7 +1707,7 @@ export const c11MechanicalPropertiesOfFluids: ChapterPackage = {
         "Principle: v_t ∝ r²; volume conserved. — Same density and fluid.",
         "(4/3)πR³ = 8 × (4/3)πr³ ⇒ R = 2r.",
         "v′ = v(R/r)² = 5 × 4 = 20 cm s⁻¹.",
-        "Alternative: General: v′ = n^{2/3}v.",
+        "Alternative: General: v′ = n^(2/3)v.",
         "Trap: Multiplying by 8 (mass) or by 2 (radius)."
       ],
       "answer": "20 cm s⁻¹",
@@ -1795,10 +1795,10 @@ export const c11MechanicalPropertiesOfFluids: ChapterPackage = {
         "Given: n = 1000; r = 10⁻³ m",
         "Required: ΔE",
         "Principle: ΔE = S × decrease in area. — The total surface shrinks when drops merge.",
-        "R = n^{1/3}r = 10 mm = 10⁻² m.",
+        "R = n^(1/3)r = 10 mm = 10⁻² m.",
         "Area before: 1000 × 4π × 10⁻⁶ = 4π × 10⁻³ m²; after: 4π × 10⁻⁴ m².",
         "ΔE = 0.073 × 4π × 9 × 10⁻⁴ ≈ 8.26 × 10⁻⁴ J.",
-        "Alternative: ΔE = 4πR²S(n^{1/3} − 1) = 4π × 10⁻⁴ × 0.073 × 9.",
+        "Alternative: ΔE = 4πR²S(n^(1/3) − 1) = 4π × 10⁻⁴ × 0.073 × 9.",
         "Trap: Assuming the area is conserved (it is the volume that is conserved)."
       ],
       "answer": "8.26 × 10⁻⁴ J",
@@ -2159,7 +2159,7 @@ export const c11MechanicalPropertiesOfFluids: ChapterPackage = {
         "54 cm s⁻¹"
       ],
       "correctIndex": 1,
-      "solution": "R = 27^{1/3}r = 3r; v ∝ r², so v′ = 9 × 2 = 18 cm s⁻¹.",
+      "solution": "R = 27^(1/3)r = 3r; v ∝ r², so v′ = 9 × 2 = 18 cm s⁻¹.",
       "difficulty": "medium",
       "provenance": {
         "origin": "original",

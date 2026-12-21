@@ -235,12 +235,12 @@ export const c12ElectromagneticInduction: ChapterPackage = {
     {
       "id": "motional-energy",
       "heading": "Forces and energy in motional emf",
-      "body": "In the rod-on-rails circuit of total resistance R the current is\n\n  I = Blv/R.\n\nThe field then exerts a force on the current-carrying rod, F = IlB, directed against the motion (Lenz's law again):\n\n  F = B²l²v/R.\n\nTo keep the rod moving at constant speed, an external agent must push with this force, delivering mechanical power\n\n  P = Fv = B²l²v²/R.\n\nThe electrical power dissipated in the resistor is I²R = (Blv/R)²R = B²l²v²/R — exactly the same. Mechanical work is converted into electrical energy and then into heat, as energy conservation requires.\n\nTerminal velocity. A rod of mass m sliding down smooth vertical rails (or pulled by a constant force F₀) speeds up until the magnetic drag balances the driving force: B²l²v_t/R = mg (or F₀), giving\n\n  v_t = mgR/(B²l²).\n\nThe approach to v_t is exponential, with time constant mR/(B²l²).\n\nRod given an initial push. With no driving force, the magnetic drag slows the rod: m dv/dt = −B²l²v/R, so v = v₀e^{−t/τ} with τ = mR/(B²l²), and the rod travels a total distance mv₀R/(B²l²) before stopping.\n\nDerivation — Power balance for a rod on rails\n1. Current: I = ε/R = Blv/R.\n2. Magnetic force on the rod: F = IlB = B²l²v/R, opposing v.\n3. Mechanical power to keep v constant: P_mech = Fv = B²l²v²/R.\n4. Electrical power in R: I²R = B²l²v²/R = P_mech.\nResult: F = B²l²v/R; P = B²l²v²/R; mechanical power = Joule heating.",
+      "body": "In the rod-on-rails circuit of total resistance R the current is\n\n  I = Blv/R.\n\nThe field then exerts a force on the current-carrying rod, F = IlB, directed against the motion (Lenz's law again):\n\n  F = B²l²v/R.\n\nTo keep the rod moving at constant speed, an external agent must push with this force, delivering mechanical power\n\n  P = Fv = B²l²v²/R.\n\nThe electrical power dissipated in the resistor is I²R = (Blv/R)²R = B²l²v²/R — exactly the same. Mechanical work is converted into electrical energy and then into heat, as energy conservation requires.\n\nTerminal velocity. A rod of mass m sliding down smooth vertical rails (or pulled by a constant force F₀) speeds up until the magnetic drag balances the driving force: B²l²v_t/R = mg (or F₀), giving\n\n  v_t = mgR/(B²l²).\n\nThe approach to v_t is exponential, with time constant mR/(B²l²).\n\nRod given an initial push. With no driving force, the magnetic drag slows the rod: m dv/dt = −B²l²v/R, so v = v₀e^(−t/τ) with τ = mR/(B²l²), and the rod travels a total distance mv₀R/(B²l²) before stopping.\n\nDerivation — Power balance for a rod on rails\n1. Current: I = ε/R = Blv/R.\n2. Magnetic force on the rod: F = IlB = B²l²v/R, opposing v.\n3. Mechanical power to keep v constant: P_mech = Fv = B²l²v²/R.\n4. Electrical power in R: I²R = B²l²v²/R = P_mech.\nResult: F = B²l²v/R; P = B²l²v²/R; mechanical power = Joule heating.",
       "points": [
         "I = Blv/R; drag F = B²l²v/R opposing motion.",
         "P_mech = B²l²v²/R = I²R.",
         "Terminal velocity v_t = mgR/(B²l²).",
-        "Free rod: v = v₀e^{−t/τ}, τ = mR/(B²l²)."
+        "Free rod: v = v₀e^(−t/τ), τ = mR/(B²l²)."
       ],
       "formulaRefs": [
         "f-motional-force"
@@ -408,10 +408,10 @@ export const c12ElectromagneticInduction: ChapterPackage = {
     {
       "id": "lr-circuits",
       "heading": "LR circuits",
-      "body": "Growth. Connect an inductor L and resistor R in series to a cell of emf E at t = 0. Kirchhoff's loop rule gives E − L di/dt − iR = 0, whose solution is\n\n  i = I₀(1 − e^{−t/τ}), I₀ = E/R, τ = L/R.\n\nAt t = 0 the current is zero (the inductor opposes the sudden change and acts like an open circuit); after a long time it reaches E/R (the inductor then acts like a plain wire). At t = τ the current has reached 63% of its final value.\n\nDecay. If the cell is removed and the inductor discharges through R, L di/dt + iR = 0, giving\n\n  i = I₀e^{−t/τ},\n\nfalling to 37% of I₀ after one time constant.\n\n · RC circuit · LR circuit\nTime constant · RC · L/R\nAt switch-on · capacitor acts as a short circuit · inductor acts as an open circuit\nLong after switch-on · capacitor acts as an open circuit · inductor acts as a short circuit\nEnergy stored · ½CV² · ½LI²\n\nUseful rule: the current through an inductor cannot change suddenly, just as the voltage across a capacitor cannot.",
+      "body": "Growth. Connect an inductor L and resistor R in series to a cell of emf E at t = 0. Kirchhoff's loop rule gives E − L di/dt − iR = 0, whose solution is\n\n  i = I₀(1 − e^(−t/τ)), I₀ = E/R, τ = L/R.\n\nAt t = 0 the current is zero (the inductor opposes the sudden change and acts like an open circuit); after a long time it reaches E/R (the inductor then acts like a plain wire). At t = τ the current has reached 63% of its final value.\n\nDecay. If the cell is removed and the inductor discharges through R, L di/dt + iR = 0, giving\n\n  i = I₀e^(−t/τ),\n\nfalling to 37% of I₀ after one time constant.\n\n · RC circuit · LR circuit\nTime constant · RC · L/R\nAt switch-on · capacitor acts as a short circuit · inductor acts as an open circuit\nLong after switch-on · capacitor acts as an open circuit · inductor acts as a short circuit\nEnergy stored · ½CV² · ½LI²\n\nUseful rule: the current through an inductor cannot change suddenly, just as the voltage across a capacitor cannot.",
       "points": [
-        "Growth: i = (E/R)(1 − e^{−t/τ}); τ = L/R.",
-        "Decay: i = I₀e^{−t/τ}.",
+        "Growth: i = (E/R)(1 − e^(−t/τ)); τ = L/R.",
+        "Decay: i = I₀e^(−t/τ).",
         "Inductor: open at t = 0⁺, short at t → ∞.",
         "Current in an inductor cannot jump."
       ],
@@ -686,7 +686,7 @@ export const c12ElectromagneticInduction: ChapterPackage = {
     },
     {
       "id": "sn-014",
-      "text": "LR: τ = L/R; growth 1 − e^{−t/τ}; decay e^{−t/τ}.",
+      "text": "LR: τ = L/R; growth 1 − e^(−t/τ); decay e^(−t/τ).",
       "ref": "lr-circuits",
       "provenance": {
         "origin": "original",
@@ -1067,7 +1067,7 @@ export const c12ElectromagneticInduction: ChapterPackage = {
     {
       "id": "f-lr",
       "label": "LR circuit",
-      "expression": "growth i = (E/R)(1 − e^{−t/τ}); decay i = I₀e^{−t/τ}; τ = L/R",
+      "expression": "growth i = (E/R)(1 − e^(−t/τ)); decay i = I₀e^(−t/τ); τ = L/R",
       "variables": [
         {
           "symbol": "τ",
@@ -1611,7 +1611,7 @@ export const c12ElectromagneticInduction: ChapterPackage = {
       "steps": [
         "Given: L = 2 H; R = 10 Ω; E = 20 V",
         "Required: τ, i(0.2 s)",
-        "Principle: i = (E/R)(1 − e^{−t/τ}), τ = L/R. — Growth of current in an LR circuit.",
+        "Principle: i = (E/R)(1 − e^(−t/τ)), τ = L/R. — Growth of current in an LR circuit.",
         "τ = 2/10 = 0.2 s; I₀ = 20/10 = 2 A.",
         "At t = τ: i = 2(1 − e⁻¹) = 2 × 0.632 ≈ 1.26 A.",
         "Alternative: Energy finally stored: ½ × 2 × 2² = 4 J.",
@@ -1674,7 +1674,7 @@ export const c12ElectromagneticInduction: ChapterPackage = {
         "Principle: m dv/dt = −(B²l²/R)v; write dv/dt = v dv/dx. — The magnetic drag is the only horizontal force.",
         "m v dv/dx = −(B²l²/R)v ⇒ dv/dx = −B²l²/mR: v falls linearly with distance.",
         "s = mv₀R/(B²l²) = 0.1 × 2 × 0.5/(0.25 × 0.16) = 0.1/0.04 = 2.5 m.",
-        "In time, v = v₀e^{−t/τ} with τ = mR/B²l² = 0.05/0.04 = 1.25 s.",
+        "In time, v = v₀e^(−t/τ) with τ = mR/B²l² = 0.05/0.04 = 1.25 s.",
         "Alternative: Energy check: all of ½mv₀² = 0.2 J ends up as heat in R.",
         "Trap: Assuming constant deceleration (the drag falls as the rod slows)."
       ],

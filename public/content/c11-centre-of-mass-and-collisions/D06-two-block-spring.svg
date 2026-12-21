@@ -19,7 +19,7 @@
 <line x1="150" y1="70" x2="220" y2="70" stroke="#b8860b" stroke-width="2.6" marker-end="url(#ahg)"/>
 <text x="185" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">v₀</text>
 <text x="295" y="100" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">k</text>
-<text x="320" y="200" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">max compression: common velocity v<tspan baseline-shift="sub" font-size="72%">cm</tspan> = m₁v₀/(m₁ + m₂)</text>
-<text x="320" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">½μv₀² = ½kx<tspan baseline-shift="sub" font-size="72%">max</tspan>²  ⇒  x<tspan baseline-shift="sub" font-size="72%">max</tspan> = v₀√(μ/k)</text>
+<text x="320" y="200" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">max compression: common velocity v<tspan baseline-shift="sub" font-size="72%">c</tspan>m = m₁v₀/(m₁ + m₂)</text>
+<text x="320" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">½μv₀² = ½kx<tspan baseline-shift="sub" font-size="72%">m</tspan>ax²  ⇒  x<tspan baseline-shift="sub" font-size="72%">m</tspan>ax = v₀√(μ/k)</text>
 <text x="632" y="254" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

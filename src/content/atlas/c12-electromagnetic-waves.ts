@@ -1490,12 +1490,12 @@ export const c12ElectromagneticWaves: ChapterPackage = {
       "steps": [
         "Given: C = 10 μF; R = 1 kΩ; E = 10 V; t = 10 ms",
         "Required: i_d",
-        "Principle: i_d = charging current = (E/R)e^{−t/RC}. — At each instant the displacement current between the plates equals the current in the leads.",
+        "Principle: i_d = charging current = (E/R)e^(−t/RC). — At each instant the displacement current between the plates equals the current in the leads.",
         "RC = 10³ × 10⁻⁵ = 10 ms, so t = RC.",
         "i = (10/1000)e⁻¹ = 10 mA × 0.368 ≈ 3.68 mA.",
         "i_d = i = 3.68 × 10⁻³ A.",
         "Alternative: At t = 0 the displacement current is 10 mA, and it decays to zero as the capacitor fills.",
-        "Trap: Using the growing charge (1 − e^{−t/RC}) instead of the decaying current."
+        "Trap: Using the growing charge (1 − e^(−t/RC)) instead of the decaying current."
       ],
       "answer": "3.68 × 10⁻³ A",
       "answerUnit": "A",

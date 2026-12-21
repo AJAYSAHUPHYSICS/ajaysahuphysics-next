@@ -26,6 +26,6 @@
 <text x="493.2" y="206.25" text-anchor="end" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">isothermal</text>
 <text x="493.2" y="254.24" text-anchor="end" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">adiabatic</text>
 <line x1="438" y1="260" x2="438" y2="209.69" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
-<text x="310" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">W<tspan baseline-shift="sub" font-size="72%">isothermal</tspan> &gt; W<tspan baseline-shift="sub" font-size="72%">adiabatic</tspan> for the same expansion</text>
+<text x="310" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">W<tspan baseline-shift="sub" font-size="72%">i</tspan>sothermal &gt; W<tspan baseline-shift="sub" font-size="72%">a</tspan>diabatic for the same expansion</text>
 <text x="612" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

@@ -26,6 +26,6 @@
 <line x1="140" y1="60" x2="70" y2="60" stroke="#b8860b" stroke-width="2" marker-end="url(#ahg)"/>
 <text x="150" y="64" text-anchor="start" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">towards centre of curve</text>
 <text x="470" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">f = mv²/r ≤ μmg</text>
-<text x="470" y="145" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">max</tspan> = √(μrg)</text>
+<text x="470" y="145" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">m</tspan>ax = √(μrg)</text>
 <text x="632" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

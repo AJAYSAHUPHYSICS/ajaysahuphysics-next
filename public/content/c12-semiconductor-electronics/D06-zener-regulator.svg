@@ -20,7 +20,7 @@
 <circle cx="70" cy="270" r="4" fill="white" stroke="#0b1f3a" stroke-width="1.6"/>
 <text x="58" y="115" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
 <text x="58" y="275" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
-<text x="60" y="195" text-anchor="end" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">in</tspan></text>
+<text x="60" y="195" text-anchor="end" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">i</tspan>n</text>
 <line x1="320" y1="110" x2="320" y2="180" stroke="#0b1f3a" stroke-width="1.8"/>
 <line x1="320" y1="215" x2="320" y2="270" stroke="#0b1f3a" stroke-width="1.8"/>
 <path d="M305,215 L335,215 L320,182 Z" fill="#0b1f3a" stroke="#0b1f3a" stroke-width="1.6"/>
@@ -34,7 +34,7 @@
 <text x="468" y="195" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R<tspan baseline-shift="sub" font-size="72%">L</tspan></text>
 <circle cx="530" cy="110" r="4" fill="white" stroke="#0b1f3a" stroke-width="1.6"/>
 <circle cx="530" cy="270" r="4" fill="white" stroke="#0b1f3a" stroke-width="1.6"/>
-<text x="545" y="190" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">out</tspan></text>
+<text x="545" y="190" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">o</tspan>ut</text>
 <text x="545" y="208" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">= V<tspan baseline-shift="sub" font-size="72%">Z</tspan></text>
 <line x1="245" y1="96" x2="290" y2="96" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
 <text x="268" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
@@ -42,6 +42,6 @@
 <text x="288" y="152" text-anchor="end" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">Z</tspan></text>
 <line x1="428" y1="116" x2="428" y2="140" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
 <text x="422" y="134" text-anchor="end" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">L</tspan></text>
-<text x="320" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">s</tspan> = (V<tspan baseline-shift="sub" font-size="72%">in</tspan> − V<tspan baseline-shift="sub" font-size="72%">Z</tspan>)/R<tspan baseline-shift="sub" font-size="72%">s</tspan>, I<tspan baseline-shift="sub" font-size="72%">L</tspan> = V<tspan baseline-shift="sub" font-size="72%">Z</tspan>/R<tspan baseline-shift="sub" font-size="72%">L</tspan>, I<tspan baseline-shift="sub" font-size="72%">Z</tspan> = I<tspan baseline-shift="sub" font-size="72%">s</tspan> − I<tspan baseline-shift="sub" font-size="72%">L</tspan>; the output stays at V<tspan baseline-shift="sub" font-size="72%">Z</tspan></text>
+<text x="320" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">s</tspan> = (V<tspan baseline-shift="sub" font-size="72%">i</tspan>n − V<tspan baseline-shift="sub" font-size="72%">Z</tspan>)/R<tspan baseline-shift="sub" font-size="72%">s</tspan>, I<tspan baseline-shift="sub" font-size="72%">L</tspan> = V<tspan baseline-shift="sub" font-size="72%">Z</tspan>/R<tspan baseline-shift="sub" font-size="72%">L</tspan>, I<tspan baseline-shift="sub" font-size="72%">Z</tspan> = I<tspan baseline-shift="sub" font-size="72%">s</tspan> − I<tspan baseline-shift="sub" font-size="72%">L</tspan>; the output stays at V<tspan baseline-shift="sub" font-size="72%">Z</tspan></text>
 <text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

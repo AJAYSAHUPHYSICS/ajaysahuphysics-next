@@ -3,7 +3,7 @@ import { slugify } from "@/lib/slugify";
 import { estimateReadingMinutes } from "@/lib/reading-time";
 import ReadingTimeBadge from "./ReadingTimeBadge";
 import TableOfContents from "./TableOfContents";
-import { NotePaper, TopicHeading, PartDivider, FormulaBox, KeyPoints, MathText } from "./notes";
+import { NotePaper, TopicHeading, PartDivider, FormulaBox, KeyPoints, MathText, FigureFrame } from "./notes";
 
 /**
  * Full chapter notes in the handwritten classroom-notebook style.
@@ -16,6 +16,7 @@ import { NotePaper, TopicHeading, PartDivider, FormulaBox, KeyPoints, MathText }
  *   section.bullets  → KeyPoints
  */
 export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
+  let figureNo = 0;
   const minutes = estimateReadingMinutes(
     notes.intro,
     notes.sections.map((s) => s.body ?? ""),
@@ -27,7 +28,7 @@ export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
   }));
 
   const isDivider = (s: ChapterNotes["sections"][number]) =>
-    !s.body && !s.bullets?.length && !s.formula?.length;
+    !s.body && !s.bullets?.length && !s.formula?.length && !s.figures?.length;
   const firstDivider = notes.sections.findIndex(isDivider);
 
   return (
@@ -49,6 +50,7 @@ export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
 
       <div className="space-y-10">
         {notes.sections.map((section, i) => {
+          // Figures are numbered in reading order across the chapter.
           const id = slugify(section.heading);
           if (isDivider(section)) {
             return (
@@ -68,6 +70,16 @@ export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
                   <MathText text={section.body} />
                 </p>
               )}
+              {section.figures?.map((f) => {
+                figureNo += 1;
+                return (
+                  <FigureFrame key={f.src} number={figureNo} caption={f.caption}>
+                    {/* Static export with unoptimised images: a plain <img> is what next/image would emit. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={f.src} alt={f.alt} loading="lazy" decoding="async" />
+                  </FigureFrame>
+                );
+              })}
               {section.formula && <FormulaBox formulas={section.formula} />}
               {section.bullets && <KeyPoints points={section.bullets} />}
             </section>

@@ -26,6 +26,6 @@
 <text x="270" y="139.41" text-anchor="end" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">CM: 2R/π</text>
 <text x="272" y="270" text-anchor="end" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
 <text x="104" y="270" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R</text>
-<text x="280" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y<tspan baseline-shift="sub" font-size="72%">cm</tspan> = (1/M)∫R sin θ (M/π) dθ = 2R/π</text>
+<text x="280" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y<tspan baseline-shift="sub" font-size="72%">c</tspan>m = (1/M)∫R sin θ (M/π) dθ = 2R/π</text>
 <text x="552" y="314" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

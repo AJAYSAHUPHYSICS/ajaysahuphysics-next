@@ -3,6 +3,8 @@ export type NoteSection = {
   body?: string;
   bullets?: string[];
   formula?: { label: string; expression: string }[];
+  /** Diagrams for this section (rebuilt packages only): served path, full alt text and a short caption. */
+  figures?: { src: string; alt: string; caption: string }[];
 };
 
 export type ChapterNotes = {

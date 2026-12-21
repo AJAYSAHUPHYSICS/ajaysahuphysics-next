@@ -30,12 +30,12 @@
 <rect x="420" y="80" width="110" height="60" rx="0" fill="#f3e3b5" stroke="#0b1f3a" stroke-width="1.6"/>
 <rect x="420" y="110" width="110" height="30" rx="0" fill="#cfb98a" stroke="none" stroke-width="1.6"/>
 <rect x="420" y="80" width="110" height="60" rx="0" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
-<text x="540" y="132" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">sub</tspan></text>
+<text x="540" y="132" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V<tspan baseline-shift="sub" font-size="72%">s</tspan>ub</text>
 <line x1="500" y1="185" x2="500" y2="142" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
 <text x="508" y="178" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">B</tspan></text>
 <circle cx="450" cy="110" r="4" fill="#0b1f3a"/>
 <line x1="450" y1="110" x2="450" y2="175" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
 <text x="442" y="172" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">W</text>
-<text x="475" y="300" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">floating: V<tspan baseline-shift="sub" font-size="72%">sub</tspan>/V = ρ/ρ<tspan baseline-shift="sub" font-size="72%">f</tspan></text>
+<text x="475" y="300" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">floating: V<tspan baseline-shift="sub" font-size="72%">s</tspan>ub/V = ρ/ρ<tspan baseline-shift="sub" font-size="72%">f</tspan></text>
 <text x="652" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

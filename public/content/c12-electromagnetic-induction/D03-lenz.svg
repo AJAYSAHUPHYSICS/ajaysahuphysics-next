@@ -27,7 +27,7 @@
 <line x1="60" y1="130" x2="20" y2="130" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
 <text x="66" y="122" text-anchor="start" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">repulsion on magnet</text>
 <line x1="250" y1="168" x2="220" y2="168" stroke="#a61b1b" stroke-width="2" marker-end="url(#ahr)"/>
-<text x="238" y="158" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">B<tspan baseline-shift="sub" font-size="72%">ind</tspan></text>
+<text x="238" y="158" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">B<tspan baseline-shift="sub" font-size="72%">i</tspan>nd</text>
 <circle cx="560" cy="160" r="60" fill="none" stroke="#b8860b" stroke-width="2.4"/>
 <path d="M605.96,121.43 A60,60 0 1 0 590,211.96" fill="none" stroke="#a61b1b" stroke-width="2"/>
 <line x1="586.3" y1="213.93" x2="590" y2="211.96" stroke="#a61b1b" stroke-width="2" marker-end="url(#ahr)"/>

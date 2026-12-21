@@ -16,7 +16,7 @@
 <circle cx="270" cy="170" r="6" fill="#b8860b"/>
 <text x="270" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">CM</text>
 <circle cx="270" cy="170" r="14" fill="none" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="3 3"/>
-<text x="292" y="150" text-anchor="start" font-size="13" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">cm</tspan></text>
+<text x="292" y="150" text-anchor="start" font-size="13" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">c</tspan>m</text>
 <circle cx="170" cy="120" r="6" fill="#0b1f3a"/>
 <circle cx="170" cy="120" r="14" fill="none" stroke="#0b1f3a" stroke-width="1.6" stroke-dasharray="3 3"/>
 <text x="150" y="104" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
@@ -24,6 +24,6 @@
 <text x="206" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">d</text>
 <text x="500" y="150" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">axes ⊥ page,</text>
 <text x="500" y="172" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">parallel</text>
-<text x="300" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I = I<tspan baseline-shift="sub" font-size="72%">cm</tspan> + Md²</text>
+<text x="300" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I = I<tspan baseline-shift="sub" font-size="72%">c</tspan>m + Md²</text>
 <text x="592" y="314" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

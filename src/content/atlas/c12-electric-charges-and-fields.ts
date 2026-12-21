@@ -263,7 +263,7 @@ export const c12ElectricChargesAndFields: ChapterPackage = {
     {
       "id": "dipole",
       "heading": "The electric dipole and its field",
-      "body": "An electric dipole is a pair of equal and opposite charges +q and −q separated by a small distance 2a. Its strength is the dipole moment\n\n  p⃗ = q × 2a, directed from −q to +q.\n\nIts SI unit is the coulomb metre (C m). Many molecules are permanent dipoles (H₂O, HCl); others become dipoles when an external field pulls their charges apart (induced dipoles).\n\nField on the axis (the line through both charges), at distance r from the centre, on the side of +q:\n\n  E_axial = 2kpr/(r² − a²)² ≈ 2kp/r³ for r ≫ a, along p⃗.\n\nField on the equatorial line (the perpendicular bisector), at distance r from the centre:\n\n  E_eq = kp/(r² + a²)^{3/2} ≈ kp/r³ for r ≫ a, directed opposite to p⃗.\n\nSo, at the same large distance, the axial field is twice the equatorial field. For a short dipole (r ≫ a) the field falls off as 1/r³, faster than the 1/r² of a single charge, because the fields of the two charges nearly cancel far away. At a general point at angle θ from the axis,\n\n  E = (kp/r³)√(3 cos²θ + 1).\n\nDerivation — Field of a dipole on its axis\n1. Put −q at x = −a and +q at x = +a, and take a point P on the axis at x = r (r > a).\n2. Field of +q at P: kq/(r − a)², along +x. Field of −q at P: kq/(r + a)², along −x (towards −q).\n3. Net field along +x: E = kq[1/(r − a)² − 1/(r + a)²] = kq × 4ar/(r² − a²)².\n4. With p = 2aq: E = 2kpr/(r² − a²)², along p⃗.\n5. For r ≫ a, neglect a² beside r²: E ≈ 2kp/r³.\nResult: E_axial = 2kpr/(r² − a²)² ≈ 2kp/r³, along p⃗.",
+      "body": "An electric dipole is a pair of equal and opposite charges +q and −q separated by a small distance 2a. Its strength is the dipole moment\n\n  p⃗ = q × 2a, directed from −q to +q.\n\nIts SI unit is the coulomb metre (C m). Many molecules are permanent dipoles (H₂O, HCl); others become dipoles when an external field pulls their charges apart (induced dipoles).\n\nField on the axis (the line through both charges), at distance r from the centre, on the side of +q:\n\n  E_axial = 2kpr/(r² − a²)² ≈ 2kp/r³ for r ≫ a, along p⃗.\n\nField on the equatorial line (the perpendicular bisector), at distance r from the centre:\n\n  E_eq = kp/(r² + a²)^(3/2) ≈ kp/r³ for r ≫ a, directed opposite to p⃗.\n\nSo, at the same large distance, the axial field is twice the equatorial field. For a short dipole (r ≫ a) the field falls off as 1/r³, faster than the 1/r² of a single charge, because the fields of the two charges nearly cancel far away. At a general point at angle θ from the axis,\n\n  E = (kp/r³)√(3 cos²θ + 1).\n\nDerivation — Field of a dipole on its axis\n1. Put −q at x = −a and +q at x = +a, and take a point P on the axis at x = r (r > a).\n2. Field of +q at P: kq/(r − a)², along +x. Field of −q at P: kq/(r + a)², along −x (towards −q).\n3. Net field along +x: E = kq[1/(r − a)² − 1/(r + a)²] = kq × 4ar/(r² − a²)².\n4. With p = 2aq: E = 2kpr/(r² − a²)², along p⃗.\n5. For r ≫ a, neglect a² beside r²: E ≈ 2kp/r³.\nResult: E_axial = 2kpr/(r² − a²)² ≈ 2kp/r³, along p⃗.",
       "points": [
         "p = q(2a), from −q to +q (C m).",
         "Short dipole: E_axial = 2kp/r³ along p⃗; E_eq = kp/r³ opposite to p⃗.",
@@ -346,11 +346,11 @@ export const c12ElectricChargesAndFields: ChapterPackage = {
     {
       "id": "continuous-charge",
       "heading": "Continuous charge distributions",
-      "body": "When charge is spread over a wire, a surface or a volume, we describe it by a charge density:\n\n- linear density λ = dq/dl (C m⁻¹),\n- surface density σ = dq/dA (C m⁻²),\n- volume density ρ = dq/dV (C m⁻³).\n\nThe field is found by dividing the charge into small elements dq, each acting like a point charge, and adding (integrating) their fields:\n\n  E⃗ = ∫ k dq r̂/r².\n\nSymmetry usually makes most components cancel, leaving a single integral.\n\nUniformly charged ring on its axis. A ring of radius R carries charge Q. At a point P on its axis, at distance x from the centre, every element is at the same distance √(x² + R²) from P. The components of the element fields perpendicular to the axis cancel in pairs (elements on opposite sides of the ring), and the axial components add:\n\n  E = kQx/(x² + R²)^{3/2}, along the axis.\n\nChecks: at the centre (x = 0) E = 0, since opposite elements cancel exactly; far away (x ≫ R) E → kQ/x², the field of a point charge. In between, E is greatest at x = R/√2.\n\nDerivation — Field on the axis of a charged ring\n1. Take an element dq of the ring. Its distance from P is s = √(x² + R²), so its field at P has magnitude dE = k dq/s², along the line from dq to P.\n2. Resolve dE along the axis and perpendicular to it. The axial component is dE cos φ, where cos φ = x/s.\n3. The element diametrically opposite produces an equal perpendicular component in the opposite direction, so all perpendicular components cancel.\n4. Add the axial components: E = ∫ k dq x/s³ = (kx/s³) ∫ dq = kQx/(x² + R²)^{3/2}, since x and s are the same for every element.\nResult: E = kQx/(x² + R²)^{3/2} along the axis; maximum at x = R/√2.",
+      "body": "When charge is spread over a wire, a surface or a volume, we describe it by a charge density:\n\n- linear density λ = dq/dl (C m⁻¹),\n- surface density σ = dq/dA (C m⁻²),\n- volume density ρ = dq/dV (C m⁻³).\n\nThe field is found by dividing the charge into small elements dq, each acting like a point charge, and adding (integrating) their fields:\n\n  E⃗ = ∫ k dq r̂/r².\n\nSymmetry usually makes most components cancel, leaving a single integral.\n\nUniformly charged ring on its axis. A ring of radius R carries charge Q. At a point P on its axis, at distance x from the centre, every element is at the same distance √(x² + R²) from P. The components of the element fields perpendicular to the axis cancel in pairs (elements on opposite sides of the ring), and the axial components add:\n\n  E = kQx/(x² + R²)^(3/2), along the axis.\n\nChecks: at the centre (x = 0) E = 0, since opposite elements cancel exactly; far away (x ≫ R) E → kQ/x², the field of a point charge. In between, E is greatest at x = R/√2.\n\nDerivation — Field on the axis of a charged ring\n1. Take an element dq of the ring. Its distance from P is s = √(x² + R²), so its field at P has magnitude dE = k dq/s², along the line from dq to P.\n2. Resolve dE along the axis and perpendicular to it. The axial component is dE cos φ, where cos φ = x/s.\n3. The element diametrically opposite produces an equal perpendicular component in the opposite direction, so all perpendicular components cancel.\n4. Add the axial components: E = ∫ k dq x/s³ = (kx/s³) ∫ dq = kQx/(x² + R²)^(3/2), since x and s are the same for every element.\nResult: E = kQx/(x² + R²)^(3/2) along the axis; maximum at x = R/√2.",
       "points": [
         "λ = dq/dl, σ = dq/dA, ρ = dq/dV.",
         "E⃗ = ∫ k dq r̂/r²; use symmetry to cancel components.",
-        "Ring on axis: E = kQx/(x² + R²)^{3/2}; zero at the centre, maximum at x = R/√2."
+        "Ring on axis: E = kQx/(x² + R²)^(3/2); zero at the centre, maximum at x = R/√2."
       ],
       "figures": [
         {
@@ -642,7 +642,7 @@ export const c12ElectricChargesAndFields: ChapterPackage = {
     },
     {
       "id": "sn-012",
-      "text": "Ring on axis: E = kQx/(x² + R²)^{3/2}, max at x = R/√2.",
+      "text": "Ring on axis: E = kQx/(x² + R²)^(3/2), max at x = R/√2.",
       "ref": "continuous-charge",
       "provenance": {
         "origin": "original",
@@ -1016,7 +1016,7 @@ export const c12ElectricChargesAndFields: ChapterPackage = {
     {
       "id": "f-ring-axis",
       "label": "Ring on its axis",
-      "expression": "E = kQx/(x² + R²)^{3/2}; maximum at x = R/√2",
+      "expression": "E = kQx/(x² + R²)^(3/2); maximum at x = R/√2",
       "variables": [
         {
           "symbol": "x",
@@ -1730,8 +1730,8 @@ export const c12ElectricChargesAndFields: ChapterPackage = {
       "steps": [
         "Given: Q = 1 × 10⁻⁶ C; R = 0.30 m; x = 0.40 m",
         "Required: E, x_max",
-        "Principle: E = kQx/(x² + R²)^{3/2}; maximum at x = R/√2. — Perpendicular components cancel by symmetry.",
-        "x² + R² = 0.16 + 0.09 = 0.25 m², so (x² + R²)^{3/2} = 0.125 m³.",
+        "Principle: E = kQx/(x² + R²)^(3/2); maximum at x = R/√2. — Perpendicular components cancel by symmetry.",
+        "x² + R² = 0.16 + 0.09 = 0.25 m², so (x² + R²)^(3/2) = 0.125 m³.",
         "E = 9 × 10⁹ × 10⁻⁶ × 0.40/0.125 = 3600/0.125 = 2.88 × 10⁴ N C⁻¹.",
         "x_max = R/√2 = 0.30/1.414 ≈ 0.21 m.",
         "Alternative: Treating the ring as a point charge would give kQ/x² = 5.6 × 10⁴ N C⁻¹ — too large, because x is not ≫ R.",

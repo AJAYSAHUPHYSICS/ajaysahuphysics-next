@@ -223,7 +223,7 @@ export const c11Thermodynamics: ChapterPackage = {
     {
       "id": "isothermal-isobaric",
       "heading": "Isothermal, isobaric and isochoric processes",
-      "body": "Isothermal (T constant). The gas is in contact with a large reservoir and changes slowly. For an ideal gas pV = constant (a rectangular hyperbola on the p–V diagram), ΔU = 0 and so Q = W:\n\n  W = nRT ln(V₂/V₁) = nRT ln(p₁/p₂).\n\nAll the heat absorbed is converted into work during an isothermal expansion.\n\nIsobaric (p constant). W = pΔV = nRΔT; Q = nC_pΔT; ΔU = nC_vΔT. The fraction of heat converted into work is W/Q = R/C_p = 1 − 1/γ (2/5 for a monatomic gas).\n\nIsochoric (V constant). W = 0; Q = ΔU = nC_vΔT. All heat raises the internal energy (and pressure).\n\nOn a p–V diagram, isobaric processes are horizontal lines and isochoric processes vertical lines.\n\nDerivation — Work in an isothermal process\n1. For an ideal gas at constant T: p = nRT/V.\n2. W = ∫ p dV = nRT ∫_{V₁}^{V₂} dV/V.\n3. W = nRT ln(V₂/V₁); since p₁V₁ = p₂V₂, also W = nRT ln(p₁/p₂).\nResult: W = nRT ln(V₂/V₁); Q = W because ΔU = 0.",
+      "body": "Isothermal (T constant). The gas is in contact with a large reservoir and changes slowly. For an ideal gas pV = constant (a rectangular hyperbola on the p–V diagram), ΔU = 0 and so Q = W:\n\n  W = nRT ln(V₂/V₁) = nRT ln(p₁/p₂).\n\nAll the heat absorbed is converted into work during an isothermal expansion.\n\nIsobaric (p constant). W = pΔV = nRΔT; Q = nC_pΔT; ΔU = nC_vΔT. The fraction of heat converted into work is W/Q = R/C_p = 1 − 1/γ (2/5 for a monatomic gas).\n\nIsochoric (V constant). W = 0; Q = ΔU = nC_vΔT. All heat raises the internal energy (and pressure).\n\nOn a p–V diagram, isobaric processes are horizontal lines and isochoric processes vertical lines.\n\nDerivation — Work in an isothermal process\n1. For an ideal gas at constant T: p = nRT/V.\n2. W = ∫ p dV = nRT ∫ (from V₁ to V₂) dV/V.\n3. W = nRT ln(V₂/V₁); since p₁V₁ = p₂V₂, also W = nRT ln(p₁/p₂).\nResult: W = nRT ln(V₂/V₁); Q = W because ΔU = 0.",
       "points": [
         "Isothermal: ΔU = 0, Q = W = nRT ln(V₂/V₁).",
         "Isobaric: W = nRΔT, Q = nC_pΔT.",
@@ -264,10 +264,10 @@ export const c11Thermodynamics: ChapterPackage = {
     {
       "id": "adiabatic",
       "heading": "Adiabatic processes",
-      "body": "In an adiabatic process no heat enters or leaves: Q = 0. It happens when the system is insulated, or when the change is too fast for significant heat flow (sound waves, bursting tyres, diesel-engine compression). The first law gives W = −ΔU: the gas cools when it expands and heats when compressed.\n\nFor a quasi-static adiabatic process of an ideal gas:\n\n  pV^γ = constant,  TV^{γ−1} = constant,  p^{1−γ}T^γ = constant.\n\nThe work done by the gas is\n\n  W = (p₁V₁ − p₂V₂)/(γ − 1) = nR(T₁ − T₂)/(γ − 1).\n\nSlopes on a p–V diagram. Isothermal: dp/dV = −p/V. Adiabatic: dp/dV = −γp/V. Since γ > 1, an adiabat through a point is steeper than the isotherm through it. Consequently, for the same expansion from the same initial state, the gas does less work adiabatically than isothermally; for the same compression, more work is needed adiabatically.\n\nBulk modulus. Isothermal B = p; adiabatic B = γp (Chapter 9) — relevant to the speed of sound (Chapter 15).\n\nDerivation — pV^γ = constant for a reversible adiabatic process\n1. Q = 0 ⇒ dU + p dV = 0 ⇒ nC_v dT = −p dV.\n2. Differentiate pV = nRT: p dV + V dp = nR dT = (C_p − C_v) n dT.\n3. Substitute n dT = −p dV/C_v: p dV + V dp = −(C_p − C_v) p dV/C_v = −(γ − 1)p dV.\n4. So V dp = −γ p dV ⇒ dp/p = −γ dV/V.\n5. Integrate: ln p = −γ ln V + const ⇒ pV^γ = constant.\nResult: pV^γ = constant; W = (p₁V₁ − p₂V₂)/(γ − 1).",
+      "body": "In an adiabatic process no heat enters or leaves: Q = 0. It happens when the system is insulated, or when the change is too fast for significant heat flow (sound waves, bursting tyres, diesel-engine compression). The first law gives W = −ΔU: the gas cools when it expands and heats when compressed.\n\nFor a quasi-static adiabatic process of an ideal gas:\n\n  pV^γ = constant,  TV^(γ−1) = constant,  p^(1−γ)T^γ = constant.\n\nThe work done by the gas is\n\n  W = (p₁V₁ − p₂V₂)/(γ − 1) = nR(T₁ − T₂)/(γ − 1).\n\nSlopes on a p–V diagram. Isothermal: dp/dV = −p/V. Adiabatic: dp/dV = −γp/V. Since γ > 1, an adiabat through a point is steeper than the isotherm through it. Consequently, for the same expansion from the same initial state, the gas does less work adiabatically than isothermally; for the same compression, more work is needed adiabatically.\n\nBulk modulus. Isothermal B = p; adiabatic B = γp (Chapter 9) — relevant to the speed of sound (Chapter 15).\n\nDerivation — pV^γ = constant for a reversible adiabatic process\n1. Q = 0 ⇒ dU + p dV = 0 ⇒ nC_v dT = −p dV.\n2. Differentiate pV = nRT: p dV + V dp = nR dT = (C_p − C_v) n dT.\n3. Substitute n dT = −p dV/C_v: p dV + V dp = −(C_p − C_v) p dV/C_v = −(γ − 1)p dV.\n4. So V dp = −γ p dV ⇒ dp/p = −γ dV/V.\n5. Integrate: ln p = −γ ln V + const ⇒ pV^γ = constant.\nResult: pV^γ = constant; W = (p₁V₁ − p₂V₂)/(γ − 1).",
       "points": [
         "Q = 0 ⇒ W = −ΔU.",
-        "pV^γ, TV^{γ−1}, p^{1−γ}T^γ constant.",
+        "pV^γ, TV^(γ−1), p^(1−γ)T^γ constant.",
         "W = nR(T₁ − T₂)/(γ − 1).",
         "Adiabat steeper than isotherm by factor γ."
       ],
@@ -423,7 +423,7 @@ export const c11Thermodynamics: ChapterPackage = {
     {
       "id": "carnot",
       "heading": "The Carnot engine and Carnot's theorem",
-      "body": "The Carnot cycle is a reversible cycle between two reservoirs at T₁ (hot) and T₂ (cold), with an ideal gas as working substance:\n\n1. Isothermal expansion at T₁: absorbs Q₁.\n2. Adiabatic expansion: temperature falls from T₁ to T₂.\n3. Isothermal compression at T₂: rejects Q₂.\n4. Adiabatic compression: temperature rises back to T₁.\n\nIts efficiency is\n\n  η_Carnot = 1 − T₂/T₁,\n\ndepending only on the reservoir temperatures (in kelvin), not on the working substance.\n\nCarnot's theorem. (a) No engine operating between two reservoirs can be more efficient than a reversible (Carnot) engine operating between the same reservoirs. (b) All reversible engines between the same two reservoirs have the same efficiency.\n\nConsequences: 100% efficiency would require T₂ = 0 K, which is unattainable; to raise efficiency, raise T₁ or lower T₂. A Carnot refrigerator has β = T₂/(T₁ − T₂), which falls as the temperature difference grows.\n\nDerivation — Efficiency of the Carnot engine\n1. Isothermal expansion A → B at T₁: Q₁ = nRT₁ ln(V_B/V_A).\n2. Isothermal compression C → D at T₂: heat rejected Q₂ = nRT₂ ln(V_C/V_D).\n3. Adiabatics B → C and D → A: T₁V_B^{γ−1} = T₂V_C^{γ−1} and T₁V_A^{γ−1} = T₂V_D^{γ−1}.\n4. Dividing: (V_B/V_A)^{γ−1} = (V_C/V_D)^{γ−1} ⇒ V_B/V_A = V_C/V_D.\n5. So Q₂/Q₁ = T₂/T₁ and η = 1 − Q₂/Q₁ = 1 − T₂/T₁.\nResult: η = 1 − T₂/T₁; Q₂/Q₁ = T₂/T₁ for reversible engines.",
+      "body": "The Carnot cycle is a reversible cycle between two reservoirs at T₁ (hot) and T₂ (cold), with an ideal gas as working substance:\n\n1. Isothermal expansion at T₁: absorbs Q₁.\n2. Adiabatic expansion: temperature falls from T₁ to T₂.\n3. Isothermal compression at T₂: rejects Q₂.\n4. Adiabatic compression: temperature rises back to T₁.\n\nIts efficiency is\n\n  η_Carnot = 1 − T₂/T₁,\n\ndepending only on the reservoir temperatures (in kelvin), not on the working substance.\n\nCarnot's theorem. (a) No engine operating between two reservoirs can be more efficient than a reversible (Carnot) engine operating between the same reservoirs. (b) All reversible engines between the same two reservoirs have the same efficiency.\n\nConsequences: 100% efficiency would require T₂ = 0 K, which is unattainable; to raise efficiency, raise T₁ or lower T₂. A Carnot refrigerator has β = T₂/(T₁ − T₂), which falls as the temperature difference grows.\n\nDerivation — Efficiency of the Carnot engine\n1. Isothermal expansion A → B at T₁: Q₁ = nRT₁ ln(V_B/V_A).\n2. Isothermal compression C → D at T₂: heat rejected Q₂ = nRT₂ ln(V_C/V_D).\n3. Adiabatics B → C and D → A: T₁V_B^(γ−1) = T₂V_C^(γ−1) and T₁V_A^(γ−1) = T₂V_D^(γ−1).\n4. Dividing: (V_B/V_A)^(γ−1) = (V_C/V_D)^(γ−1) ⇒ V_B/V_A = V_C/V_D.\n5. So Q₂/Q₁ = T₂/T₁ and η = 1 − Q₂/Q₁ = 1 − T₂/T₁.\nResult: η = 1 − T₂/T₁; Q₂/Q₁ = T₂/T₁ for reversible engines.",
       "points": [
         "Carnot cycle: two isotherms + two adiabats.",
         "η = 1 − T₂/T₁ (kelvin); Q₂/Q₁ = T₂/T₁.",
@@ -912,7 +912,7 @@ export const c11Thermodynamics: ChapterPackage = {
     {
       "id": "f-adiabatic",
       "label": "Adiabatic relations",
-      "expression": "pV^γ = const; TV^{γ−1} = const; p^{1−γ}T^γ = const",
+      "expression": "pV^γ = const; TV^(γ−1) = const; p^(1−γ)T^γ = const",
       "variables": [
         {
           "symbol": "γ",
@@ -1272,10 +1272,10 @@ export const c11Thermodynamics: ChapterPackage = {
       "steps": [
         "Given: T₁ = 300 K; V₁/V₂ = 8; γ = 1.4",
         "Required: T₂",
-        "Principle: TV^{γ−1} = constant. — No heat escapes during the rapid compression.",
-        "T₂ = T₁(V₁/V₂)^{γ−1} = 300 × 8^{0.4}.",
-        "8^{0.4} = 2^{1.2} ≈ 2.297 ⇒ T₂ ≈ 689 K (about 416 °C) — hot enough to ignite diesel fuel.",
-        "Alternative: Pressure: p₂ = p₁ × 8^{1.4} ≈ 18.4p₁.",
+        "Principle: TV^(γ−1) = constant. — No heat escapes during the rapid compression.",
+        "T₂ = T₁(V₁/V₂)^(γ−1) = 300 × 8^(0.4).",
+        "8^(0.4) = 2^(1.2) ≈ 2.297 ⇒ T₂ ≈ 689 K (about 416 °C) — hot enough to ignite diesel fuel.",
+        "Alternative: Pressure: p₂ = p₁ × 8^(1.4) ≈ 18.4p₁.",
         "Trap: Using pV = constant (isothermal), which gives no temperature change."
       ],
       "answer": "689 K",
@@ -1580,7 +1580,7 @@ export const c11Thermodynamics: ChapterPackage = {
         "Required: W_on in each case",
         "Principle: Isothermal: RT ln 2; adiabatic: R(T₂ − T₁)/(γ − 1). — Different paths, different work.",
         "(a) W_on = RT ln 2 = 8.314 × 300 × 0.693 ≈ 1.73 × 10³ J.",
-        "(b) T₂ = 300 × 2^{0.4} ≈ 395.9 K; W_on = 8.314 × 95.9/0.4 ≈ 1.99 × 10³ J.",
+        "(b) T₂ = 300 × 2^(0.4) ≈ 395.9 K; W_on = 8.314 × 95.9/0.4 ≈ 1.99 × 10³ J.",
         "More work is needed adiabatically, since the gas heats up and its pressure rises faster.",
         "Alternative: Graphically, the adiabat lies above the isotherm during compression, enclosing more area.",
         "Trap: Assuming adiabatic work is always smaller (true only for expansion)."
@@ -1891,7 +1891,7 @@ export const c11Thermodynamics: ChapterPackage = {
         "4 times"
       ],
       "correctIndex": 3,
-      "solution": "TV^{γ−1} = constant ⇒ T₂/T₁ = 8^{2/3} = (2³)^{2/3} = 2² = 4.",
+      "solution": "TV^(γ−1) = constant ⇒ T₂/T₁ = 8^(2/3) = (2³)^(2/3) = 2² = 4.",
       "difficulty": "medium",
       "provenance": {
         "origin": "original",
@@ -2279,11 +2279,11 @@ export const c11Thermodynamics: ChapterPackage = {
       "options": [
         "TV^γ = constant",
         "pT^γ = constant",
-        "T p^{γ−1} = constant",
-        "T^γ p^{1−γ} = constant"
+        "T p^(γ−1) = constant",
+        "T^γ p^(1−γ) = constant"
       ],
       "correctIndex": 3,
-      "solution": "Eliminate V from pV^γ = const using V = nRT/p: p(T/p)^γ = const ⇒ p^{1−γ}T^γ = constant.",
+      "solution": "Eliminate V from pV^γ = const using V = nRT/p: p(T/p)^γ = const ⇒ p^(1−γ)T^γ = constant.",
       "difficulty": "medium",
       "provenance": {
         "origin": "original",

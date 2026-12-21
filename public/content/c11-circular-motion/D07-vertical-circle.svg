@@ -20,13 +20,13 @@
 <circle cx="240" cy="80" r="9" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
 <circle cx="240" cy="340" r="9" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
 <line x1="228" y1="90" x2="228" y2="142" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
-<text x="222" y="136" text-anchor="end" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">top</tspan></text>
+<text x="222" y="136" text-anchor="end" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">t</tspan>op</text>
 <line x1="252" y1="90" x2="252" y2="142" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
 <text x="258" y="136" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
 <line x1="252" y1="64" x2="320" y2="64" stroke="#a61b1b" stroke-width="2.2" marker-end="url(#ahr)"/>
-<text x="326" y="68" text-anchor="start" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">top</tspan> ≥ √(gr)</text>
+<text x="326" y="68" text-anchor="start" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">t</tspan>op ≥ √(gr)</text>
 <line x1="228" y1="330" x2="228" y2="268" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
-<text x="222" y="280" text-anchor="end" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">bottom</tspan></text>
+<text x="222" y="280" text-anchor="end" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">b</tspan>ottom</text>
 <line x1="252" y1="350" x2="252" y2="402" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
 <text x="258" y="398" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
 <line x1="228" y1="360" x2="160" y2="360" stroke="#a61b1b" stroke-width="2.2" marker-end="url(#ahr)"/>
@@ -34,7 +34,7 @@
 <text x="440" y="150" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">top: T + mg = mv²/r</text>
 <text x="440" y="180" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">bottom: T − mg = mu²/r</text>
 <text x="440" y="210" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">energy: u² = v² + 4gr</text>
-<text x="440" y="250" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">bottom</tspan> − T<tspan baseline-shift="sub" font-size="72%">top</tspan> = 6mg</text>
-<text x="330" y="440" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a string can only pull: T<tspan baseline-shift="sub" font-size="72%">top</tspan> ≥ 0</text>
+<text x="440" y="250" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">b</tspan>ottom − T<tspan baseline-shift="sub" font-size="72%">t</tspan>op = 6mg</text>
+<text x="330" y="440" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a string can only pull: T<tspan baseline-shift="sub" font-size="72%">t</tspan>op ≥ 0</text>
 <text x="652" y="464" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

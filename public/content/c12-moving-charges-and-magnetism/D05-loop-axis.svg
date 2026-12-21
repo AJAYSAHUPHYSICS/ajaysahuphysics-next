@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="355" viewBox="0 0 680 355" role="img" aria-labelledby="t d">
 <title id="t">Field on the axis of a circular current loop</title>
-<desc id="d">A circular loop of radius R seen obliquely, with current coming out of the page at the top of the loop and going into the page at the bottom. A point P lies on the axis a distance x from the centre. The field at P points along the axis, to the right, with magnitude μ₀IR²/2(R² + x²)^{3/2}.</desc>
+<desc id="d">A circular loop of radius R seen obliquely, with current coming out of the page at the top of the loop and going into the page at the bottom. A point P lies on the axis a distance x from the centre. The field at P points along the axis, to the right, with magnitude μ₀IR²/2(R² + x²)^(3/2).</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
 <marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
@@ -30,7 +30,7 @@
 <text x="520" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
 <line x1="180" y1="236" x2="470" y2="236" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
 <text x="325" y="228" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
-<text x="470" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B = μ₀IR²/2(R² + x²)<tspan baseline-shift="super" font-size="72%">3/2</tspan></text>
+<text x="470" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B = μ₀IR²/2(R² + x²)^(3/2)</text>
 <text x="470" y="100" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">centre: B = μ₀I/2R</text>
 <text x="340" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">right-hand thumb rule: fingers along I, thumb along B</text>
 <text x="672" y="349" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>

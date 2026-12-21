@@ -386,9 +386,9 @@ export const c11Oscillations: ChapterPackage = {
     {
       "id": "damped-oscillations",
       "heading": "Damped oscillations",
-      "body": "Real oscillations die away because of friction and air resistance. For a damping force proportional to velocity, F_d = −bv, the equation of motion m d²x/dt² + b dx/dt + kx = 0 has (for light damping) the solution\n\n  x = A₀e^{−bt/2m} cos(ω′t + φ), with ω′ = √(k/m − b²/4m²).\n\nThe amplitude decays exponentially with time constant 2m/b (Fig. D06), and the oscillation is slightly slower than undamped (ω′ < ω₀). Since E ∝ A², the energy decays as e^{−bt/m}, twice as fast as the amplitude.\n\nIf damping is strong enough (b ≥ 2√(km)), the system does not oscillate at all. Critical damping returns it to equilibrium fastest without overshooting — the aim in the design of car shock absorbers and the needles of moving-coil meters.",
+      "body": "Real oscillations die away because of friction and air resistance. For a damping force proportional to velocity, F_d = −bv, the equation of motion m d²x/dt² + b dx/dt + kx = 0 has (for light damping) the solution\n\n  x = A₀e^(−bt/2m) cos(ω′t + φ), with ω′ = √(k/m − b²/4m²).\n\nThe amplitude decays exponentially with time constant 2m/b (Fig. D06), and the oscillation is slightly slower than undamped (ω′ < ω₀). Since E ∝ A², the energy decays as e^(−bt/m), twice as fast as the amplitude.\n\nIf damping is strong enough (b ≥ 2√(km)), the system does not oscillate at all. Critical damping returns it to equilibrium fastest without overshooting — the aim in the design of car shock absorbers and the needles of moving-coil meters.",
       "points": [
-        "Amplitude ∝ e^{−bt/2m}; energy ∝ e^{−bt/m}.",
+        "Amplitude ∝ e^(−bt/2m); energy ∝ e^(−bt/m).",
         "ω′ = √(ω₀² − b²/4m²) < ω₀.",
         "Critical damping: quickest return without oscillation."
       ],
@@ -396,7 +396,7 @@ export const c11Oscillations: ChapterPackage = {
         {
           "id": "fig-d06-damped",
           "src": "/content/c11-oscillations/D06-damped.svg",
-          "alt": "Displacement against time for a lightly damped oscillator. The oscillations keep a nearly constant period, but their amplitude shrinks exponentially, staying inside a dashed envelope ±A₀e^{−bt/2m}.",
+          "alt": "Displacement against time for a lightly damped oscillator. The oscillations keep a nearly constant period, but their amplitude shrinks exponentially, staying inside a dashed envelope ±A₀e^(−bt/2m).",
           "provenance": {
             "origin": "original",
             "sources": [],
@@ -647,7 +647,7 @@ export const c11Oscillations: ChapterPackage = {
     },
     {
       "id": "sn-013",
-      "text": "Damped: A ∝ e^{−bt/2m}; E ∝ e^{−bt/m}.",
+      "text": "Damped: A ∝ e^(−bt/2m); E ∝ e^(−bt/m).",
       "ref": "damped-oscillations",
       "provenance": {
         "origin": "original",
@@ -1038,7 +1038,7 @@ export const c11Oscillations: ChapterPackage = {
     {
       "id": "f-damped",
       "label": "Damped oscillation",
-      "expression": "x = A₀e^{−bt/2m} cos(ω′t + φ); ω′ = √(k/m − b²/4m²)",
+      "expression": "x = A₀e^(−bt/2m) cos(ω′t + φ); ω′ = √(k/m − b²/4m²)",
       "variables": [
         {
           "symbol": "b",
@@ -1607,11 +1607,11 @@ export const c11Oscillations: ChapterPackage = {
       "level": "jee-advanced",
       "problem": "A lightly damped oscillator loses half its amplitude in 10 s. How long does it take to lose half its energy?",
       "steps": [
-        "Given: A ∝ e^{−bt/2m}; A halves in 10 s",
+        "Given: A ∝ e^(−bt/2m); A halves in 10 s",
         "Required: t for E to halve",
-        "Principle: E ∝ A² ∝ e^{−bt/m}. — Energy decays twice as fast as amplitude.",
-        "e^{−b(10)/2m} = ½ ⇒ b/2m = ln 2/10.",
-        "E halves when e^{−bt/m} = ½ ⇒ t = ln 2/(b/m) = 10/2 = 5 s.",
+        "Principle: E ∝ A² ∝ e^(−bt/m). — Energy decays twice as fast as amplitude.",
+        "e^(−b(10)/2m) = ½ ⇒ b/2m = ln 2/10.",
+        "E halves when e^(−bt/m) = ½ ⇒ t = ln 2/(b/m) = 10/2 = 5 s.",
         "Alternative: When A falls to A/√2, E falls to E/2: half the time of a halving.",
         "Trap: Assuming energy also halves in 10 s."
       ],
@@ -2120,7 +2120,7 @@ export const c11Oscillations: ChapterPackage = {
       "options": [
         "x = 2 sin ωt + 3 cos ωt",
         "x = sin ωt + sin 2ωt",
-        "x = e^{−ωt}",
+        "x = e^(−ωt)",
         "x = ωt sin ωt"
       ],
       "correctIndex": 0,

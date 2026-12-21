@@ -262,9 +262,9 @@ export const c12MovingChargesAndMagnetism: ChapterPackage = {
     {
       "id": "circular-loop",
       "heading": "Field of a circular current loop",
-      "body": "For a circular loop of radius R carrying current I, the field at a point on its axis, a distance x from the centre, is\n\n  B = μ₀IR²/[2(R² + x²)^{3/2}], along the axis.\n\nAt the centre (x = 0) this becomes\n\n  B = μ₀I/(2R), and for N turns μ₀NI/(2R).\n\nFar along the axis (x ≫ R), B ≈ μ₀IR²/(2x³) = (μ₀/4π)(2m/x³), where m = IπR² is the loop's magnetic moment — the same form as the axial field of an electric dipole. A current loop is a magnetic dipole.\n\nCircular arc. An arc of the same radius subtending an angle φ (in radians) at the centre contributes the fraction φ/2π of the full-loop field:\n\n  B = μ₀Iφ/(4πR).\n\nA semicircle gives μ₀I/(4R). Straight wires pointing at the centre contribute nothing there (θ = 0 for every element).\n\nThe direction is given by the right-hand thumb rule: curl the fingers of the right hand in the direction of the current; the thumb points along B⃗ through the loop.\n\nDerivation — Field on the axis of a circular loop\n1. Take an element dl at the top of the loop. Its distance to P is s = √(R² + x²), and dl⃗ ⟂ s⃗, so dB = (μ₀/4π)I dl/s², directed perpendicular to s⃗.\n2. Resolve dB along the axis and perpendicular to it. The perpendicular components from diametrically opposite elements cancel.\n3. The axial component is dB × (R/s). Adding over the whole loop (∮dl = 2πR): B = (μ₀/4π)(I/s²)(R/s)(2πR).\n4. B = μ₀IR²/(2s³) = μ₀IR²/[2(R² + x²)^{3/2}].\nResult: B = μ₀IR²/2(R² + x²)^{3/2}; at the centre μ₀I/2R.",
+      "body": "For a circular loop of radius R carrying current I, the field at a point on its axis, a distance x from the centre, is\n\n  B = μ₀IR²/[2(R² + x²)^(3/2)], along the axis.\n\nAt the centre (x = 0) this becomes\n\n  B = μ₀I/(2R), and for N turns μ₀NI/(2R).\n\nFar along the axis (x ≫ R), B ≈ μ₀IR²/(2x³) = (μ₀/4π)(2m/x³), where m = IπR² is the loop's magnetic moment — the same form as the axial field of an electric dipole. A current loop is a magnetic dipole.\n\nCircular arc. An arc of the same radius subtending an angle φ (in radians) at the centre contributes the fraction φ/2π of the full-loop field:\n\n  B = μ₀Iφ/(4πR).\n\nA semicircle gives μ₀I/(4R). Straight wires pointing at the centre contribute nothing there (θ = 0 for every element).\n\nThe direction is given by the right-hand thumb rule: curl the fingers of the right hand in the direction of the current; the thumb points along B⃗ through the loop.\n\nDerivation — Field on the axis of a circular loop\n1. Take an element dl at the top of the loop. Its distance to P is s = √(R² + x²), and dl⃗ ⟂ s⃗, so dB = (μ₀/4π)I dl/s², directed perpendicular to s⃗.\n2. Resolve dB along the axis and perpendicular to it. The perpendicular components from diametrically opposite elements cancel.\n3. The axial component is dB × (R/s). Adding over the whole loop (∮dl = 2πR): B = (μ₀/4π)(I/s²)(R/s)(2πR).\n4. B = μ₀IR²/(2s³) = μ₀IR²/[2(R² + x²)^(3/2)].\nResult: B = μ₀IR²/2(R² + x²)^(3/2); at the centre μ₀I/2R.",
       "points": [
-        "Axis: B = μ₀IR²/2(R² + x²)^{3/2}; centre μ₀NI/2R.",
+        "Axis: B = μ₀IR²/2(R² + x²)^(3/2); centre μ₀NI/2R.",
         "Arc of angle φ: B = μ₀Iφ/4πR; semicircle μ₀I/4R.",
         "Far field ∝ 1/x³: a loop is a magnetic dipole, m = IA.",
         "Right-hand thumb rule gives the direction."
@@ -273,7 +273,7 @@ export const c12MovingChargesAndMagnetism: ChapterPackage = {
         {
           "id": "fig-d05-loop-axis",
           "src": "/content/c12-moving-charges-and-magnetism/D05-loop-axis.svg",
-          "alt": "A circular loop of radius R seen obliquely, with current coming out of the page at the top of the loop and going into the page at the bottom. A point P lies on the axis a distance x from the centre. The field at P points along the axis, to the right, with magnitude μ₀IR²/2(R² + x²)^{3/2}.",
+          "alt": "A circular loop of radius R seen obliquely, with current coming out of the page at the top of the loop and going into the page at the bottom. A point P lies on the axis a distance x from the centre. The field at P points along the axis, to the right, with magnitude μ₀IR²/2(R² + x²)^(3/2).",
           "provenance": {
             "origin": "original",
             "sources": [],
@@ -918,7 +918,7 @@ export const c12MovingChargesAndMagnetism: ChapterPackage = {
     {
       "id": "f-loop-axis",
       "label": "Circular loop and arc",
-      "expression": "axis: B = μ₀IR²/2(R² + x²)^{3/2}; centre μ₀NI/2R; arc μ₀Iφ/4πR",
+      "expression": "axis: B = μ₀IR²/2(R² + x²)^(3/2); centre μ₀NI/2R; arc μ₀Iφ/4πR",
       "variables": [
         {
           "symbol": "R",
@@ -1494,11 +1494,11 @@ export const c12MovingChargesAndMagnetism: ChapterPackage = {
       "steps": [
         "Given: R = 0.1 m; I = 5 A; x = 0.1 m",
         "Required: B",
-        "Principle: B = μ₀IR²/2(R² + x²)^{3/2}. — Only the axial components of the elements' fields add.",
-        "R² + x² = 0.02 m²; (0.02)^{3/2} = 2.83 × 10⁻³ m³.",
+        "Principle: B = μ₀IR²/2(R² + x²)^(3/2). — Only the axial components of the elements' fields add.",
+        "R² + x² = 0.02 m²; (0.02)^(3/2) = 2.83 × 10⁻³ m³.",
         "B = 4π × 10⁻⁷ × 5 × 0.01/(2 × 2.83 × 10⁻³) ≈ 1.11 × 10⁻⁵ T.",
         "At the centre B₀ = μ₀I/2R = 3.14 × 10⁻⁵ T; B/B₀ = 1/2√2 ≈ 0.354.",
-        "Alternative: B/B₀ = [R²/(R² + x²)]^{3/2} = (1/2)^{3/2}.",
+        "Alternative: B/B₀ = [R²/(R² + x²)]^(3/2) = (1/2)^(3/2).",
         "Trap: Forgetting the power 3/2."
       ],
       "answer": "1.11 × 10⁻⁵ T",

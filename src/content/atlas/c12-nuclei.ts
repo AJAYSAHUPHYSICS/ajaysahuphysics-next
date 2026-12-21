@@ -22,7 +22,7 @@ export const c12Nuclei: ChapterPackage = {
     "summary": "The nucleus holds almost all the mass of an atom in about a million-millionth of its volume. This chapter looks inside it: what nuclei are made of and how their size and density follow a simple rule; how Einstein's E = mc² shows up as a measurable mass defect; how the binding energy per nucleon varies across the elements and why that makes both splitting heavy nuclei (fission) and joining light ones (fusion) release energy; and what kind of force can hold protons together against their electric repulsion. A final part (not in the CBSE 2025-26 syllabus; coverage in NEET, JEE Main and JEE Advanced pending official confirmation) treats radioactive decay — the α, β and γ processes and the exponential decay law with its half-life and mean life.",
     "learningOutcomes": [
       "Describe the composition of nuclei and use the notation A, Z and N; distinguish isotopes, isobars and isotones.",
-      "Use R = R₀A^{1/3} and show that nuclear density is the same for all nuclei.",
+      "Use R = R₀A^(1/3) and show that nuclear density is the same for all nuclei.",
       "Convert between mass and energy using E = mc² and 1 u = 931.5 MeV/c².",
       "Calculate mass defect, binding energy and binding energy per nucleon.",
       "Explain the binding-energy curve and use it to account for energy release in fission and fusion.",
@@ -105,9 +105,9 @@ export const c12Nuclei: ChapterPackage = {
     {
       "id": "nuclear-size",
       "heading": "Size and density of nuclei",
-      "body": "Scattering experiments with fast electrons and α particles show that nuclei are roughly spherical, with radius\n\n  R = R₀A^{1/3}, R₀ ≈ 1.2 fm (1 fm = 10⁻¹⁵ m).\n\nSo the volume (4/3)πR³ is proportional to A: each nucleon takes up about the same space, as in a drop of liquid. A ²⁷Al nucleus has R ≈ 3.6 fm; ²³⁸U about 7.4 fm.\n\nBecause volume and mass are both proportional to A, the density of nuclear matter is the same for all nuclei, about 2.3 × 10¹⁷ kg m⁻³ — some 10¹⁴ times the density of water. A matchbox of nuclear matter would weigh billions of tonnes; neutron stars are made of matter close to this density.\n\nDerivation — Nuclear density is independent of A\n1. Mass of a nucleus ≈ A m_u, where m_u ≈ 1.66 × 10⁻²⁷ kg (nucleon mass ≈ 1 u).\n2. Volume V = (4/3)πR³ = (4/3)πR₀³A.\n3. Density ρ = A m_u/[(4/3)πR₀³A] = 3m_u/(4πR₀³): A cancels.\n4. With R₀ = 1.2 × 10⁻¹⁵ m: ρ = 3 × 1.66 × 10⁻²⁷/(4π × 1.728 × 10⁻⁴⁵) ≈ 2.3 × 10¹⁷ kg m⁻³.\nResult: ρ = 3m_u/(4πR₀³) ≈ 2.3 × 10¹⁷ kg m⁻³ for every nucleus.",
+      "body": "Scattering experiments with fast electrons and α particles show that nuclei are roughly spherical, with radius\n\n  R = R₀A^(1/3), R₀ ≈ 1.2 fm (1 fm = 10⁻¹⁵ m).\n\nSo the volume (4/3)πR³ is proportional to A: each nucleon takes up about the same space, as in a drop of liquid. A ²⁷Al nucleus has R ≈ 3.6 fm; ²³⁸U about 7.4 fm.\n\nBecause volume and mass are both proportional to A, the density of nuclear matter is the same for all nuclei, about 2.3 × 10¹⁷ kg m⁻³ — some 10¹⁴ times the density of water. A matchbox of nuclear matter would weigh billions of tonnes; neutron stars are made of matter close to this density.\n\nDerivation — Nuclear density is independent of A\n1. Mass of a nucleus ≈ A m_u, where m_u ≈ 1.66 × 10⁻²⁷ kg (nucleon mass ≈ 1 u).\n2. Volume V = (4/3)πR³ = (4/3)πR₀³A.\n3. Density ρ = A m_u/[(4/3)πR₀³A] = 3m_u/(4πR₀³): A cancels.\n4. With R₀ = 1.2 × 10⁻¹⁵ m: ρ = 3 × 1.66 × 10⁻²⁷/(4π × 1.728 × 10⁻⁴⁵) ≈ 2.3 × 10¹⁷ kg m⁻³.\nResult: ρ = 3m_u/(4πR₀³) ≈ 2.3 × 10¹⁷ kg m⁻³ for every nucleus.",
       "points": [
-        "R = R₀A^{1/3}; R₀ ≈ 1.2 fm.",
+        "R = R₀A^(1/3); R₀ ≈ 1.2 fm.",
         "Volume ∝ A.",
         "Nuclear density ≈ 2.3 × 10¹⁷ kg m⁻³, independent of A."
       ],
@@ -115,7 +115,7 @@ export const c12Nuclei: ChapterPackage = {
         {
           "id": "fig-d01-nuclear-radius",
           "src": "/content/c12-nuclei/D01-nuclear-radius.svg",
-          "alt": "Graph of nuclear radius R in femtometres against mass number A from 0 to 250. The curve R = 1.2 A^{1/3} fm rises steeply at first and then more slowly. Points mark ⁴He (about 1.9 fm), ¹⁶O (3.0 fm), ⁵⁶Fe (4.6 fm), ¹²⁰Sn (5.9 fm) and ²³⁸U (7.4 fm).",
+          "alt": "Graph of nuclear radius R in femtometres against mass number A from 0 to 250. The curve R = 1.2 A^(1/3) fm rises steeply at first and then more slowly. Points mark ⁴He (about 1.9 fm), ¹⁶O (3.0 fm), ⁵⁶Fe (4.6 fm), ¹²⁰Sn (5.9 fm) and ²³⁸U (7.4 fm).",
           "provenance": {
             "origin": "original",
             "sources": [],
@@ -330,7 +330,7 @@ export const c12Nuclei: ChapterPackage = {
     {
       "id": "decay-modes",
       "heading": "Radioactive decay processes",
-      "body": "Unstable nuclei change spontaneously into other nuclei by emitting radiation — radioactivity, discovered by Becquerel in 1896. The three common types:\n\n- α decay — emission of a ⁴He nucleus: ᴬ_Z X → ᴬ⁻⁴_{Z−2} Y + ⁴₂He. Typical of heavy nuclei (²³⁸U, ²²⁶Ra). α particles are strongly ionising and stopped by a sheet of paper.\n- β⁻ decay — a neutron in the nucleus changes into a proton, emitting an electron and an antineutrino: n → p + e⁻ + ν̄. A is unchanged, Z increases by 1. β⁺ decay — a proton changes into a neutron, emitting a positron and a neutrino: Z decreases by 1. β particles are stopped by a few millimetres of aluminium.\n- γ decay — an excited nucleus drops to a lower energy state by emitting a high-energy photon; A and Z are unchanged. γ rays are the most penetrating and need thick lead or concrete.\n\nIn every decay, charge, nucleon number, energy and momentum are conserved. The kinetic energy released (Q) is shared between the products: in α decay the α particle, being much lighter than the daughter, takes almost all of it, a fraction (A − 4)/A. In β decay the energy is shared three ways, which is why β particles have a continuous range of energies — the observation that led Pauli to propose the neutrino.",
+      "body": "Unstable nuclei change spontaneously into other nuclei by emitting radiation — radioactivity, discovered by Becquerel in 1896. The three common types:\n\n- α decay — emission of a ⁴He nucleus: ᴬ_Z X → ᴬ⁻⁴_(Z−2) Y + ⁴₂He. Typical of heavy nuclei (²³⁸U, ²²⁶Ra). α particles are strongly ionising and stopped by a sheet of paper.\n- β⁻ decay — a neutron in the nucleus changes into a proton, emitting an electron and an antineutrino: n → p + e⁻ + ν̄. A is unchanged, Z increases by 1. β⁺ decay — a proton changes into a neutron, emitting a positron and a neutrino: Z decreases by 1. β particles are stopped by a few millimetres of aluminium.\n- γ decay — an excited nucleus drops to a lower energy state by emitting a high-energy photon; A and Z are unchanged. γ rays are the most penetrating and need thick lead or concrete.\n\nIn every decay, charge, nucleon number, energy and momentum are conserved. The kinetic energy released (Q) is shared between the products: in α decay the α particle, being much lighter than the daughter, takes almost all of it, a fraction (A − 4)/A. In β decay the energy is shared three ways, which is why β particles have a continuous range of energies — the observation that led Pauli to propose the neutrino.",
       "points": [
         "α: A − 4, Z − 2.",
         "β⁻: Z + 1 (n → p + e⁻ + ν̄); β⁺: Z − 1.",
@@ -354,9 +354,9 @@ export const c12Nuclei: ChapterPackage = {
     {
       "id": "decay-law",
       "heading": "The law of radioactive decay",
-      "body": "Radioactive decay is random: we cannot say when a particular nucleus will decay, but each nucleus has the same probability per unit time of decaying, the decay constant λ. In a sample of N nuclei the number decaying per second is therefore proportional to N:\n\n  dN/dt = −λN, giving N = N₀e^{−λt}.\n\nThe activity R = −dN/dt = λN is the decay rate; it falls exponentially in the same way, R = R₀e^{−λt}. Its SI unit is the becquerel (1 Bq = 1 decay per second); the older curie is 1 Ci = 3.7 × 10¹⁰ Bq.\n\n- The half-life T½ is the time for half the nuclei (and the activity) to decay: T½ = ln 2/λ = 0.693/λ. After n half-lives, N = N₀/2ⁿ.\n- The mean life τ is the average lifetime of a nucleus: τ = 1/λ, so T½ = 0.693τ. After one mean life, N = N₀/e ≈ 0.37N₀.\n\nHalf-lives range from fractions of a microsecond to billions of years (²³⁸U: 4.5 × 10⁹ years), and are not affected by temperature, pressure or chemical combination.\n\nDerivation — Exponential decay, half-life and mean life\n1. Rate of decay ∝ number present: dN/dt = −λN.\n2. Separate variables: dN/N = −λ dt; integrate from N₀ at t = 0: ln(N/N₀) = −λt, so N = N₀e^{−λt}.\n3. Half-life: N₀/2 = N₀e^{−λT½} ⇒ λT½ = ln 2 ⇒ T½ = 0.693/λ.\n4. Mean life: τ = (1/N₀)∫₀^∞ t λN dt = ∫₀^∞ λt e^{−λt} dt = 1/λ.\nResult: N = N₀e^{−λt}; T½ = ln 2/λ; τ = 1/λ = T½/0.693.",
+      "body": "Radioactive decay is random: we cannot say when a particular nucleus will decay, but each nucleus has the same probability per unit time of decaying, the decay constant λ. In a sample of N nuclei the number decaying per second is therefore proportional to N:\n\n  dN/dt = −λN, giving N = N₀e^(−λt).\n\nThe activity R = −dN/dt = λN is the decay rate; it falls exponentially in the same way, R = R₀e^(−λt). Its SI unit is the becquerel (1 Bq = 1 decay per second); the older curie is 1 Ci = 3.7 × 10¹⁰ Bq.\n\n- The half-life T½ is the time for half the nuclei (and the activity) to decay: T½ = ln 2/λ = 0.693/λ. After n half-lives, N = N₀/2ⁿ.\n- The mean life τ is the average lifetime of a nucleus: τ = 1/λ, so T½ = 0.693τ. After one mean life, N = N₀/e ≈ 0.37N₀.\n\nHalf-lives range from fractions of a microsecond to billions of years (²³⁸U: 4.5 × 10⁹ years), and are not affected by temperature, pressure or chemical combination.\n\nDerivation — Exponential decay, half-life and mean life\n1. Rate of decay ∝ number present: dN/dt = −λN.\n2. Separate variables: dN/N = −λ dt; integrate from N₀ at t = 0: ln(N/N₀) = −λt, so N = N₀e^(−λt).\n3. Half-life: N₀/2 = N₀e^(−λT½) ⇒ λT½ = ln 2 ⇒ T½ = 0.693/λ.\n4. Mean life: τ = (1/N₀)∫₀^∞ t λN dt = ∫₀^∞ λt e^(−λt) dt = 1/λ.\nResult: N = N₀e^(−λt); T½ = ln 2/λ; τ = 1/λ = T½/0.693.",
       "points": [
-        "N = N₀e^{−λt}; R = λN.",
+        "N = N₀e^(−λt); R = λN.",
         "T½ = 0.693/λ; τ = 1/λ.",
         "After n half-lives: N₀/2ⁿ.",
         "1 Bq = 1 s⁻¹; 1 Ci = 3.7 × 10¹⁰ Bq."
@@ -427,7 +427,7 @@ export const c12Nuclei: ChapterPackage = {
     },
     {
       "id": "sn-003",
-      "text": "R = 1.2 A^{1/3} fm.",
+      "text": "R = 1.2 A^(1/3) fm.",
       "ref": "nuclear-size",
       "provenance": {
         "origin": "original",
@@ -592,7 +592,7 @@ export const c12Nuclei: ChapterPackage = {
     },
     {
       "id": "sn-014",
-      "text": "N = N₀e^{−λt}; R = λN.",
+      "text": "N = N₀e^(−λt); R = λN.",
       "ref": "decay-law",
       "provenance": {
         "origin": "original",
@@ -655,7 +655,7 @@ export const c12Nuclei: ChapterPackage = {
     {
       "id": "f-nuclear-radius",
       "label": "Nuclear radius",
-      "expression": "R = R₀A^{1/3}, R₀ ≈ 1.2 fm",
+      "expression": "R = R₀A^(1/3), R₀ ≈ 1.2 fm",
       "variables": [
         {
           "symbol": "R",
@@ -920,7 +920,7 @@ export const c12Nuclei: ChapterPackage = {
     {
       "id": "f-half-life",
       "label": "Half-life and mean life",
-      "expression": "T½ = ln 2/λ = 0.693/λ; τ = 1/λ; N = N₀(½)^{t/T½}",
+      "expression": "T½ = ln 2/λ = 0.693/λ; τ = 1/λ; N = N₀(½)^(t/T½)",
       "variables": [
         {
           "symbol": "T½",
@@ -1040,8 +1040,8 @@ export const c12Nuclei: ChapterPackage = {
       "steps": [
         "Given: A = 27; R₀ = 1.2 fm",
         "Required: R",
-        "Principle: R = R₀A^{1/3}. — Nuclear volume is proportional to A.",
-        "A^{1/3} = 27^{1/3} = 3.",
+        "Principle: R = R₀A^(1/3). — Nuclear volume is proportional to A.",
+        "A^(1/3) = 27^(1/3) = 3.",
         "R = 1.2 × 3 = 3.6 fm.",
         "Alternative: That is 3.6 × 10⁻¹⁵ m, about 1/30 000 of the atom's radius.",
         "Trap: Using R ∝ A, giving 32 fm."
@@ -1070,8 +1070,8 @@ export const c12Nuclei: ChapterPackage = {
       "steps": [
         "Given: A₁ = 64; A₂ = 27",
         "Required: R₁/R₂",
-        "Principle: R ∝ A^{1/3}. — R₀ cancels in the ratio.",
-        "R₁/R₂ = (64/27)^{1/3}.",
+        "Principle: R ∝ A^(1/3). — R₀ cancels in the ratio.",
+        "R₁/R₂ = (64/27)^(1/3).",
         "= 4/3 ≈ 1.33.",
         "Alternative: The volume ratio is 64/27 ≈ 2.37, the same as the mass-number ratio.",
         "Trap: Writing 64/27 for the radius ratio."
@@ -1375,7 +1375,7 @@ export const c12Nuclei: ChapterPackage = {
       "steps": [
         "Given: λ = 0.0231 day⁻¹",
         "Required: T½, τ",
-        "Principle: T½ = 0.693/λ; τ = 1/λ. — Both follow from N = N₀e^{−λt}.",
+        "Principle: T½ = 0.693/λ; τ = 1/λ. — Both follow from N = N₀e^(−λt).",
         "T½ = 0.693/0.0231 = 30.0 days.",
         "τ = 1/0.0231 = 43.3 days.",
         "Alternative: The mean life is always 1.44 times the half-life.",
@@ -1405,7 +1405,7 @@ export const c12Nuclei: ChapterPackage = {
       "steps": [
         "Given: T½ = 5.0 days; t = 20 days",
         "Required: N/N₀",
-        "Principle: N/N₀ = (½)^{t/T½}. — Each half-life halves what remains.",
+        "Principle: N/N₀ = (½)^(t/T½). — Each half-life halves what remains.",
         "t/T½ = 20/5 = 4.",
         "N/N₀ = (½)⁴ = 1/16 = 0.0625.",
         "Alternative: So 15/16 (93.75%) of the nuclei have decayed.",
@@ -1499,7 +1499,7 @@ export const c12Nuclei: ChapterPackage = {
       "steps": [
         "Given: R/R₀ = 0.10; T½ = 5730 y",
         "Required: t",
-        "Principle: R = R₀e^{−λt} ⇒ t = (T½/ln 2) ln(R₀/R). — Living wood keeps its ¹⁴C topped up; after death it simply decays.",
+        "Principle: R = R₀e^(−λt) ⇒ t = (T½/ln 2) ln(R₀/R). — Living wood keeps its ¹⁴C topped up; after death it simply decays.",
         "ln(R₀/R) = ln 10 = 2.303.",
         "t = 5730 × 2.303/0.693 = 1.90 × 10⁴ years.",
         "Alternative: Check: between 3 half-lives (12.5%, 17 190 y) and 4 half-lives (6.25%, 22 920 y). ✓",
@@ -1564,7 +1564,7 @@ export const c12Nuclei: ChapterPackage = {
         "2.4 fm"
       ],
       "correctIndex": 0,
-      "solution": "R = R₀A^{1/3} = 1.2 × 64^{1/3} = 1.2 × 4 = 4.8 fm.",
+      "solution": "R = R₀A^(1/3) = 1.2 × 64^(1/3) = 1.2 × 4 = 4.8 fm.",
       "difficulty": "easy",
       "provenance": {
         "origin": "original",
@@ -1590,7 +1590,7 @@ export const c12Nuclei: ChapterPackage = {
         "2.5"
       ],
       "correctIndex": 3,
-      "solution": "R ∝ A^{1/3}: (125/8)^{1/3} = 5/2 = 2.5.",
+      "solution": "R ∝ A^(1/3): (125/8)^(1/3) = 5/2 = 2.5.",
       "difficulty": "easy",
       "provenance": {
         "origin": "original",
@@ -1608,7 +1608,7 @@ export const c12Nuclei: ChapterPackage = {
       "number": 4,
       "level": "neet",
       "label": "NEET-style practice question",
-      "question": "Assertion (A): The density of nuclear matter is nearly the same for all nuclei.\n\nReason (R): Since R ∝ A^{1/3}, the volume of a nucleus is proportional to its mass number.",
+      "question": "Assertion (A): The density of nuclear matter is nearly the same for all nuclei.\n\nReason (R): Since R ∝ A^(1/3), the volume of a nucleus is proportional to its mass number.",
       "options": [
         "Both A and R are true, and R is the correct explanation of A.",
         "Both A and R are true, but R is not the correct explanation of A.",
@@ -2248,7 +2248,7 @@ export const c12Nuclei: ChapterPackage = {
     },
     {
       "id": "rev-02",
-      "text": "R = R₀A^{1/3}; constant density (derivation).",
+      "text": "R = R₀A^(1/3); constant density (derivation).",
       "provenance": {
         "origin": "original",
         "sources": [],

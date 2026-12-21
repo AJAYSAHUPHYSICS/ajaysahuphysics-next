@@ -32,10 +32,10 @@
 <line x1="320" y1="146.79" x2="290" y2="94.83" stroke="#2e7d32" stroke-width="2.6" marker-end="url(#ahk)"/>
 <text x="282" y="102.83" text-anchor="end" font-size="14" font-weight="bold" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">B</tspan></text>
 <line x1="320" y1="146.79" x2="320" y2="42.87" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
-<text x="330" y="48.87" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">net</tspan></text>
+<text x="330" y="48.87" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">n</tspan>et</text>
 <text x="470" y="150" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">A</tspan> = F<tspan baseline-shift="sub" font-size="72%">B</tspan> = kq²/a²</text>
 <text x="470" y="176" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">angle between them = 60°</text>
-<text x="470" y="202" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">net</tspan> = 2F cos 30° = √3 kq²/a²</text>
+<text x="470" y="202" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F<tspan baseline-shift="sub" font-size="72%">n</tspan>et = 2F cos 30° = √3 kq²/a²</text>
 <text x="350" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">forces from A and B add as vectors at C</text>
 <text x="692" y="394" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

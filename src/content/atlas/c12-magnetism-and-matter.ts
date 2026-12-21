@@ -1607,7 +1607,7 @@ export const c12MagnetismAndMatter: ChapterPackage = {
         "On the equatorial line: (μ₀/4π)m/r³ = B_H ⇒ r³ = 10⁻⁷ × 2.8/3.5 × 10⁻⁵ = 8 × 10⁻³ m³.",
         "r = 0.2 m = 20 cm, on both sides along the east–west line.",
         "Reversed (N to the south), the axial field opposes B_H: r³ = 2 × 10⁻⁷ × 2.8/3.5 × 10⁻⁵ = 0.016 m³, so r ≈ 25.2 cm along the axis.",
-        "Alternative: The ratio of the two distances is 2^{1/3} ≈ 1.26, because the axial field is twice the equatorial field.",
+        "Alternative: The ratio of the two distances is 2^(1/3) ≈ 1.26, because the axial field is twice the equatorial field.",
         "Trap: Placing the neutral points on the axis when N points north."
       ],
       "answer": "20 cm (25.2 cm on the axis if reversed)",

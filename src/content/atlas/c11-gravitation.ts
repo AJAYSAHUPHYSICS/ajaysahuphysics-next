@@ -216,10 +216,10 @@ export const c11Gravitation: ChapterPackage = {
     {
       "id": "gravitational-field",
       "heading": "Gravitational field",
-      "body": "The gravitational field (intensity) at a point is the force per unit mass on a small test mass placed there:\n\n  E⃗ = F⃗/m.\n\nIt is a vector field measured in N kg⁻¹ (= m s⁻²). For a point mass M it is GM/r² directed toward M. Fields from several masses add vectorially.\n\nField of a ring on its axis. A uniform ring of mass M and radius R, at a distance x along its axis: components perpendicular to the axis cancel by symmetry, leaving\n\n  E = GMx/(R² + x²)^{3/2},  directed toward the centre.\n\nE = 0 at the centre (x = 0) and far away; it is maximum at x = R/√2.\n\nInside a cavity. If a spherical cavity is cut from a uniform sphere, the field inside the cavity is uniform: E⃗ = −(4/3)πGρ d⃗, where d⃗ is the vector from the sphere's centre to the cavity's centre — magnitude (4/3)πGρd, directed parallel to the line from the cavity's centre toward the sphere's centre (superpose the full sphere with a negative-density small sphere).",
+      "body": "The gravitational field (intensity) at a point is the force per unit mass on a small test mass placed there:\n\n  E⃗ = F⃗/m.\n\nIt is a vector field measured in N kg⁻¹ (= m s⁻²). For a point mass M it is GM/r² directed toward M. Fields from several masses add vectorially.\n\nField of a ring on its axis. A uniform ring of mass M and radius R, at a distance x along its axis: components perpendicular to the axis cancel by symmetry, leaving\n\n  E = GMx/(R² + x²)^(3/2),  directed toward the centre.\n\nE = 0 at the centre (x = 0) and far away; it is maximum at x = R/√2.\n\nInside a cavity. If a spherical cavity is cut from a uniform sphere, the field inside the cavity is uniform: E⃗ = −(4/3)πGρ d⃗, where d⃗ is the vector from the sphere's centre to the cavity's centre — magnitude (4/3)πGρd, directed parallel to the line from the cavity's centre toward the sphere's centre (superpose the full sphere with a negative-density small sphere).",
       "points": [
         "E⃗ = F⃗/m (N kg⁻¹); point mass: GM/r².",
-        "Ring on axis: E = GMx/(R² + x²)^{3/2}; maximum at x = R/√2.",
+        "Ring on axis: E = GMx/(R² + x²)^(3/2); maximum at x = R/√2.",
         "Cavity in a uniform sphere: uniform field −(4/3)πGρd⃗ (d⃗ from the sphere's centre to the cavity's centre)."
       ],
       "formulaRefs": [
@@ -589,7 +589,7 @@ export const c11Gravitation: ChapterPackage = {
     },
     {
       "id": "sn-008",
-      "text": "Ring on axis: E = GMx/(R² + x²)^{3/2}, maximum at x = R/√2.",
+      "text": "Ring on axis: E = GMx/(R² + x²)^(3/2), maximum at x = R/√2.",
       "ref": "gravitational-field",
       "provenance": {
         "origin": "original",
@@ -1027,7 +1027,7 @@ export const c11Gravitation: ChapterPackage = {
     {
       "id": "f-field-ring",
       "label": "Field on the axis of a ring",
-      "expression": "E = GMx/(R² + x²)^{3/2}",
+      "expression": "E = GMx/(R² + x²)^(3/2)",
       "variables": [
         {
           "symbol": "x",
@@ -1639,7 +1639,7 @@ export const c11Gravitation: ChapterPackage = {
         "Principle: r³ = GMT²/4π². — Its period must equal the Earth's rotation period.",
         "r³ = 4.0 × 10¹⁴ × 7.465 × 10⁹/39.48 ≈ 7.56 × 10²² m³.",
         "r ≈ 4.23 × 10⁷ m ≈ 42 300 km; h ≈ 35 900 km.",
-        "Alternative: Kepler III against a near-surface orbit (r = R, T ≈ 84 min): r = R(1440/84)^{2/3} ≈ 6.6R.",
+        "Alternative: Kepler III against a near-surface orbit (r = R, T ≈ 84 min): r = R(1440/84)^(2/3) ≈ 6.6R.",
         "Trap: Quoting r as the height."
       ],
       "answer": "4.23 × 10⁷ m; h ≈ 35 900 km",
@@ -1698,7 +1698,7 @@ export const c11Gravitation: ChapterPackage = {
         "Given: r_p = 4r_e; T_e = 1 year",
         "Required: T_p",
         "Principle: T² ∝ r³. — Both orbit the same Sun.",
-        "T_p/T_e = (4)^{3/2} = 8.",
+        "T_p/T_e = (4)^(3/2) = 8.",
         "T_p = 8 years.",
         "Alternative: Each doubling of r multiplies T by 2√2: 2√2 × 2√2 = 8.",
         "Trap: Writing T ∝ r (4 years) or T ∝ r² (16 years)."
@@ -1788,10 +1788,10 @@ export const c11Gravitation: ChapterPackage = {
       "steps": [
         "Given: ring M, R",
         "Required: x for E_max and V there",
-        "Principle: E = GMx/(R² + x²)^{3/2}; V = −GM/√(R² + x²). — Every element is the same distance from an axial point.",
+        "Principle: E = GMx/(R² + x²)^(3/2); V = −GM/√(R² + x²). — Every element is the same distance from an axial point.",
         "dE/dx = 0 ⇒ (R² + x²) − 3x² = 0 ⇒ x = R/√2 ≈ 0.707R.",
         "At x = R/√2: √(R² + x²) = R√1.5, so V = −GM/(1.225R) ≈ −0.816GM/R.",
-        "E_max = GM(R/√2)/(1.5R²)^{3/2} = 2GM/(3√3R²) ≈ 0.385GM/R².",
+        "E_max = GM(R/√2)/(1.5R²)^(3/2) = 2GM/(3√3R²) ≈ 0.385GM/R².",
         "Alternative: E = −dV/dx with V = −GM/√(R² + x²) gives the same field.",
         "Trap: Putting x = R."
       ],
@@ -2050,7 +2050,7 @@ export const c11Gravitation: ChapterPackage = {
         "1 : 2"
       ],
       "correctIndex": 2,
-      "solution": "v = √(GM/r) ∝ r^{−1/2}. v₁/v₂ = √(4r/r) = 2.",
+      "solution": "v = √(GM/r) ∝ r^(−1/2). v₁/v₂ = √(4r/r) = 2.",
       "difficulty": "easy",
       "provenance": {
         "origin": "original",
@@ -2076,7 +2076,7 @@ export const c11Gravitation: ChapterPackage = {
         "1 : 8"
       ],
       "correctIndex": 3,
-      "solution": "T ∝ r^{3/2}: (1/4)^{3/2} = 1/8.",
+      "solution": "T ∝ r^(3/2): (1/4)^(3/2) = 1/8.",
       "difficulty": "medium",
       "provenance": {
         "origin": "original",
@@ -2489,12 +2489,12 @@ export const c11Gravitation: ChapterPackage = {
       "question": "A planet has twice the Earth's mass and the same mean density. Its escape speed compared with the Earth's is",
       "options": [
         "2 times",
-        "2^{2/3} times",
-        "2^{1/3} times",
+        "2^(2/3) times",
+        "2^(1/3) times",
         "√2 times"
       ],
       "correctIndex": 2,
-      "solution": "Same ρ: R ∝ M^{1/3}, so R increases by 2^{1/3}. v_e² ∝ M/R ∝ 2/2^{1/3} = 2^{2/3}, so v_e ∝ 2^{1/3}.",
+      "solution": "Same ρ: R ∝ M^(1/3), so R increases by 2^(1/3). v_e² ∝ M/R ∝ 2/2^(1/3) = 2^(2/3), so v_e ∝ 2^(1/3).",
       "difficulty": "hard",
       "provenance": {
         "origin": "original",

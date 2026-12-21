@@ -36,8 +36,8 @@
 <line x1="163.02" y1="270" x2="163.02" y2="140.21" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 3"/>
 <line x1="80" y1="140.21" x2="163.02" y2="140.21" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 3"/>
 <line x1="80" y1="194.43" x2="163.02" y2="194.43" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 3"/>
-<text x="362.26" y="109.82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">charging: q/q₀ = 1 − e<tspan baseline-shift="super" font-size="72%">−t/τ</tspan></text>
-<text x="345.66" y="228.93" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">discharging: q/q₀ = e<tspan baseline-shift="super" font-size="72%">−t/τ</tspan></text>
+<text x="362.26" y="109.82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">charging: q/q₀ = 1 − e^(−t/τ)</text>
+<text x="345.66" y="228.93" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">discharging: q/q₀ = e^(−t/τ)</text>
 <text x="320" y="316" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">time constant τ = RC</text>
 <text x="632" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

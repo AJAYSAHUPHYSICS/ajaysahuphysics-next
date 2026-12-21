@@ -433,9 +433,9 @@ export const c12CurrentElectricity: ChapterPackage = {
     {
       "id": "rc-circuits",
       "heading": "RC circuits",
-      "body": "When a capacitor is connected to a cell through a resistor, it does not charge instantly; the current is limited by the resistor.\n\nCharging (cell of emf E, resistance R, capacitance C, starting uncharged):\n\n  q = CE(1 − e^{−t/RC}), I = (E/R)e^{−t/RC}.\n\nDischarging (initial charge Q₀, through R):\n\n  q = Q₀e^{−t/RC}, I = (Q₀/RC)e^{−t/RC}.\n\nThe product τ = RC is the time constant (it has the dimensions of time: Ω × F = s). After one time constant a charging capacitor reaches 63% of its final charge, and a discharging one falls to 37%. After about 5τ the process is practically complete. The half-life of discharge is τ ln 2 ≈ 0.69τ.\n\nTwo limits are useful in circuit problems: just after switching, an uncharged capacitor behaves like a plain wire (its voltage cannot change instantly); in the steady state, a capacitor carries no current and behaves like a break in the circuit.\n\nEnergy: in charging, the cell supplies QE = CE², the capacitor stores ½CE², and the resistor dissipates the other ½CE² — whatever the value of R.\n\nDerivation — Charging a capacitor through a resistor\n1. Loop rule at time t, with charge q on the capacitor and current I = dq/dt: E − IR − q/C = 0.\n2. Rearrange: dq/dt = (CE − q)/(RC), so dq/(CE − q) = dt/(RC).\n3. Integrate from q = 0 at t = 0: −ln[(CE − q)/CE] = t/RC.\n4. q = CE(1 − e^{−t/RC}); differentiating, I = (E/R)e^{−t/RC}.\nResult: q = CE(1 − e^{−t/RC}), I = (E/R)e^{−t/RC}; τ = RC.",
+      "body": "When a capacitor is connected to a cell through a resistor, it does not charge instantly; the current is limited by the resistor.\n\nCharging (cell of emf E, resistance R, capacitance C, starting uncharged):\n\n  q = CE(1 − e^(−t/RC)), I = (E/R)e^(−t/RC).\n\nDischarging (initial charge Q₀, through R):\n\n  q = Q₀e^(−t/RC), I = (Q₀/RC)e^(−t/RC).\n\nThe product τ = RC is the time constant (it has the dimensions of time: Ω × F = s). After one time constant a charging capacitor reaches 63% of its final charge, and a discharging one falls to 37%. After about 5τ the process is practically complete. The half-life of discharge is τ ln 2 ≈ 0.69τ.\n\nTwo limits are useful in circuit problems: just after switching, an uncharged capacitor behaves like a plain wire (its voltage cannot change instantly); in the steady state, a capacitor carries no current and behaves like a break in the circuit.\n\nEnergy: in charging, the cell supplies QE = CE², the capacitor stores ½CE², and the resistor dissipates the other ½CE² — whatever the value of R.\n\nDerivation — Charging a capacitor through a resistor\n1. Loop rule at time t, with charge q on the capacitor and current I = dq/dt: E − IR − q/C = 0.\n2. Rearrange: dq/dt = (CE − q)/(RC), so dq/(CE − q) = dt/(RC).\n3. Integrate from q = 0 at t = 0: −ln[(CE − q)/CE] = t/RC.\n4. q = CE(1 − e^(−t/RC)); differentiating, I = (E/R)e^(−t/RC).\nResult: q = CE(1 − e^(−t/RC)), I = (E/R)e^(−t/RC); τ = RC.",
       "points": [
-        "Charging: q = CE(1 − e^{−t/RC}); discharging: q = Q₀e^{−t/RC}.",
+        "Charging: q = CE(1 − e^(−t/RC)); discharging: q = Q₀e^(−t/RC).",
         "τ = RC: 63% charged (or 37% left) after one τ; half-life 0.69τ.",
         "t = 0: uncharged capacitor acts as a wire; steady state: as a break.",
         "Charging dissipates ½CE² in R, whatever R is."
@@ -685,7 +685,7 @@ export const c12CurrentElectricity: ChapterPackage = {
     },
     {
       "id": "sn-015",
-      "text": "RC: q = CE(1 − e^{−t/RC}); τ = RC; 63% in one τ.",
+      "text": "RC: q = CE(1 − e^(−t/RC)); τ = RC; 63% in one τ.",
       "ref": "rc-circuits",
       "provenance": {
         "origin": "original",
@@ -1192,7 +1192,7 @@ export const c12CurrentElectricity: ChapterPackage = {
     {
       "id": "f-rc",
       "label": "RC circuits",
-      "expression": "charging q = CE(1 − e^{−t/RC}); discharging q = Q₀e^{−t/RC}; τ = RC",
+      "expression": "charging q = CE(1 − e^(−t/RC)); discharging q = Q₀e^(−t/RC); τ = RC",
       "variables": [
         {
           "symbol": "τ",
@@ -1737,7 +1737,7 @@ export const c12CurrentElectricity: ChapterPackage = {
       "steps": [
         "Given: C = 2 × 10⁻⁶ F; R = 10⁶ Ω; E = 10 V; t = 2 s",
         "Required: q",
-        "Principle: q = CE(1 − e^{−t/RC}). — RC charging.",
+        "Principle: q = CE(1 − e^(−t/RC)). — RC charging.",
         "τ = RC = 2 s, so t = τ.",
         "q = 20 μC × (1 − e⁻¹) = 20 × 0.632 ≈ 12.6 μC.",
         "Alternative: The current at that moment is (E/R)e⁻¹ = 3.7 μA.",
@@ -1767,9 +1767,9 @@ export const c12CurrentElectricity: ChapterPackage = {
       "steps": [
         "Given: C = 5 μF; R = 2 MΩ; V₀ = 100 V",
         "Required: t",
-        "Principle: U ∝ q², and q = Q₀e^{−t/RC}. — A quarter of the energy means half the charge.",
+        "Principle: U ∝ q², and q = Q₀e^(−t/RC). — A quarter of the energy means half the charge.",
         "τ = RC = 2 × 10⁶ × 5 × 10⁻⁶ = 10 s.",
-        "U ∝ e^{−2t/τ}; U/U₀ = ¼ ⇒ q/Q₀ = ½ ⇒ t = τ ln 2.",
+        "U ∝ e^(−2t/τ); U/U₀ = ¼ ⇒ q/Q₀ = ½ ⇒ t = τ ln 2.",
         "t = 10 × 0.693 ≈ 6.93 s.",
         "Alternative: The energy itself decays with time constant τ/2 = 5 s: t = 5 ln 4 = 6.93 s.",
         "Trap: Setting q/Q₀ = ¼ (that would take 13.9 s)."
