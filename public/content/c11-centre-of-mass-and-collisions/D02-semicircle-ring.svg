@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320" role="img" aria-labelledby="t d">
+<title id="t">Centre of mass of a semicircular ring</title>
+<desc id="d">A uniform semicircular ring of radius R centred at the origin O, symmetric about the vertical y-axis. A small element at angle θ from the x-axis, subtending dθ, is highlighted with its height y = R sin θ. The centre of mass is marked on the y-axis at height 2R/π above O.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="560" height="320" fill="#ffffff"/>
+<line x1="60" y1="250" x2="500" y2="250" stroke="#5b6675" stroke-width="1.6"/>
+<line x1="280" y1="260" x2="280" y2="40" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M460,250 A180,180 0 0 0 100,250" fill="none" stroke="#0b1f3a" stroke-width="4"/>
+<path d="M395.7,112.11 A180,180 0 0 0 370,94.12" fill="none" stroke="#b8860b" stroke-width="8"/>
+<line x1="280" y1="250" x2="383.24" y2="102.55" stroke="#5b6675" stroke-width="1.6"/>
+<line x1="383.24" y1="102.55" x2="383.24" y2="250" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="375.24" y="196.28" text-anchor="end" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">y = R sin θ</text>
+<path d="M320,250 A40,40 0 0 0 302.94,217.23" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="332" y="234" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="397.24" y="96.55" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">dm</text>
+<circle cx="280" cy="135.41" r="6" fill="#b8860b"/>
+<text x="270" y="139.41" text-anchor="end" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">CM: 2R/π</text>
+<text x="272" y="270" text-anchor="end" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<text x="104" y="270" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R</text>
+<text x="280" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y<tspan baseline-shift="sub" font-size="72%">cm</tspan> = (1/M)∫R sin θ (M/π) dθ = 2R/π</text>
+<text x="552" y="314" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

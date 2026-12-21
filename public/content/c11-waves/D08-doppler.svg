@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" role="img" aria-labelledby="t d">
+<title id="t">Wavefronts from a moving source</title>
+<desc id="d">A sound source moving to the right at speed v_s emits circular wavefronts, each centred where the source was when it was emitted. The wavefronts are crowded together ahead of the source (shorter wavelength, higher frequency heard) and spread out behind it (longer wavelength, lower frequency heard).</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="360" fill="#ffffff"/>
+<circle cx="386" cy="170" r="28" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="386" cy="170" r="2.5" fill="#5b6675"/>
+<circle cx="372" cy="170" r="56" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="372" cy="170" r="2.5" fill="#5b6675"/>
+<circle cx="358" cy="170" r="84" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="358" cy="170" r="2.5" fill="#5b6675"/>
+<circle cx="344" cy="170" r="112" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="344" cy="170" r="2.5" fill="#5b6675"/>
+<circle cx="330" cy="170" r="140" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="330" cy="170" r="2.5" fill="#5b6675"/>
+<circle cx="400" cy="170" r="7" fill="#a61b1b"/>
+<line x1="410" y1="170" x2="455" y2="170" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<text x="432" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+<text x="600" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">ahead:</text>
+<text x="600" y="140" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">shorter λ</text>
+<text x="600" y="158" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">higher ν′</text>
+<text x="80" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">behind:</text>
+<text x="80" y="140" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">longer λ</text>
+<text x="80" y="158" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">lower ν′</text>
+<text x="330" y="340" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">ν′ = ν(v + v<tspan baseline-shift="sub" font-size="72%">o</tspan>)/(v − v<tspan baseline-shift="sub" font-size="72%">s</tspan>), approach positive</text>
+<text x="652" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

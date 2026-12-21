@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" role="img" aria-labelledby="t d">
+<title id="t">Reading a vernier scale</title>
+<desc id="d">Close-up of a vernier calipers scale. The main scale is marked in millimetres, with 2, 3 and 4 marking 20, 30 and 40 mm. The sliding vernier scale has 10 divisions spanning 9 mm, so its least count is 0.1 mm. The vernier zero lies just past the 23 mm mark, so the main-scale reading is 23 mm, and the 6th vernier line lines up exactly with a main-scale line. The reading is 23 mm + 6 × 0.1 mm = 23.6 mm.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="300" fill="#ffffff"/>
+<rect x="30" y="70" width="600" height="50" rx="0" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.2"/>
+<line x1="40" y1="120" x2="40" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="60" y1="120" x2="60" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="80" y1="120" x2="80" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="100" y1="120" x2="100" y2="98" stroke="#0b1f3a" stroke-width="1.1"/>
+<text x="100" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2</text>
+<line x1="120" y1="120" x2="120" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="140" y1="120" x2="140" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="160" y1="120" x2="160" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="180" y1="120" x2="180" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="200" y1="120" x2="200" y2="104" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="220" y1="120" x2="220" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="240" y1="120" x2="240" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="260" y1="120" x2="260" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="280" y1="120" x2="280" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="300" y1="120" x2="300" y2="98" stroke="#0b1f3a" stroke-width="1.1"/>
+<text x="300" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">3</text>
+<line x1="320" y1="120" x2="320" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="340" y1="120" x2="340" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="360" y1="120" x2="360" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="380" y1="120" x2="380" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="400" y1="120" x2="400" y2="104" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="420" y1="120" x2="420" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="440" y1="120" x2="440" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="460" y1="120" x2="460" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="480" y1="120" x2="480" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="500" y1="120" x2="500" y2="98" stroke="#0b1f3a" stroke-width="1.1"/>
+<text x="500" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">4</text>
+<line x1="520" y1="120" x2="520" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="540" y1="120" x2="540" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="560" y1="120" x2="560" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="580" y1="120" x2="580" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="600" y1="120" x2="600" y2="104" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="620" y1="120" x2="620" y2="110" stroke="#0b1f3a" stroke-width="1.1"/>
+<rect x="164" y="120" width="196" height="45" rx="0" fill="rgba(184,134,11,0.18)" stroke="#0b1f3a" stroke-width="1.2"/>
+<line x1="172" y1="120" x2="172" y2="140" stroke="#0b1f3a" stroke-width="1.1"/>
+<text x="172" y="156" text-anchor="middle" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">0</text>
+<line x1="190" y1="120" x2="190" y2="132" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="208" y1="120" x2="208" y2="132" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="226" y1="120" x2="226" y2="132" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="244" y1="120" x2="244" y2="132" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="262" y1="120" x2="262" y2="140" stroke="#0b1f3a" stroke-width="1.1"/>
+<text x="262" y="156" text-anchor="middle" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">5</text>
+<line x1="280" y1="120" x2="280" y2="132" stroke="#a61b1b" stroke-width="2.2"/>
+<line x1="298" y1="120" x2="298" y2="132" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="316" y1="120" x2="316" y2="132" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="334" y1="120" x2="334" y2="132" stroke="#0b1f3a" stroke-width="1.1"/>
+<line x1="352" y1="120" x2="352" y2="140" stroke="#0b1f3a" stroke-width="1.1"/>
+<text x="352" y="156" text-anchor="middle" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10</text>
+<text x="645" y="62" text-anchor="end" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">main scale (cm; 1 MSD = 1 mm)</text>
+<line x1="160" y1="40" x2="160" y2="66" stroke="#b8860b" stroke-width="1.6" marker-end="url(#ahg)"/>
+<text x="154" y="36" text-anchor="end" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">MSR = 23 mm</text>
+<line x1="280" y1="200" x2="280" y2="168" stroke="#a61b1b" stroke-width="1.6" marker-end="url(#ahr)"/>
+<text x="290" y="205" text-anchor="start" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">6th vernier line coincides</text>
+<text x="462" y="180" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">vernier: 10 VSD = 9 MSD, LC = 0.1 mm</text>
+<text x="340" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">reading = 23 mm + 6 × 0.1 mm = 23.6 mm</text>
+<text x="672" y="294" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

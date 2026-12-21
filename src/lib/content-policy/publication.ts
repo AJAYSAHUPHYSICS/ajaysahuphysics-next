@@ -62,14 +62,49 @@ export type RebuiltResource = "notes" | "short-notes" | "formula-sheet" | "dpp";
 
 /**
  * Publication switches for REBUILT content packages (src/lib/content-v2).
- * One switch per chapter and resource. ALL are false: no rebuilt chapter is
- * published. Turning one on is a separate, reviewed change, and the server
- * renders a package only if, in addition, the package's status is
- * "published" and validateChapterPackage() reports no errors (tested).
+ * One switch per chapter and resource. The server renders a package only if,
+ * in addition, its status is "published" or "provisional" and the validator
+ * for that status reports no errors (tested).
+ *
+ * Owner authorisation (2026-12-18 launch brief): the 30 Project Atlas chapters
+ * are published as PROVISIONAL / BETA (AI-reviewed; human academic review
+ * pending) for notes, short notes and practice questions. Formula sheets stay
+ * OFF: their gate needs reviewer judgements (exam tags, difficulty, frequency)
+ * that have not been made, and these are never filled with invented defaults.
  */
+const BETA = { notes: true, "short-notes": true, "formula-sheet": false, dpp: true } as const;
+
 export const REBUILT_PUBLICATION: Readonly<Record<string, Readonly<Record<RebuiltResource, boolean>>>> = {
-  "physical-world-and-measurement": { notes: false, "short-notes": false, "formula-sheet": false, dpp: false },
-  kinematics: { notes: false, "short-notes": false, "formula-sheet": false, dpp: false },
+  "physical-world-and-measurement": BETA,
+  "basic-mathematics-and-vectors": BETA,
+  kinematics: BETA,
+  "laws-of-motion": BETA,
+  "work-energy-and-power": BETA,
+  "centre-of-mass-and-collisions": BETA,
+  "system-of-particles-and-rotational-motion": BETA,
+  gravitation: BETA,
+  "mechanical-properties-of-solids": BETA,
+  "mechanical-properties-of-fluids": BETA,
+  "thermal-properties-of-matter": BETA,
+  thermodynamics: BETA,
+  "kinetic-theory-of-gases": BETA,
+  oscillations: BETA,
+  waves: BETA,
+  "circular-motion": BETA,
+  "electric-charges-and-fields": BETA,
+  "electrostatic-potential-and-capacitance": BETA,
+  "current-electricity": BETA,
+  "moving-charges-and-magnetism": BETA,
+  "magnetism-and-matter": BETA,
+  "electromagnetic-induction": BETA,
+  "alternating-current": BETA,
+  "electromagnetic-waves": BETA,
+  "ray-optics-and-optical-instruments": BETA,
+  "wave-optics": BETA,
+  "dual-nature-of-radiation-and-matter": BETA,
+  atoms: BETA,
+  nuclei: BETA,
+  "semiconductor-electronics": BETA,
 };
 
 const REBUILT_RESOURCES: readonly string[] = ["notes", "short-notes", "formula-sheet", "dpp"];

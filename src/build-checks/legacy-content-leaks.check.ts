@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { findLegacyText, legacyStrings, normaliseBuiltText } from "./legacy-corpus";
 import { APPROVED_SITE_OG_DESCRIPTION, HUB_PAGES, availabilityClaims } from "./hub-claims";
-import { REBUILT_PACKAGES } from "@/lib/content-v2/rebuilt-packages";
+import { REBUILT_PACKAGES, getServableRebuiltPackage } from "@/lib/content-v2/rebuilt-packages";
 
 // ─────────────────────────────────────────────────────────────────
 // Post-build check: no withheld legacy learning content in the static
@@ -44,10 +44,12 @@ describe("static export: legacy content withheld", () => {
   }, 600_000);
 
   it("no unpublished registered package content is exposed", () => {
-    // Packages registered in the public repository (none today) that are not
-    // servable must not appear anywhere in the export.
+    // Packages registered in the public repository that are not servable for
+    // any resource must not appear anywhere in the export. (The 30 provisional
+    // packages are served for notes, short notes and DPP, so they are skipped.)
     const strings: { source: string; text: string }[] = [];
-    for (const pkg of Object.values(REBUILT_PACKAGES)) {
+    const served = (slug: string) => (["notes", "short-notes", "formula-sheet", "dpp"] as const).some((r) => getServableRebuiltPackage(r, slug) !== null);
+    for (const pkg of Object.values(REBUILT_PACKAGES).filter((p) => !served(p.slug))) {
       const walk = (v: unknown) => {
         if (typeof v === "string") {
           if (v.length >= 60 && (v.match(/ /g) ?? []).length >= 3) strings.push({ source: `package:${pkg.id}`, text: v.slice(0, 60) });
@@ -100,7 +102,8 @@ describe("static export: legacy content withheld", () => {
     for (const page of ["", ...HUB_PAGES]) {
       const html = normaliseBuiltText(readFileSync(path.join(OUT, page, "index.html"), "utf8"));
       expect(availabilityClaims(html), `/${page}`).toEqual([]);
-      expect(html, `/${page}`).toMatch(/being (rebuilt|written)/);
+      // Each hub either says what is still being rebuilt or labels the beta edition as such.
+      expect(html, `/${page}`).toMatch(/being (rebuilt|written)|\bbeta\b/i);
     }
   });
 

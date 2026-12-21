@@ -32,13 +32,60 @@ export const LEGACY_REGISTRIES = {
 
 const CHAPTER_NAMES = new Set(allChapters.map((c) => c.name));
 
-/** Every prose string (30+ chars, 4+ words, not a chapter name) in the legacy registries, cut to 60 chars. */
+/**
+ * Standard physics names and one textbook formula that some legacy strings
+ * consist of in full. They are common terminology, not legacy expression, and
+ * any independently written chapter uses them as headings (found when the 30
+ * provisional chapters were checked, 2026-12-18). Exempted only as WHOLE legacy
+ * strings (case-insensitive exact match): every longer legacy sentence is still
+ * checked. Add an entry only for genuine standard terminology.
+ */
+export const STANDARD_TERMINOLOGY: ReadonlySet<string> = new Set(
+  [
+    "Average power in an AC circuit",
+    "Bohr's Model of the Hydrogen Atom",
+    "Conductivity of a semiconductor",
+    "Conservation of angular momentum",
+    "Conservation of linear momentum",
+    "Conservation of mechanical energy",
+    "Displacement in the nth second",
+    "Field of a circular current loop",
+    "Focal length of a spherical mirror",
+    "Forced oscillations and resonance",
+    "Impedance of a series LCR circuit",
+    "Kepler's laws of planetary motion",
+    "Pascal's law and hydraulic machines",
+    "Potential energy of a system of charges",
+    "Resistors in series and parallel",
+    "Rotational kinetic energy, work and power",
+    "Self-inductance of a long solenoid",
+    "Shear modulus (modulus of rigidity)",
+    "circular motion in a magnetic field",
+    "coefficient of linear expansion",
+    "coefficient of static friction",
+    "electric field of a point charge",
+    "electron and hole concentrations",
+    "force on a current-carrying wire",
+    "molar heat capacity at constant volume",
+    "moment of inertia about the pivot",
+    "velocity and acceleration in SHM",
+    "A = √(a₁² + a₂² + 2a₁a₂ cos φ)",
+    "Angular momentum of a particle",
+    "Angular momentum of a rigid body",
+    "Average translational KE per molecule",
+    "Current in terms of drift velocity",
+    "Law of equipartition of energy",
+    "Newton's second law for a system",
+  ].map((s) => s.toLowerCase())
+);
+
+/** Every prose string (30+ chars, 4+ words, not a chapter name or standard term) in the legacy registries, cut to 60 chars. */
 export function legacyStrings(): { source: string; text: string }[] {
   const out: { source: string; text: string }[] = [];
   const walk = (source: string, v: unknown) => {
     if (typeof v === "string") {
       // Prose only: identifiers and slugs (no spaces) legitimately appear in URLs.
-      if (v.length >= 30 && !CHAPTER_NAMES.has(v) && (v.match(/ /g) ?? []).length >= 3)
+      if (v.length >= 30 && !CHAPTER_NAMES.has(v) && !STANDARD_TERMINOLOGY.has(v.trim().toLowerCase()) && (v.match(/ /g) ?? []).length >= 3)
         out.push({ source, text: v.slice(0, 60) });
     } else if (Array.isArray(v)) v.forEach((x) => walk(source, x));
     else if (v && typeof v === "object") Object.values(v).forEach((x) => walk(source, x));

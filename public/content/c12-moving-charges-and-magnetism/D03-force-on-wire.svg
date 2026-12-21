@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="335" viewBox="0 0 640 335" role="img" aria-labelledby="t d">
+<title id="t">Force on a current-carrying wire</title>
+<desc id="d">A straight wire carries a current I to the right through a uniform magnetic field directed into the page. The force on a length L of the wire is BIL, directed up the page, perpendicular to both the wire and the field.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="335" fill="#ffffff"/>
+<text x="60" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="60" y="104" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="60" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="60" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="60" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="104" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="104" y="104" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="104" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="104" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="104" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="148" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="148" y="104" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="148" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="148" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="148" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="192" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="192" y="104" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="192" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="192" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="192" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="236" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="236" y="104" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="236" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="236" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="236" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="280" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="280" y="104" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="280" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="280" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="280" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="324" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="324" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="368" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="368" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="368" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="368" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="412" y="60" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="412" y="148" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="412" y="192" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<text x="412" y="236" text-anchor="middle" font-size="16" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">×</text>
+<line x1="40" y1="180" x2="600" y2="180" stroke="#b8860b" stroke-width="3.5"/>
+<line x1="120" y1="180" x2="190" y2="180" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="150" y="202" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<line x1="240" y1="196" x2="240" y2="212" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="400" y1="196" x2="400" y2="212" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="240" y1="205" x2="400" y2="205" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="320" y="228" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">L</text>
+<line x1="320" y1="168" x2="320" y2="78" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="330" y="90" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F = I L × B</text>
+<text x="460" y="120" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B into the page</text>
+<text x="460" y="146" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F = BIL sin θ</text>
+<text x="320" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">wire, field and force are mutually perpendicular here</text>
+<text x="632" y="329" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

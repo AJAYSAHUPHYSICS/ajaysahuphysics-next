@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="370" viewBox="0 0 680 370" role="img" aria-labelledby="t d">
+<title id="t">Field on the axis of a uniformly charged ring</title>
+<desc id="d">A ring of radius R seen obliquely, with a point P on its axis at distance x from the centre. Two diametrically opposite elements dq, at the top and bottom of the ring, each produce a field dE at P along the line joining them to P. The components of these fields perpendicular to the axis are equal and opposite and cancel; the components along the axis add.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="370" fill="#ffffff"/>
+<path d="M180,60 A40,110 0 1 0 180,280 A40,110 0 1 0 180,60" fill="none" stroke="#a61b1b" stroke-width="3"/>
+<line x1="110" y1="170" x2="640" y2="170" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="180" cy="170" r="4" fill="#0b1f3a"/>
+<line x1="180" y1="170" x2="180" y2="60" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="170" y="118" text-anchor="end" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R</text>
+<circle cx="180" cy="60" r="5" fill="#0b1f3a"/>
+<circle cx="180" cy="280" r="5" fill="#0b1f3a"/>
+<text x="190" y="52" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">dq</text>
+<text x="190" y="298" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">dq</text>
+<line x1="180" y1="60" x2="480" y2="170" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 4"/>
+<line x1="180" y1="280" x2="480" y2="170" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="3 4"/>
+<circle cx="480" cy="170" r="5" fill="#0b1f3a"/>
+<text x="474" y="192" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">P</text>
+<line x1="480" y1="170" x2="564.5" y2="200.98" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<text x="570.5" y="214.98" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">dE</text>
+<line x1="480" y1="170" x2="564.5" y2="139.02" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<text x="570.5" y="133.02" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">dE</text>
+<line x1="564.5" y1="200.98" x2="564.5" y2="170" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="564.5" y1="139.02" x2="564.5" y2="170" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="574.5" y="236" text-anchor="middle" font-size="12" font-weight="normal" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">perpendicular parts cancel</text>
+<line x1="180" y1="310" x2="480" y2="310" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="330" y="302" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<text x="500" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E = kQx/(x² + R²)<tspan baseline-shift="super" font-size="72%">3/2</tspan></text>
+<text x="500" y="96" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">along the axis</text>
+<text x="340" y="340" text-anchor="middle" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">only the axial components add</text>
+<text x="672" y="364" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

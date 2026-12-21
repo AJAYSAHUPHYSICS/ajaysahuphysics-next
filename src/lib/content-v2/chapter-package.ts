@@ -168,7 +168,12 @@ export type ChapterPackage = {
   slug: string;
   title: string;
   syllabus: { ncertChapter?: string; neetUnit?: string; jeeMainUnit?: string; jeeAdvancedArea?: string; checkedAgainst: string[] };
-  status: "planning" | "drafting" | "in-review" | "published";
+  /**
+   * "provisional": a PROVISIONAL / BETA edition (owner authorisation, 2026-12-18), AI-assisted and
+   * AI-reviewed, shown with a visible "human academic review pending" label. It claims no approval
+   * (see provisionalPublicationErrors). "published" still needs named, dated, independent approvals.
+   */
+  status: "planning" | "drafting" | "in-review" | "provisional" | "published";
   /** Every source used anywhere in the package (copied from the registry). */
   sources: RegistrySource[];
   overview: Overview;
@@ -478,6 +483,42 @@ export function validateChapterPackage(pkg: ChapterPackage, opts: { allowShareAl
  */
 export function publicationReadiness(pkg: ChapterPackage, opts: { allowShareAlike?: boolean } = {}): string[] {
   return validateChapterPackage({ ...pkg, status: "published" }, opts);
+}
+
+/**
+ * Rules for serving a PROVISIONAL / BETA package (status "provisional").
+ * Every rule of validateChapterPackage() that does not depend on reviewer
+ * approval must hold (licences, sources, structure, IDs, references, no PYQ
+ * wording). Because the page tells students that human academic review is
+ * pending, in addition:
+ *   - every block declares AI assistance (true/false) and names its author;
+ *   - no block claims an approval (approvals belong to "published" only);
+ *   - the package carries no PYQs.
+ * Empty = servable as provisional.
+ */
+export function provisionalPublicationErrors(pkg: ChapterPackage): string[] {
+  if (pkg.status !== "provisional") return [`package status is "${pkg.status}", not "provisional"`];
+  const errors = validateChapterPackage(pkg);
+  if (pkg.pyqs.length > 0) errors.push("a provisional package must not carry PYQs");
+  let blocks = 0;
+  const visit = (v: unknown, where: string): void => {
+    if (Array.isArray(v)) v.forEach((x, i) => visit(x, `${where}[${i}]`));
+    else if (v && typeof v === "object") {
+      const o = v as Record<string, unknown>;
+      if ("origin" in o && "author" in o && "sources" in o) {
+        blocks++;
+        const p = o as unknown as Provenance;
+        if (typeof p.aiAssisted !== "boolean") errors.push(`${where}: AI-assistance must be declared (true/false)`);
+        if (blank(p.author)) errors.push(`${where}: author missing`);
+        if (p.review?.status === "approved") errors.push(`${where}: a provisional package must not claim an approval`);
+        return;
+      }
+      for (const [k, x] of Object.entries(o)) visit(x, `${where}.${k}`);
+    }
+  };
+  visit(pkg, pkg.id);
+  if (blocks === 0) errors.push("no provenance records found");
+  return errors;
 }
 
 /**

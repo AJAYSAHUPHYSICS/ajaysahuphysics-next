@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" role="img" aria-labelledby="t d">
+<title id="t">Torque: force, position vector and moment arm</title>
+<desc id="d">A spanner turning a nut at point O. A force F acts at the end of the spanner at position r from O, at angle θ to r. The line of action of F is extended as a dashed line, and the perpendicular distance d⊥ = r sin θ from O to this line is marked. The torque is τ = F d⊥.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="600" height="400" fill="#ffffff"/>
+<rect x="120" y="186" width="300" height="28" rx="6" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="130" cy="200" r="24" fill="#5b6675" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="130" cy="200" r="4" fill="#ffffff"/>
+<text x="100" y="240" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<line x1="130" y1="200" x2="400" y2="200" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="265" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
+<line x1="332.5" y1="316.91" x2="400" y2="200" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="400" y1="200" x2="455" y2="104.74" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="463" y="104.74" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F</text>
+<line x1="130" y1="200" x2="332.5" y2="316.91" stroke="#b8860b" stroke-width="2.4"/>
+<text x="221.25" y="280.46" text-anchor="end" font-size="13" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">d⊥ = r sin θ</text>
+<path d="M434,200 A34,34 0 0 0 417,170.56" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="444" y="182" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="430" y="375" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">τ = rF sin θ = F d⊥</text>
+<text x="592" y="394" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

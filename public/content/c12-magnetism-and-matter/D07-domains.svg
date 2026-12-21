@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330" role="img" aria-labelledby="t d">
+<title id="t">Domains in a ferromagnet</title>
+<desc id="d">Two panels of a ferromagnetic sample divided into nine domains. Left, with no applied field, the arrows showing each domain's magnetisation point in different directions, so the sample has almost no net moment. Right, in a strong applied field pointing right, all the domain arrows point right.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="330" fill="#ffffff"/>
+<rect x="50" y="60" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="66.52" y1="99.99" x2="113.48" y2="90.01" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="130" y="60" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="192.55" y1="86.79" x2="147.45" y2="103.21" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="210" y="60" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="262" y1="115.78" x2="238" y2="74.22" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="50" y="130" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="81.79" y1="142.45" x2="98.21" y2="187.55" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="130" y="130" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="163.79" y1="188.18" x2="176.21" y2="141.82" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="210" y="130" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="227.45" y1="156.79" x2="272.55" y2="173.21" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="50" y="200" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="112.55" y1="243.21" x2="67.45" y2="226.79" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="130" y="200" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="178.21" y1="212.45" x2="161.79" y2="257.55" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="210" y="200" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="229.22" y1="247" x2="270.78" y2="223" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="370" y="60" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="386" y1="95" x2="434" y2="95" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="450" y="60" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="466" y1="95" x2="514" y2="95" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="530" y="60" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="546" y1="95" x2="594" y2="95" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="370" y="130" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="386" y1="165" x2="434" y2="165" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="450" y="130" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="466" y1="165" x2="514" y2="165" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="530" y="130" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="546" y1="165" x2="594" y2="165" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="370" y="200" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="386" y1="235" x2="434" y2="235" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="450" y="200" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="466" y1="235" x2="514" y2="235" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<rect x="530" y="200" width="80" height="70" rx="0" fill="#f4f6f9" stroke="#5b6675" stroke-width="1.2"/>
+<line x1="546" y1="235" x2="594" y2="235" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<text x="170" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">no applied field</text>
+<text x="490" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">strong applied field →</text>
+<line x1="300" y1="165" x2="355" y2="165" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
+<text x="330" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">domains grow and rotate into line: large magnetisation</text>
+<text x="652" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

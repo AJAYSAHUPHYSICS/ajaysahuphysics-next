@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">Charging a metal sphere by induction</title>
+<desc id="d">A negatively charged rod is held near a neutral metal sphere on an insulating stand. Positive charge gathers on the near side of the sphere and negative charge on the far side. The far side is connected to earth, and electrons flow away to earth, so the sphere is left positively charged when the earth connection and then the rod are removed.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="330" fill="#ffffff"/>
+<rect x="110" y="135" width="140" height="30" rx="0" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="180" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">charged rod (−)</text>
+<text x="130" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<text x="156" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<text x="182" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<text x="208" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<text x="234" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="350" cy="150" r="70" fill="#eef2f7" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="350" y1="220" x2="350" y2="270" stroke="#5b6675" stroke-width="4"/>
+<rect x="310" y="270" width="80" height="10" rx="0" fill="#5b6675" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="302" y="250" text-anchor="end" font-size="11" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">insulating stand</text>
+<text x="310.17" y="122.58" text-anchor="middle" font-size="18" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="299.77" y="142.54" text-anchor="middle" font-size="18" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="298.79" y="165.03" text-anchor="middle" font-size="18" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="307.4" y="185.83" text-anchor="middle" font-size="18" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="392.6" y="185.83" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<text x="401.21" y="165.03" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<text x="400.23" y="142.54" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<text x="389.83" y="122.58" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<line x1="420" y1="150" x2="520" y2="150" stroke="#0b1f3a" stroke-width="1.8"/>
+<line x1="520" y1="150" x2="520" y2="236" stroke="#0b1f3a" stroke-width="1.8"/>
+<line x1="496" y1="236" x2="544" y2="236" stroke="#0b1f3a" stroke-width="2.4"/>
+<line x1="504" y1="244" x2="536" y2="244" stroke="#0b1f3a" stroke-width="2.2"/>
+<line x1="512" y1="252" x2="528" y2="252" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="536" y1="168" x2="536" y2="222" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="544" y="200" text-anchor="start" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">e⁻ to earth</text>
+<text x="528" y="140" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">earth connection</text>
+<text x="320" y="305" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">near side gets the opposite charge; earthing removes the like charge</text>
+<text x="632" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

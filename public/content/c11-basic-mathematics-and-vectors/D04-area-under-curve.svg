@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" role="img" aria-labelledby="t d">
+<title id="t">The definite integral as the area under a curve</title>
+<desc id="d">A curve f(x) above the x-axis. The region under it between x = a and x = b is shaded and divided into thin vertical strips; one highlighted strip of width dx and height f(x) has area f(x) dx. Adding all strips gives the integral from a to b of f(x) dx.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="340" fill="#ffffff"/>
+<line x1="66" y1="280" x2="586" y2="280" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="70" y1="284" x2="70" y2="14" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="588" y="298" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<text x="78" y="10" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">f(x)</text>
+<line x1="141.43" y1="276" x2="141.43" y2="284" stroke="#0b1f3a" stroke-width="1"/>
+<text x="141.43" y="298" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">a</text>
+<line x1="498.57" y1="276" x2="498.57" y2="284" stroke="#0b1f3a" stroke-width="1"/>
+<text x="498.57" y="298" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">b</text>
+<path d="M141.43,280 L141.43,156.43 L147.38,152.8 L153.33,149.33 L159.29,146.04 L165.24,142.92 L171.19,140 L177.14,137.27 L183.1,134.74 L189.05,132.42 L195,130.3 L200.95,128.41 L206.9,126.73 L212.86,125.27 L218.81,124.03 L224.76,123 L230.71,122.2 L236.67,121.62 L242.62,121.25 L248.57,121.09 L254.52,121.13 L260.48,121.38 L266.43,121.83 L272.38,122.46 L278.33,123.27 L284.29,124.26 L290.24,125.4 L296.19,126.7 L302.14,128.15 L308.1,129.72 L314.05,131.42 L320,133.22 L325.95,135.12 L331.9,137.1 L337.86,139.15 L343.81,141.26 L349.76,143.41 L355.71,145.59 L361.67,147.78 L367.62,149.97 L373.57,152.15 L379.52,154.3 L385.48,156.4 L391.43,158.46 L397.38,160.44 L403.33,162.34 L409.29,164.14 L415.24,165.84 L421.19,167.42 L427.14,168.86 L433.1,170.17 L439.05,171.32 L445,172.31 L450.95,173.12 L456.9,173.76 L462.86,174.2 L468.81,174.46 L474.76,174.51 L480.71,174.35 L486.67,173.98 L492.62,173.4 L498.57,172.61 L498.57,280 Z" fill="#f3e6c4" stroke="none" stroke-width="1.6"/>
+<line x1="141.43" y1="280" x2="141.43" y2="156.43" stroke="#ffffff" stroke-width="1"/>
+<line x1="159.29" y1="280" x2="159.29" y2="146.04" stroke="#ffffff" stroke-width="1"/>
+<line x1="177.14" y1="280" x2="177.14" y2="137.27" stroke="#ffffff" stroke-width="1"/>
+<line x1="195" y1="280" x2="195" y2="130.3" stroke="#ffffff" stroke-width="1"/>
+<line x1="212.86" y1="280" x2="212.86" y2="125.27" stroke="#ffffff" stroke-width="1"/>
+<line x1="230.71" y1="280" x2="230.71" y2="122.2" stroke="#ffffff" stroke-width="1"/>
+<line x1="248.57" y1="280" x2="248.57" y2="121.09" stroke="#ffffff" stroke-width="1"/>
+<line x1="266.43" y1="280" x2="266.43" y2="121.83" stroke="#ffffff" stroke-width="1"/>
+<line x1="284.29" y1="280" x2="284.29" y2="124.26" stroke="#ffffff" stroke-width="1"/>
+<line x1="302.14" y1="280" x2="302.14" y2="128.15" stroke="#ffffff" stroke-width="1"/>
+<line x1="320" y1="280" x2="320" y2="133.22" stroke="#ffffff" stroke-width="1"/>
+<line x1="337.86" y1="280" x2="337.86" y2="139.15" stroke="#ffffff" stroke-width="1"/>
+<line x1="355.71" y1="280" x2="355.71" y2="145.59" stroke="#ffffff" stroke-width="1"/>
+<line x1="373.57" y1="280" x2="373.57" y2="152.15" stroke="#ffffff" stroke-width="1"/>
+<line x1="391.43" y1="280" x2="391.43" y2="158.46" stroke="#ffffff" stroke-width="1"/>
+<line x1="409.29" y1="280" x2="409.29" y2="164.14" stroke="#ffffff" stroke-width="1"/>
+<line x1="427.14" y1="280" x2="427.14" y2="168.86" stroke="#ffffff" stroke-width="1"/>
+<line x1="445" y1="280" x2="445" y2="172.31" stroke="#ffffff" stroke-width="1"/>
+<line x1="462.86" y1="280" x2="462.86" y2="174.2" stroke="#ffffff" stroke-width="1"/>
+<line x1="480.71" y1="280" x2="480.71" y2="174.35" stroke="#ffffff" stroke-width="1"/>
+<rect x="320" y="133.22" width="17.86" height="146.78" rx="0" fill="#b8860b" stroke="#0b1f3a" stroke-width="1"/>
+<path d="M84.29,197.39 L86.64,195.55 L89,193.73 L91.36,191.91 L93.71,190.1 L96.07,188.3 L98.43,186.5 L100.79,184.72 L103.14,182.95 L105.5,181.19 L107.86,179.44 L110.21,177.71 L112.57,175.99 L114.93,174.29 L117.29,172.6 L119.64,170.93 L122,169.28 L124.36,167.65 L126.71,166.03 L129.07,164.44 L131.43,162.86 L133.79,161.31 L136.14,159.78 L138.5,158.27 L140.86,156.78 L143.21,155.32 L145.57,153.88 L147.93,152.47 L150.29,151.09 L152.64,149.73 L155,148.39 L157.36,147.09 L159.71,145.81 L162.07,144.56 L164.43,143.34 L166.79,142.15 L169.14,140.98 L171.5,139.85 L173.86,138.75 L176.21,137.68 L178.57,136.64 L180.93,135.64 L183.29,134.66 L185.64,133.72 L188,132.81 L190.36,131.93 L192.71,131.09 L195.07,130.28 L197.43,129.5 L199.79,128.76 L202.14,128.05 L204.5,127.38 L206.86,126.74 L209.21,126.13 L211.57,125.56 L213.93,125.03 L216.29,124.52 L218.64,124.06 L221,123.62 L223.36,123.23 L225.71,122.86 L228.07,122.53 L230.43,122.24 L232.79,121.97 L235.14,121.75 L237.5,121.55 L239.86,121.39 L242.21,121.27 L244.57,121.17 L246.93,121.11 L249.29,121.08 L251.64,121.09 L254,121.12 L256.36,121.19 L258.71,121.29 L261.07,121.42 L263.43,121.58 L265.79,121.77 L268.14,121.99 L270.5,122.24 L272.86,122.52 L275.21,122.82 L277.57,123.16 L279.93,123.52 L282.29,123.91 L284.64,124.32 L287,124.76 L289.36,125.22 L291.71,125.71 L294.07,126.22 L296.43,126.76 L298.79,127.32 L301.14,127.9 L303.5,128.5 L305.86,129.12 L308.21,129.76 L310.57,130.41 L312.93,131.09 L315.29,131.78 L317.64,132.49 L320,133.22 L322.36,133.96 L324.71,134.72 L327.07,135.49 L329.43,136.27 L331.79,137.06 L334.14,137.86 L336.5,138.68 L338.86,139.5 L341.21,140.33 L343.57,141.17 L345.93,142.02 L348.29,142.87 L350.64,143.73 L353,144.59 L355.36,145.45 L357.71,146.32 L360.07,147.19 L362.43,148.06 L364.79,148.93 L367.14,149.79 L369.5,150.66 L371.86,151.52 L374.21,152.38 L376.57,153.23 L378.93,154.08 L381.29,154.93 L383.64,155.76 L386,156.59 L388.36,157.41 L390.71,158.21 L393.07,159.01 L395.43,159.8 L397.79,160.57 L400.14,161.33 L402.5,162.08 L404.86,162.81 L407.21,163.53 L409.57,164.23 L411.93,164.91 L414.29,165.58 L416.64,166.23 L419,166.85 L421.36,167.46 L423.71,168.05 L426.07,168.61 L428.43,169.16 L430.79,169.68 L433.14,170.18 L435.5,170.65 L437.86,171.1 L440.21,171.53 L442.57,171.92 L444.93,172.3 L447.29,172.64 L449.64,172.96 L452,173.25 L454.36,173.51 L456.71,173.74 L459.07,173.94 L461.43,174.11 L463.79,174.26 L466.14,174.37 L468.5,174.45 L470.86,174.5 L473.21,174.51 L475.57,174.5 L477.93,174.45 L480.29,174.37 L482.64,174.26 L485,174.11 L487.36,173.93 L489.71,173.71 L492.07,173.47 L494.43,173.18 L496.79,172.87 L499.14,172.52 L501.5,172.13 L503.86,171.71 L506.21,171.26 L508.57,170.77 L510.93,170.25 L513.29,169.69 L515.64,169.1 L518,168.47 L520.36,167.81 L522.71,167.12 L525.07,166.39 L527.43,165.63 L529.79,164.83 L532.14,164 L534.5,163.14 L536.86,162.24 L539.21,161.31 L541.57,160.35 L543.93,159.36 L546.29,158.33 L548.64,157.27 L551,156.18 L553.36,155.06 L555.71,153.91" fill="none" stroke="#0b1f3a" stroke-width="2.2"/>
+<text x="328" y="123.22" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">strip: area f(x) dx</text>
+<text x="320" y="322" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Total area = ∫ₐᵇ f(x) dx = F(b) − F(a)</text>
+<text x="632" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

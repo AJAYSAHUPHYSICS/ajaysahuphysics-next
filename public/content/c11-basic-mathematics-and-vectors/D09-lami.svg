@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="375" viewBox="0 0 640 375" role="img" aria-labelledby="t d">
+<title id="t">Three concurrent forces in equilibrium (Lami's theorem)</title>
+<desc id="d">A small ring at O held by two strings: F1 pulls up and to the left at 135° from the +x axis, F2 pulls up and to the right at 30° from the +x axis, and the weight F3 acts straight down. The angle between F2 and F3 is α = 120°, between F3 and F1 is β = 135°, and between F1 and F2 is γ = 105°. Lami's theorem: F1/sin α = F2/sin β = F3/sin γ.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="375" fill="#ffffff"/>
+<line x1="300" y1="190" x2="201.01" y2="91.01" stroke="#0b1f3a" stroke-width="3" marker-end="url(#ahn)"/>
+<line x1="300" y1="190" x2="421.24" y2="120" stroke="#1f5fa8" stroke-width="3" marker-end="url(#ahb)"/>
+<line x1="300" y1="190" x2="300" y2="310" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<circle cx="300" cy="190" r="7" fill="#b8860b" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="188.28" y="78.28" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F₁</text>
+<text x="440.3" y="109" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">F₂</text>
+<text x="322" y="302" text-anchor="start" font-size="15" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F₃ (weight)</text>
+<path d="M300,230 A40,40 0 0 0 334.64,170" fill="none" stroke="#b8860b" stroke-width="1.6"/>
+<text x="364.09" y="227" text-anchor="middle" font-size="13" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">α = 120°</text>
+<path d="M263.23,153.23 A52,52 0 0 0 300,242" fill="none" stroke="#b8860b" stroke-width="1.6"/>
+<text x="213.55" y="221.47" text-anchor="middle" font-size="13" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">β = 135°</text>
+<path d="M327.71,174 A32,32 0 0 0 277.37,167.37" fill="none" stroke="#b8860b" stroke-width="1.6"/>
+<text x="307.24" y="138.51" text-anchor="middle" font-size="13" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">γ = 105°</text>
+<text x="320" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F₁/sin α = F₂/sin β = F₃/sin γ   (α + β + γ = 360°)</text>
+<text x="632" y="369" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

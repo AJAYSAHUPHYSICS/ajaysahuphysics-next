@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340" role="img" aria-labelledby="t d">
+<title id="t">Shell exploding at the top of its path</title>
+<desc id="d">A shell is fired from the origin along a parabolic path. At the highest point it explodes into two equal fragments. One fragment falls vertically to the ground from rest; the other moves horizontally with twice the shell's speed and lands farther away. The centre of mass of the two fragments, shown dashed, continues along the original parabola and lands at the original range R, midway between the two landing points.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="340" fill="#ffffff"/>
+<line x1="46" y1="260" x2="666" y2="260" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="50" y1="264" x2="50" y2="14" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="668" y="278" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<text x="58" y="10" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y</text>
+<path d="M50,260 L53.75,250.92 L57.5,242.06 L61.25,233.44 L65,225.04 L68.75,216.88 L72.5,208.94 L76.25,201.24 L80,193.76 L83.75,186.52 L87.5,179.5 L91.25,172.72 L95,166.16 L98.75,159.84 L102.5,153.74 L106.25,147.88 L110,142.24 L113.75,136.83 L117.5,131.66 L121.25,126.72 L125,122 L128.75,117.51 L132.5,113.26 L136.25,109.24 L140,105.44 L143.75,101.88 L147.5,98.54 L151.25,95.44 L155,92.56 L158.75,89.92 L162.5,87.5 L166.25,85.32 L170,83.36 L173.75,81.64 L177.5,80.14 L181.25,78.88 L185,77.84 L188.75,77.04 L192.5,76.46 L196.25,76.12 L200,76" fill="none" stroke="#0b1f3a" stroke-width="3"/>
+<path d="M200,76 L203.75,76.12 L207.5,76.46 L211.25,77.04 L215,77.84 L218.75,78.88 L222.5,80.14 L226.25,81.64 L230,83.36 L233.75,85.32 L237.5,87.5 L241.25,89.92 L245,92.56 L248.75,95.44 L252.5,98.54 L256.25,101.88 L260,105.44 L263.75,109.24 L267.5,113.26 L271.25,117.52 L275,122 L278.75,126.71 L282.5,131.66 L286.25,136.83 L290,142.24 L293.75,147.88 L297.5,153.74 L301.25,159.84 L305,166.16 L308.75,172.72 L312.5,179.5 L316.25,186.52 L320,193.76 L323.75,201.24 L327.5,208.94 L331.25,216.88 L335,225.04 L338.75,233.44 L342.5,242.06 L346.25,250.92 L350,260" fill="none" stroke="#b8860b" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M200,76 L205,76.05 L210,76.2 L215,76.46 L220,76.82 L225,77.28 L230,77.84 L235,78.5 L240,79.27 L245,80.14 L250,81.11 L255,82.18 L260,83.36 L265,84.64 L270,86.02 L275,87.5 L280,89.08 L285,90.77 L290,92.56 L295,94.45 L300,96.44 L305,98.54 L310,100.74 L315,103.04 L320,105.44 L325,107.94 L330,110.55 L335,113.26 L340,116.07 L345,118.98 L350,122 L355,125.12 L360,128.34 L365,131.66 L370,135.08 L375,138.61 L380,142.24 L385,145.97 L390,149.8 L395,153.74 L400,157.78 L405,161.92 L410,166.16 L415,170.5 L420,174.95 L425,179.5 L430,184.15 L435,188.9 L440,193.76 L445,198.72 L450,203.78 L455,208.94 L460,214.2 L465,219.57 L470,225.04 L475,230.61 L480,236.28 L485,242.06 L490,247.94 L495,253.92 L500,260" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<line x1="200" y1="76" x2="200" y2="260" stroke="#a61b1b" stroke-width="3"/>
+<circle cx="200" cy="76" r="6" fill="#0b1f3a"/>
+<text x="200" y="62" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">explosion</text>
+<text x="192" y="191" text-anchor="end" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">falls from rest</text>
+<text x="440" y="140.4" text-anchor="start" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">speed 2u</text>
+<text x="350" y="278" text-anchor="middle" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">R (CM lands)</text>
+<text x="500" y="278" text-anchor="middle" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">3R/2</text>
+<text x="200" y="278" text-anchor="middle" font-size="12" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">R/2</text>
+<text x="350" y="318" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">CM of fragments follows the original parabola</text>
+<text x="672" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

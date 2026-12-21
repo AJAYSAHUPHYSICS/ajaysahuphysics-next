@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340" role="img" aria-labelledby="t d">
+<title id="t">Field of a dipole on its axis and on its equatorial line</title>
+<desc id="d">A dipole with −q on the left and +q on the right, separation 2a, and dipole moment p pointing from −q to +q. At a point on the axis a distance r to the right, the field points along p with magnitude 2kp/r³. At a point on the perpendicular bisector a distance r above the centre, the field points opposite to p with magnitude kp/r³.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="680" height="340" fill="#ffffff"/>
+<line x1="110" y1="190" x2="640" y2="190" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="240" y1="300" x2="240" y2="50" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="200" cy="190" r="13" fill="#0b1f3a" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="200" y="195" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="280" cy="190" r="13" fill="#a61b1b" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="280" y="195" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<line x1="206" y1="222" x2="274" y2="222" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
+<text x="284" y="228" text-anchor="start" font-size="13" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">p = q(2a)</text>
+<line x1="240" y1="270" x2="520" y2="270" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="390" y="288" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
+<circle cx="520" cy="190" r="5" fill="#0b1f3a"/>
+<line x1="520" y1="190" x2="600" y2="190" stroke="#a61b1b" stroke-width="2.8" marker-end="url(#ahr)"/>
+<text x="560" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">axial</tspan> = 2kp/r³</text>
+<circle cx="240" cy="72" r="5" fill="#0b1f3a"/>
+<line x1="240" y1="72" x2="170" y2="72" stroke="#1f5fa8" stroke-width="2.8" marker-end="url(#ahb)"/>
+<text x="164" y="76" text-anchor="end" font-size="13" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">eq</tspan> = kp/r³</text>
+<line x1="256" y1="80" x2="256" y2="178" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="264" y="132" text-anchor="start" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
+<text x="470" y="96" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">axial field along p</text>
+<text x="470" y="120" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">equatorial field opposite to p</text>
+<text x="470" y="144" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">axial</tspan> = 2E<tspan baseline-shift="sub" font-size="72%">eq</tspan> at equal r</text>
+<text x="340" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">short dipole (r ≫ a): both fields fall off as 1/r³</text>
+<text x="672" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

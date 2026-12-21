@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="430" viewBox="0 0 660 430" role="img" aria-labelledby="t d">
+<title id="t">The p–n junction and its depletion region</title>
+<desc id="d">A bar of semiconductor, p-type on the left with mobile holes (open circles) and n-type on the right with mobile electrons (dots). In the middle is the depletion region, which has no mobile carriers: fixed negative acceptor ions on the p side and fixed positive donor ions on the n side. An arrow shows the electric field pointing from the n side to the p side. Below, a graph of potential against position is flat on the p side, rises across the depletion region by the barrier potential V₀, and is flat again on the n side.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="430" fill="#ffffff"/>
+<rect x="80" y="60" width="250" height="140" rx="0" fill="rgba(166,27,27,0.08)" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="330" y="60" width="250" height="140" rx="0" fill="rgba(31,95,168,0.08)" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="280" y="60" width="100" height="140" rx="0" fill="rgba(120,130,150,0.22)" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="100" cy="80" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="100" cy="115" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="100" cy="150" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="100" cy="185" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="140" cy="80" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="140" cy="115" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="140" cy="150" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="140" cy="185" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="180" cy="80" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="180" cy="115" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="180" cy="150" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="180" cy="185" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="220" cy="80" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="220" cy="115" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="220" cy="150" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="220" cy="185" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="260" cy="80" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="260" cy="115" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="260" cy="150" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="260" cy="185" r="5" fill="white" stroke="#a61b1b" stroke-width="1.5"/>
+<circle cx="400" cy="80" r="4.5" fill="#1f5fa8"/>
+<circle cx="400" cy="115" r="4.5" fill="#1f5fa8"/>
+<circle cx="400" cy="150" r="4.5" fill="#1f5fa8"/>
+<circle cx="400" cy="185" r="4.5" fill="#1f5fa8"/>
+<circle cx="440" cy="80" r="4.5" fill="#1f5fa8"/>
+<circle cx="440" cy="115" r="4.5" fill="#1f5fa8"/>
+<circle cx="440" cy="150" r="4.5" fill="#1f5fa8"/>
+<circle cx="440" cy="185" r="4.5" fill="#1f5fa8"/>
+<circle cx="480" cy="80" r="4.5" fill="#1f5fa8"/>
+<circle cx="480" cy="115" r="4.5" fill="#1f5fa8"/>
+<circle cx="480" cy="150" r="4.5" fill="#1f5fa8"/>
+<circle cx="480" cy="185" r="4.5" fill="#1f5fa8"/>
+<circle cx="520" cy="80" r="4.5" fill="#1f5fa8"/>
+<circle cx="520" cy="115" r="4.5" fill="#1f5fa8"/>
+<circle cx="520" cy="150" r="4.5" fill="#1f5fa8"/>
+<circle cx="520" cy="185" r="4.5" fill="#1f5fa8"/>
+<circle cx="560" cy="80" r="4.5" fill="#1f5fa8"/>
+<circle cx="560" cy="115" r="4.5" fill="#1f5fa8"/>
+<circle cx="560" cy="150" r="4.5" fill="#1f5fa8"/>
+<circle cx="560" cy="185" r="4.5" fill="#1f5fa8"/>
+<circle cx="295" cy="80" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="295" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="295" cy="115" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="295" y="119" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="295" cy="150" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="295" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="295" cy="185" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="295" y="189" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="318" cy="80" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="318" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="318" cy="115" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="318" y="119" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="318" cy="150" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="318" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="318" cy="185" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="318" y="189" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">−</text>
+<circle cx="342" cy="80" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="342" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<circle cx="342" cy="115" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="342" y="119" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<circle cx="342" cy="150" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="342" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<circle cx="342" cy="185" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="342" y="189" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<circle cx="365" cy="80" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="365" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<circle cx="365" cy="115" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="365" y="119" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<circle cx="365" cy="150" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="365" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<circle cx="365" cy="185" r="8" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<text x="365" y="189" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">+</text>
+<text x="180" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">p-type (holes)</text>
+<text x="480" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">n-type (electrons)</text>
+<text x="330" y="218" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">depletion region</text>
+<line x1="372" y1="240" x2="288" y2="240" stroke="#0b1f3a" stroke-width="1.8" marker-end="url(#ahn)"/>
+<text x="392" y="245" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">field E (n → p)</text>
+<line x1="76" y1="367" x2="596" y2="367" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="80" y1="371" x2="80" y2="256" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="598" y="385" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<text x="88" y="252" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V</text>
+<path d="M80,355.13 L81.67,355.13 L83.33,355.13 L85,355.13 L86.67,355.13 L88.33,355.13 L90,355.13 L91.67,355.13 L93.33,355.13 L95,355.13 L96.67,355.13 L98.33,355.13 L100,355.13 L101.67,355.13 L103.33,355.13 L105,355.13 L106.67,355.13 L108.33,355.13 L110,355.13 L111.67,355.13 L113.33,355.13 L115,355.13 L116.67,355.13 L118.33,355.13 L120,355.13 L121.67,355.13 L123.33,355.13 L125,355.13 L126.67,355.13 L128.33,355.13 L130,355.13 L131.67,355.13 L133.33,355.13 L135,355.13 L136.67,355.13 L138.33,355.13 L140,355.13 L141.67,355.13 L143.33,355.13 L145,355.13 L146.67,355.13 L148.33,355.13 L150,355.13 L151.67,355.13 L153.33,355.13 L155,355.13 L156.67,355.13 L158.33,355.13 L160,355.13 L161.67,355.13 L163.33,355.13 L165,355.13 L166.67,355.13 L168.33,355.13 L170,355.13 L171.67,355.13 L173.33,355.13 L175,355.13 L176.67,355.13 L178.33,355.13 L180,355.13 L181.67,355.13 L183.33,355.13 L185,355.13 L186.67,355.13 L188.33,355.13 L190,355.13 L191.67,355.13 L193.33,355.13 L195,355.13 L196.67,355.13 L198.33,355.13 L200,355.13 L201.67,355.13 L203.33,355.13 L205,355.13 L206.67,355.13 L208.33,355.13 L210,355.13 L211.67,355.13 L213.33,355.13 L215,355.13 L216.67,355.13 L218.33,355.13 L220,355.13 L221.67,355.13 L223.33,355.13 L225,355.13 L226.67,355.13 L228.33,355.13 L230,355.13 L231.67,355.13 L233.33,355.13 L235,355.13 L236.67,355.13 L238.33,355.13 L240,355.13 L241.67,355.13 L243.33,355.13 L245,355.13 L246.67,355.13 L248.33,355.13 L250,355.13 L251.67,355.13 L253.33,355.13 L255,355.13 L256.67,355.13 L258.33,355.13 L260,355.13 L261.67,355.13 L263.33,355.13 L265,355.13 L266.67,355.13 L268.33,355.13 L270,355.13 L271.67,355.13 L273.33,355.13 L275,355.13 L276.67,355.13 L278.33,355.13 L280,355.13 L281.67,355.07 L283.33,354.92 L285,354.67 L286.67,354.32 L288.33,353.88 L290,353.35 L291.67,352.74 L293.33,352.05 L295,351.28 L296.67,350.43 L298.33,349.52 L300,348.54 L301.67,347.49 L303.33,346.39 L305,345.23 L306.67,344.02 L308.33,342.75 L310,341.45 L311.67,340.09 L313.33,338.71 L315,337.28 L316.67,335.82 L318.33,334.34 L320,332.83 L321.67,331.3 L323.33,329.75 L325,328.19 L326.67,326.62 L328.33,325.04 L330,323.46 L331.67,321.88 L333.33,320.3 L335,318.72 L336.67,317.16 L338.33,315.61 L340,314.08 L341.67,312.58 L343.33,311.09 L345,309.64 L346.67,308.21 L348.33,306.82 L350,305.47 L351.67,304.16 L353.33,302.9 L355,301.69 L356.67,300.53 L358.33,299.42 L360,298.38 L361.67,297.4 L363.33,296.48 L365,295.64 L366.67,294.87 L368.33,294.18 L370,293.57 L371.67,293.04 L373.33,292.6 L375,292.25 L376.67,292 L378.33,291.84 L380,291.79 L381.67,291.79 L383.33,291.79 L385,291.79 L386.67,291.79 L388.33,291.79 L390,291.79 L391.67,291.79 L393.33,291.79 L395,291.79 L396.67,291.79 L398.33,291.79 L400,291.79 L401.67,291.79 L403.33,291.79 L405,291.79 L406.67,291.79 L408.33,291.79 L410,291.79 L411.67,291.79 L413.33,291.79 L415,291.79 L416.67,291.79 L418.33,291.79 L420,291.79 L421.67,291.79 L423.33,291.79 L425,291.79 L426.67,291.79 L428.33,291.79 L430,291.79 L431.67,291.79 L433.33,291.79 L435,291.79 L436.67,291.79 L438.33,291.79 L440,291.79 L441.67,291.79 L443.33,291.79 L445,291.79 L446.67,291.79 L448.33,291.79 L450,291.79 L451.67,291.79 L453.33,291.79 L455,291.79 L456.67,291.79 L458.33,291.79 L460,291.79 L461.67,291.79 L463.33,291.79 L465,291.79 L466.67,291.79 L468.33,291.79 L470,291.79 L471.67,291.79 L473.33,291.79 L475,291.79 L476.67,291.79 L478.33,291.79 L480,291.79 L481.67,291.79 L483.33,291.79 L485,291.79 L486.67,291.79 L488.33,291.79 L490,291.79 L491.67,291.79 L493.33,291.79 L495,291.79 L496.67,291.79 L498.33,291.79 L500,291.79 L501.67,291.79 L503.33,291.79 L505,291.79 L506.67,291.79 L508.33,291.79 L510,291.79 L511.67,291.79 L513.33,291.79 L515,291.79 L516.67,291.79 L518.33,291.79 L520,291.79 L521.67,291.79 L523.33,291.79 L525,291.79 L526.67,291.79 L528.33,291.79 L530,291.79 L531.67,291.79 L533.33,291.79 L535,291.79 L536.67,291.79 L538.33,291.79 L540,291.79 L541.67,291.79 L543.33,291.79 L545,291.79 L546.67,291.79 L548.33,291.79 L550,291.79 L551.67,291.79 L553.33,291.79 L555,291.79 L556.67,291.79 L558.33,291.79 L560,291.79 L561.67,291.79 L563.33,291.79 L565,291.79 L566.67,291.79 L568.33,291.79 L570,291.79 L571.67,291.79 L573.33,291.79 L575,291.79 L576.67,291.79 L578.33,291.79 L580,291.79" fill="none" stroke="#b8860b" stroke-width="2.4"/>
+<line x1="520" y1="355.13" x2="520" y2="291.79" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<line x1="380" y1="355.13" x2="530" y2="355.13" stroke="#5b6675" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="530" y="327.46" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V₀</text>
+<text x="330" y="408" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">fixed ions in the depletion region set up a field and a barrier potential V₀</text>
+<text x="652" y="424" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

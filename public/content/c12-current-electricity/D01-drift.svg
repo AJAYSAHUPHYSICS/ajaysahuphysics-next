@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="325" viewBox="0 0 660 325" role="img" aria-labelledby="t d">
+<title id="t">Random motion and drift of an electron in a wire</title>
+<desc id="d">A section of wire with an electron's zig-zag path made of many short straight segments between collisions with ions. A field E points to the right; superposed on the random motion, the electron slowly drifts to the left, opposite to the field, with drift velocity v_d.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="325" fill="#ffffff"/>
+<rect x="40" y="70" width="580" height="160" rx="0" fill="#f2f4f7" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="70" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="70" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="70" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="122" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="122" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="122" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="174" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="174" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="174" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="226" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="226" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="226" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="278" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="278" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="278" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="330" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="330" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="330" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="382" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="382" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="382" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="434" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="434" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="434" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="486" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="486" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="486" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="538" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="538" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="538" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="590" cy="95" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="590" cy="141" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<circle cx="590" cy="187" r="5" fill="#cfd8e3" stroke="#5b6675" stroke-width="0.8"/>
+<path d="M520,150 L547.73,150.01 L532.54,174.61 L519.6,144.35 L494.33,174.24 L486.31,143.57 L464.44,114.08 L465.98,90.45 L433.52,114.13 L417.19,92.48 L396.3,84 L418.15,84 L430.8,105.07 L451.04,89.74 L422.7,84 L444.79,84 L416.78,103.68 L422,84 L428.38,105.9 L395.32,117.51 L414.86,105.64 L401.18,84 L416.79,93.5 L379.81,84 L348.71,95.89 L358.95,84 L331.7,104.58" fill="none" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="520" cy="150" r="6" fill="#1f5fa8" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="331.7" cy="104.58" r="6" fill="#1f5fa8" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="530" y="140" text-anchor="start" font-size="11" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">start</text>
+<text x="321.7" y="94.58" text-anchor="end" font-size="11" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">end</text>
+<line x1="260" y1="45" x2="420" y2="45" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
+<text x="430" y="50" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E</text>
+<line x1="520" y1="255" x2="331.7" y2="255" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="425.85" y="275" text-anchor="middle" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">net displacement: drift v<tspan baseline-shift="sub" font-size="72%">d</tspan> opposite to E</text>
+<text x="330" y="298" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">ions (grey) scatter the electron; the field adds a slow average drift</text>
+<text x="652" y="319" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

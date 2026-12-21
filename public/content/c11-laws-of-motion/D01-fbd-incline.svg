@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" role="img" aria-labelledby="t d">
+<title id="t">Free-body diagram of a block on a rough incline</title>
+<desc id="d">Left: a block resting on an incline of angle θ. Right: its free-body diagram as a dot with three forces: weight mg vertically down, normal force N perpendicular to the incline surface, and static friction f up the slope. Tilted axes along and perpendicular to the incline are drawn; mg is resolved into mg sin θ down the slope and mg cos θ into the surface.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="720" height="370" fill="#ffffff"/>
+<path d="M40,300 L370,300 L370,109.47 Z" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M221.5,195.21 L273.46,165.21 L253.46,130.57 L201.5,160.57 Z" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M90,300 A50,50 0 0 0 83.3,275" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="102" y="292" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="200" y="335" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">The situation</text>
+<line x1="418.76" y1="240" x2="661.24" y2="100" stroke="#cfd8e3" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="600" y1="273.92" x2="480" y2="66.08" stroke="#cfd8e3" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="540" y1="170" x2="540" y2="290" stroke="#a61b1b" stroke-width="3" marker-end="url(#ahr)"/>
+<text x="548" y="298" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="540" y1="170" x2="488" y2="79.93" stroke="#0b1f3a" stroke-width="3" marker-end="url(#ahn)"/>
+<text x="478" y="73.01" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">N</text>
+<line x1="540" y1="170" x2="600.62" y2="135" stroke="#b8860b" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="613.55" y="131" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">f</text>
+<line x1="540" y1="170" x2="488.04" y2="200" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ahb)"/>
+<text x="478.84" y="221" text-anchor="end" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg sin θ</text>
+<line x1="540" y1="170" x2="592" y2="260.07" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ahb)"/>
+<text x="600" y="268.07" text-anchor="start" font-size="12" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg cos θ</text>
+<circle cx="540" cy="170" r="5" fill="#0b1f3a"/>
+<text x="540" y="335" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Free-body diagram</text>
+<text x="712" y="364" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

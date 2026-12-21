@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="330" viewBox="0 0 620 330" role="img" aria-labelledby="t d">
+<title id="t">Elastic energy as the area under the force–extension line</title>
+<desc id="d">Graph of stretching force F against extension x for a wire within its proportional limit: a straight line from the origin to the point (ΔL, F). The triangular area under the line is shaded and equals the elastic potential energy U = ½FΔL.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="620" height="330" fill="#ffffff"/>
+<line x1="66" y1="260" x2="546" y2="260" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="70" y1="264" x2="70" y2="14" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="548" y="278" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">extension x</text>
+<text x="78" y="10" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">force</text>
+<line x1="453.33" y1="256" x2="453.33" y2="264" stroke="#0b1f3a" stroke-width="1"/>
+<text x="453.33" y="278" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">ΔL</text>
+<line x1="66" y1="68.33" x2="74" y2="68.33" stroke="#0b1f3a" stroke-width="1"/>
+<text x="62" y="72.33" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">F</text>
+<path d="M70,260 L453.33,68.33 L453.33,260 Z" fill="#f3e3b5" stroke="none" stroke-width="1.6"/>
+<line x1="70" y1="260" x2="491.67" y2="49.17" stroke="#b8860b" stroke-width="3"/>
+<line x1="453.33" y1="260" x2="453.33" y2="68.33" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="70" y1="68.33" x2="453.33" y2="68.33" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="330.67" y="217.83" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">U = ½FΔL</text>
+<text x="261.67" y="116.25" text-anchor="end" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">slope k = YA/L</text>
+<text x="310" y="304" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">energy density u = ½ stress × strain</text>
+<text x="612" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -110,15 +110,26 @@ export function buildChapterView(pkg: ChapterPackage): ChapterView {
  * the package has parts (e.g. Kinematics), a heading-only divider section
  * introduces each part, so NotesDisplay needs no change.
  */
+/** Short caption from a figure ID, e.g. "fig-d01-wave-snapshot" → "Wave snapshot" (the full description is the alt text). */
+export function figureCaption(id: string): string {
+  const words = id.replace(/^fig-/, "").replace(/^d\d+-/, "").split("-").filter(Boolean).join(" ");
+  return words ? words[0].toUpperCase() + words.slice(1) : "Figure";
+}
+
 export function toLegacyNotes(pkg: ChapterPackage): ChapterNotes {
   const view = buildChapterView(pkg);
   const byId = new Map(view.sections.map((s) => [s.id, s]));
-  const toLegacySection = (s: ResolvedSection) => ({
-    heading: s.heading,
-    body: s.body,
-    ...(s.points.length ? { bullets: s.points } : {}),
-    ...(s.formulas.length ? { formula: s.formulas.map((f) => ({ label: f.label, expression: f.expression })) } : {}),
-  });
+  const figuresOf = new Map(pkg.notes.map((n) => [n.id, n.figures ?? []]));
+  const toLegacySection = (s: ResolvedSection) => {
+    const figures = (figuresOf.get(s.id) ?? []).map((f) => ({ src: f.src, alt: f.alt, caption: figureCaption(f.id) }));
+    return {
+      heading: s.heading,
+      body: s.body,
+      ...(s.points.length ? { bullets: s.points } : {}),
+      ...(s.formulas.length ? { formula: s.formulas.map((f) => ({ label: f.label, expression: f.expression })) } : {}),
+      ...(figures.length ? { figures } : {}),
+    };
+  };
   const sections = pkg.parts?.length
     ? pkg.parts.flatMap((p) => [{ heading: p.title }, ...p.sectionIds.map((id) => toLegacySection(byId.get(id)!))])
     : view.sections.map(toLegacySection);

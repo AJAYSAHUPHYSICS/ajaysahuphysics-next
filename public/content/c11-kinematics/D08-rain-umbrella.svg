@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="t d">
+<title id="t">Rain relative to a walking person</title>
+<desc id="d">Rain falls vertically with velocity v_R. A person walks to the right with velocity v_P. The velocity of the rain relative to the person, v_R − v_P, is drawn as the hypotenuse of a right triangle formed by v_R (down) and −v_P (to the left); it slants backward toward the person at angle φ from the vertical with tan φ = v_P/v_R. The umbrella is tilted forward by φ.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="320" fill="#ffffff"/>
+<line x1="330" y1="60" x2="330" y2="230" stroke="#1f5fa8" stroke-width="2.8" marker-end="url(#ahb)"/>
+<text x="340" y="150" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">R</tspan> (rain)</text>
+<line x1="330" y1="230" x2="230" y2="230" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="280" y="252" text-anchor="middle" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">−v<tspan baseline-shift="sub" font-size="72%">P</tspan></text>
+<line x1="330" y1="60" x2="230" y2="230" stroke="#b8860b" stroke-width="3.2" marker-end="url(#ahg)"/>
+<text x="260" y="130" text-anchor="end" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">R</tspan> − v<tspan baseline-shift="sub" font-size="72%">P</tspan></text>
+<path d="M330,106 A46,46 0 0 1 306.68,99.65" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="312" y="122" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">φ</text>
+<line x1="470" y1="260" x2="560" y2="260" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
+<text x="515" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">P</tspan> (walker)</text>
+<circle cx="500" cy="205" r="9" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="500" y1="214" x2="500" y2="245" stroke="#0b1f3a" stroke-width="2.4"/>
+<line x1="500" y1="205" x2="520" y2="150" stroke="#0b1f3a" stroke-width="2"/>
+<path d="M480,160 Q 520,120 562,150" fill="none" stroke="#0b1f3a" stroke-width="3"/>
+<text x="320" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">tan φ = v<tspan baseline-shift="sub" font-size="72%">P</tspan> / v<tspan baseline-shift="sub" font-size="72%">R</tspan> : tilt the umbrella forward by φ</text>
+<text x="632" y="314" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="t d">
+<title id="t">Constraint with a movable pulley</title>
+<desc id="d">A string fixed to the ceiling passes down and under a movable pulley that carries block A, up and over a fixed pulley, and down to block B. Coordinates x_A and x_B are measured downward from the ceiling. The string length 2x_A + x_B is constant, so 2a_A + a_B = 0: when B moves down a distance d, A rises d/2. Tension T acts in each strand; the movable pulley is pulled up by 2T.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="600" height="380" fill="#ffffff"/>
+<rect x="50" y="20" width="300" height="12" rx="0" fill="#5b6675" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="190" y1="32" x2="190" y2="48" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="190" cy="78" r="30" fill="#e8edf3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="190" cy="78" r="3" fill="#0b1f3a"/>
+<line x1="100" y1="32" x2="100" y2="210" stroke="#0b1f3a" stroke-width="2"/>
+<path d="M100,210 A30,30 0 0 0 160,210" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="160" y1="210" x2="160" y2="78" stroke="#0b1f3a" stroke-width="2"/>
+<path d="M160,78 A30,30 0 0 1 220,78" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="220" y1="78" x2="220" y2="140" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="130" cy="210" r="30" fill="#e8edf3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="130" cy="210" r="3" fill="#0b1f3a"/>
+<line x1="130" y1="240" x2="130" y2="252" stroke="#0b1f3a" stroke-width="2"/>
+<rect x="100" y="252" width="60" height="44" rx="0" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/><text x="130" y="279" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<rect x="195" y="140" width="50" height="44" rx="0" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/><text x="220" y="167" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<text x="92" y="150" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<text x="168" y="150" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<text x="228" y="118" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<line x1="60" y1="32" x2="60" y2="274" stroke="#5b6675" stroke-width="1.2" marker-end="url(#ahy)"/>
+<text x="54" y="150" text-anchor="end" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x<tspan baseline-shift="sub" font-size="72%">A</tspan></text>
+<line x1="290" y1="32" x2="290" y2="162" stroke="#5b6675" stroke-width="1.2" marker-end="url(#ahy)"/>
+<text x="298" y="100" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x<tspan baseline-shift="sub" font-size="72%">B</tspan></text>
+<text x="470" y="120" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">fixed pulley above,</text>
+<text x="470" y="140" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">movable pulley carries A</text>
+<text x="300" y="325" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2x<tspan baseline-shift="sub" font-size="72%">A</tspan> + x<tspan baseline-shift="sub" font-size="72%">B</tspan> = constant ⇒ 2a<tspan baseline-shift="sub" font-size="72%">A</tspan> + a<tspan baseline-shift="sub" font-size="72%">B</tspan> = 0</text>
+<text x="300" y="348" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B moves down d ⇒ A moves up d/2</text>
+<text x="592" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

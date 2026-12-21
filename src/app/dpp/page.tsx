@@ -7,7 +7,7 @@ import { hubRobots } from "@/lib/indexing";
 export const metadata: Metadata = {
   title: "Practice Questions",
   description:
-    "Chapter-wise physics practice questions for Class 11, Class 12, JEE and NEET, being written independently by AjaySahuPhysics.",
+    "Chapter-wise physics practice questions with solutions for Class 11, Class 12, JEE and NEET, in a beta edition for all 30 chapters: AI-reviewed, with human academic review pending.",
   alternates: { canonical: "/dpp" },
   robots: hubRobots("dpp"),
 };
@@ -24,7 +24,7 @@ export default function DppPage() {
       <PageHero
         eyebrow="Practice Questions Hub"
         title="Practice Questions, chapter by chapter."
-        description="We're writing new practice questions, with independently written solutions, for every chapter. Chapters appear below as they're reviewed; the rest are marked Coming soon."
+        description="Practice questions with worked solutions for all 30 chapters are available as a beta edition. Written independently by AjaySahuPhysics with AI assistance and checked by an AI academic review; independent human academic review is still pending. Previous year questions are still being rebuilt."
       />
       <section className="bg-ivory">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">

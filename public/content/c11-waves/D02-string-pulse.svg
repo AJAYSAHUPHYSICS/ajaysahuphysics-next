@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">Forces on a small element at the top of a pulse</title>
+<desc id="d">In a frame moving with a pulse, the string slides through the pulse shape at speed v. The top of the pulse is a circular arc of radius R. A small element subtending angle 2θ at the centre is pulled by tension T at each end, along the string; the net force 2T sin θ points towards the centre of the arc and provides the centripetal force on the element.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="380" fill="#ffffff"/>
+<line x1="40" y1="250" x2="118.75" y2="250" stroke="#0b1f3a" stroke-width="2.2"/>
+<line x1="118.75" y1="250" x2="217.15" y2="167.43" stroke="#0b1f3a" stroke-width="2.2"/>
+<path d="M422.85,167.43 A160,160 0 0 0 217.15,167.43" fill="none" stroke="#0b1f3a" stroke-width="2.2"/>
+<line x1="422.85" y1="167.43" x2="521.25" y2="250" stroke="#0b1f3a" stroke-width="2.2"/>
+<line x1="521.25" y1="250" x2="600" y2="250" stroke="#0b1f3a" stroke-width="2.2"/>
+<path d="M358.71,134.75 A160,160 0 0 0 281.29,134.75" fill="none" stroke="#a61b1b" stroke-width="5"/>
+<line x1="320" y1="290" x2="358.71" y2="134.75" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="320" y1="290" x2="281.29" y2="134.75" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="320" y="256" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2θ</text>
+<text x="372" y="220" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R</text>
+<line x1="358.71" y1="134.75" x2="436.33" y2="154.11" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
+<text x="446.15" y="155.56" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<line x1="281.29" y1="134.75" x2="203.67" y2="154.11" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
+<text x="193.85" y="155.56" text-anchor="end" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<line x1="320" y1="138" x2="320" y2="190" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="328" y="180" text-anchor="start" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">net 2T sin θ</text>
+<line x1="580" y1="272" x2="500" y2="272" stroke="#b8860b" stroke-width="2.2" marker-end="url(#ahg)"/>
+<text x="540" y="292" text-anchor="middle" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">string moves at v</text>
+<text x="320" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2Tθ = (μ·2Rθ)v²/R  ⇒  v = √(T/μ)</text>
+<text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

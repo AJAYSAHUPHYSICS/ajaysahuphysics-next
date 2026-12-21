@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="395" viewBox="0 0 660 395" role="img" aria-labelledby="t d">
+<title id="t">Torque on a current loop in a uniform field (top view)</title>
+<desc id="d">Top view of a rectangular coil in a uniform magnetic field pointing right. The two long sides of the coil appear as wire cross-sections: one with current out of the page, pushed up by a force IlB, and one with current into the page, pushed down by an equal force. The coil's magnetic moment m makes an angle θ with the field. The two forces form a couple that turns m towards B.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="395" fill="#ffffff"/>
+<line x1="40" y1="28" x2="620" y2="28" stroke="#5b6675" stroke-width="1.4" marker-end="url(#ahy)"/>
+<line x1="40" y1="340" x2="620" y2="340" stroke="#5b6675" stroke-width="1.4" marker-end="url(#ahy)"/>
+<text x="628" y="32" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<line x1="231.06" y1="122.15" x2="368.94" y2="237.85" stroke="#b8860b" stroke-width="3"/>
+<circle cx="231.06" cy="122.15" r="11" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="231.06" cy="122.15" r="2.6" fill="#0b1f3a"/>
+<circle cx="368.94" cy="237.85" r="11" fill="#ffffff" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="362.34" y1="231.25" x2="375.54" y2="244.45" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="362.34" y1="244.45" x2="375.54" y2="231.25" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="231.06" y1="108.15" x2="231.06" y2="42.15" stroke="#a61b1b" stroke-width="2.8" marker-end="url(#ahr)"/>
+<text x="219.06" y="82.15" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F = IlB</text>
+<line x1="368.94" y1="251.85" x2="368.94" y2="317.85" stroke="#a61b1b" stroke-width="2.8" marker-end="url(#ahr)"/>
+<text x="380.94" y="287.85" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">F = IlB</text>
+<line x1="300" y1="180" x2="430" y2="180" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="300" y1="180" x2="361.06" y2="107.23" stroke="#1f5fa8" stroke-width="2.8" marker-end="url(#ahb)"/>
+<text x="371.56" y="101.86" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">m</text>
+<path d="M342,180 A42,42 0 0 0 327,147.83" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="354" y="160" text-anchor="start" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="480" y="150" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">τ = NIAB sin θ</text>
+<text x="480" y="176" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">τ = m × B</text>
+<text x="480" y="202" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">net force = 0</text>
+<text x="330" y="370" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">the couple turns m towards B (clockwise here)</text>
+<text x="652" y="389" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

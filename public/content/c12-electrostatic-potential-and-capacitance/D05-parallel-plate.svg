@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="345" viewBox="0 0 640 345" role="img" aria-labelledby="t d">
+<title id="t">The parallel-plate capacitor</title>
+<desc id="d">Two horizontal parallel plates of area A a distance d apart. The top plate carries +Q and the bottom plate −Q. Between them the field points straight down from the positive to the negative plate and is uniform, with slight fringing at the edges; outside the plates the field is nearly zero.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="345" fill="#ffffff"/>
+<rect x="160" y="82" width="320" height="8" rx="0" fill="#a61b1b" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="160" y="230" width="320" height="8" rx="0" fill="#1f5fa8" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="200" y1="96" x2="200" y2="224" stroke="#0b1f3a" stroke-width="1.8" marker-end="url(#ahn)"/>
+<line x1="260" y1="96" x2="260" y2="224" stroke="#0b1f3a" stroke-width="1.8" marker-end="url(#ahn)"/>
+<line x1="320" y1="96" x2="320" y2="224" stroke="#0b1f3a" stroke-width="1.8" marker-end="url(#ahn)"/>
+<line x1="380" y1="96" x2="380" y2="224" stroke="#0b1f3a" stroke-width="1.8" marker-end="url(#ahn)"/>
+<line x1="440" y1="96" x2="440" y2="224" stroke="#0b1f3a" stroke-width="1.8" marker-end="url(#ahn)"/>
+<path d="M162,92 Q140,160 162,228" fill="none" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M478,92 Q500,160 478,228" fill="none" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="320" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">+Q (area A)</text>
+<text x="320" y="260" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">−Q</text>
+<line x1="520" y1="86" x2="520" y2="234" stroke="#0b1f3a" stroke-width="1.4" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="530" y="165" text-anchor="start" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">d</text>
+<text x="110" y="140" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E = σ/ε₀</text>
+<text x="110" y="162" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">uniform</text>
+<text x="320" y="290" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">V = Ed = Qd/(ε₀A)  ⇒  C = ε₀A/d</text>
+<text x="320" y="314" text-anchor="middle" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">dashed: small fringing field at the edges</text>
+<text x="632" y="339" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

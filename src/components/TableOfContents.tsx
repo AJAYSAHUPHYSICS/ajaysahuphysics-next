@@ -5,6 +5,10 @@ export type TocItem = { id: string; label: string };
  * from the global `scroll-behavior: smooth` rule (see globals.css),
  * so this component needs zero client JS. Renders nothing below 3
  * sections, where a table of contents adds more clutter than value.
+ *
+ * Styled as a notebook "index" card (handwritten label, gold leader
+ * rule per entry). The handwriting font variable is set on <html> by
+ * the root layout, with a cursive fallback.
  */
 export default function TableOfContents({ items }: { items: TocItem[] }) {
   if (items.length < 3) return null;
@@ -12,19 +16,20 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
   return (
     <nav
       aria-label="Sections in this chapter"
-      className="mb-6 rounded-lg border border-navy/10 bg-ivory/60 p-4 sm:p-5"
+      className="mb-8 rounded-lg border border-gold/45 bg-white/80 px-4 py-4 sm:px-6 sm:py-5"
     >
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate mb-2.5">
-        On this page
+      <p className="font-hand text-[1.7rem] leading-none text-gold-ink mb-3" aria-hidden="true">
+        In this chapter
       </p>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="grid gap-x-8 sm:grid-cols-2">
         {items.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="border-b border-dashed border-gold/35">
             <a
               href={`#${item.id}`}
-              className="inline-block text-sm font-medium px-3 py-1.5 rounded-full border border-navy/15 text-navy/80 bg-white hover:border-gold hover:text-gold-deep transition-colors focus-visible:outline-2 focus-visible:outline-gold"
+              className="flex items-start gap-2 py-2 text-[0.95rem] font-medium leading-snug text-navy hover:text-gold-ink transition-colors focus-visible:outline-2 focus-visible:outline-gold rounded-sm"
             >
-              {item.label}
+              <span aria-hidden="true" className="text-gold mt-[0.05rem]">›</span>
+              <span className="min-w-0">{item.label}</span>
             </a>
           </li>
         ))}

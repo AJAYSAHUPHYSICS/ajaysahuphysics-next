@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="430" viewBox="0 0 620 430" role="img" aria-labelledby="t d">
+<title id="t">Forces on the bob of a simple pendulum</title>
+<desc id="d">A simple pendulum of length L hanging from a fixed support, displaced by angle θ from the vertical. Forces on the bob: tension T along the string towards the support and weight mg downward. The weight is resolved into mg cos θ along the string (outward) and mg sin θ along the arc towards the lowest point, which is the restoring force.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="620" height="430" fill="#ffffff"/>
+<line x1="220" y1="50" x2="380" y2="50" stroke="#0b1f3a" stroke-width="2"/><line x1="226" y1="50" x2="218" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="238" y1="50" x2="230" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="250" y1="50" x2="242" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="262" y1="50" x2="254" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="274" y1="50" x2="266" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="286" y1="50" x2="278" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="298" y1="50" x2="290" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="310" y1="50" x2="302" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="322" y1="50" x2="314" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="334" y1="50" x2="326" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="346" y1="50" x2="338" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="358" y1="50" x2="350" y2="42" stroke="#5b6675" stroke-width="1"/><line x1="370" y1="50" x2="362" y2="42" stroke="#5b6675" stroke-width="1"/>
+<line x1="300" y1="50" x2="300" y2="300" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="300" y1="50" x2="392.98" y2="249.39" stroke="#0b1f3a" stroke-width="2"/>
+<text x="358.49" y="149.69" text-anchor="start" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">L</text>
+<path d="M300,100 A50,50 0 0 0 321.13,95.32" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="312" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<line x1="392.98" y1="249.39" x2="392.98" y2="369.39" stroke="#0b1f3a" stroke-width="2.6" marker-end="url(#ahn)"/>
+<text x="400.98" y="373.39" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
+<line x1="392.98" y1="249.39" x2="363.39" y2="185.95" stroke="#1f5fa8" stroke-width="2.6" marker-end="url(#ahb)"/>
+<text x="355.39" y="189.95" text-anchor="end" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<line x1="392.98" y1="249.39" x2="347.01" y2="270.82" stroke="#a61b1b" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#ahr)"/>
+<text x="339.01" y="284.82" text-anchor="end" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg sin θ</text>
+<line x1="392.98" y1="249.39" x2="438.94" y2="347.95" stroke="#2e7d32" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#ahk)"/>
+<text x="446.94" y="351.95" text-anchor="start" font-size="13" font-weight="bold" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg cos θ</text>
+<circle cx="392.98" cy="249.39" r="14" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.8"/>
+<text x="310" y="405" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">restoring force mg sin θ ≈ mgθ (small θ)</text>
+<text x="612" y="424" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

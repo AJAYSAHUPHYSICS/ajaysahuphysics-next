@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" role="img" aria-labelledby="t d">
+<title id="t">Magnetic flux through a tilted surface</title>
+<desc id="d">A uniform magnetic field points to the right. A flat surface is seen edge-on, tilted so that its normal makes an angle θ with the field. The flux through the surface is BA cos θ.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="340" fill="#ffffff"/>
+<line x1="50" y1="60" x2="540" y2="60" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ahb)"/>
+<line x1="50" y1="110" x2="540" y2="110" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ahb)"/>
+<line x1="50" y1="160" x2="540" y2="160" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ahb)"/>
+<line x1="50" y1="210" x2="540" y2="210" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ahb)"/>
+<line x1="50" y1="260" x2="540" y2="260" stroke="#1f5fa8" stroke-width="1.4" marker-end="url(#ahb)"/>
+<text x="548" y="64" text-anchor="start" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<line x1="212.51" y1="94.57" x2="347.49" y2="255.43" stroke="#b8860b" stroke-width="9"/>
+<text x="200.51" y="88.57" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">surface (edge-on), area A</text>
+<line x1="280" y1="175" x2="364.26" y2="104.29" stroke="#a61b1b" stroke-width="2.8" marker-end="url(#ahr)"/>
+<text x="371.93" y="97.87" text-anchor="middle" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">n̂</text>
+<line x1="280" y1="175" x2="410" y2="175" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M340,175 A60,60 0 0 0 325.96,136.43" fill="none" stroke="#0b1f3a" stroke-width="1.8"/>
+<text x="350" y="157" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
+<text x="330" y="316" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Φ = BA cos θ: greatest when B is along the normal, zero when B lies in the surface</text>
+<text x="632" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">A two-loop circuit for Kirchhoff's rules</title>
+<desc id="d">A two-loop circuit. The left branch has a 10 V cell and a 2 Ω resistor; the middle branch has a 3 Ω resistor; the right branch has a 4 V cell and a 1 Ω resistor. All three branches join a top junction A and a bottom junction B. Both cells have their positive terminals towards A. Assumed currents I₁ and I₂ flow up the outer branches and I₃ flows down the middle.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="330" fill="#ffffff"/>
+<line x1="100" y1="70" x2="500" y2="70" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="100" y1="290" x2="500" y2="290" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="300" cy="70" r="5" fill="#0b1f3a"/>
+<circle cx="300" cy="290" r="5" fill="#0b1f3a"/>
+<text x="300" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<text x="300" y="314" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<line x1="100" y1="70" x2="100" y2="146" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="84" y1="146" x2="116" y2="146" stroke="#0b1f3a" stroke-width="2.6"/>
+<line x1="92" y1="154" x2="108" y2="154" stroke="#0b1f3a" stroke-width="4"/>
+<line x1="100" y1="154" x2="100" y2="190" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M100,190 L93,192.5 L107,197.5 L93,202.5 L107,207.5 L93,212.5 L107,217.5 L93,222.5 L107,227.5 L93,232.5 L107,237.5 L93,242.5 L107,247.5 L100,250" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="100" y1="250" x2="100" y2="290" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="126" y="150" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">10 V</text>
+<text x="118" y="224" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2 Ω</text>
+<line x1="300" y1="70" x2="300" y2="140" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M300,140 L293,143.33 L307,150 L293,156.67 L307,163.33 L293,170 L307,176.67 L293,183.33 L307,190 L293,196.67 L307,203.33 L293,210 L307,216.67 L300,220" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="300" y1="220" x2="300" y2="290" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="318" y="184" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">3 Ω</text>
+<line x1="500" y1="70" x2="500" y2="146" stroke="#0b1f3a" stroke-width="1.6"/>
+<line x1="484" y1="146" x2="516" y2="146" stroke="#0b1f3a" stroke-width="2.6"/>
+<line x1="492" y1="154" x2="508" y2="154" stroke="#0b1f3a" stroke-width="4"/>
+<line x1="500" y1="154" x2="500" y2="190" stroke="#0b1f3a" stroke-width="1.6"/>
+<path d="M500,190 L493,192.5 L507,197.5 L493,202.5 L507,207.5 L493,212.5 L507,217.5 L493,222.5 L507,227.5 L493,232.5 L507,237.5 L493,242.5 L507,247.5 L500,250" fill="none" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="500" y1="250" x2="500" y2="290" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="526" y="150" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">4 V</text>
+<text x="518" y="224" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">1 Ω</text>
+<line x1="80" y1="240" x2="80" y2="190" stroke="#a61b1b" stroke-width="2.2" marker-end="url(#ahr)"/>
+<text x="72" y="220" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I₁</text>
+<line x1="480" y1="240" x2="480" y2="190" stroke="#a61b1b" stroke-width="2.2" marker-end="url(#ahr)"/>
+<text x="472" y="220" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I₂</text>
+<line x1="282" y1="150" x2="282" y2="205" stroke="#a61b1b" stroke-width="2.2" marker-end="url(#ahr)"/>
+<text x="274" y="184" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I₃</text>
+<text x="320" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">junction A: I₁ + I₂ = I₃; each loop: ΣE = ΣIR</text>
+<text x="632" y="324" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

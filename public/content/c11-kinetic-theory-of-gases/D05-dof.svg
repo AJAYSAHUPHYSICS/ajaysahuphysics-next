@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="360" viewBox="0 0 740 360" role="img" aria-labelledby="t d">
+<title id="t">Degrees of freedom of a diatomic molecule</title>
+<desc id="d">A diatomic molecule drawn as two atoms joined by a spring-like bond along the horizontal x-axis. It can translate along x, y and z (3 degrees of freedom) and rotate about the vertical y-axis and about the z-axis out of the page (2 degrees of freedom). Rotation about the bond axis is negligible, and the bond vibration is frozen at room temperature.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="740" height="360" fill="#ffffff"/>
+<line x1="330" y1="70" x2="330" y2="280" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="330" y="60" text-anchor="middle" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">y-axis: rotation</text>
+<line x1="160" y1="175" x2="500" y2="175" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="505" y="179" text-anchor="start" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">bond axis: rotation negligible</text>
+<path d="M275,175 L286,175 L289.67,182 L297,168 L304.33,182 L311.67,168 L319,182 L326.33,168 L333.67,182 L341,168 L348.33,182 L355.67,168 L363,182 L370.33,168 L374,175 L385,175" fill="none" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="255" cy="175" r="22" fill="#cfe0f3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="405" cy="175" r="22" fill="#cfe0f3" stroke="#0b1f3a" stroke-width="2"/>
+<path d="M296.17,124.31 A36,36 0 0 0 363.83,124.31" fill="none" stroke="#a61b1b" stroke-width="2.4"/>
+<line x1="361" y1="124" x2="366" y2="117" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
+<circle cx="330" cy="175" r="7" fill="#fff" stroke="#0b1f3a" stroke-width="1.6"/>
+<circle cx="330" cy="175" r="2.5" fill="#0b1f3a"/>
+<text x="342" y="222" text-anchor="start" font-size="12" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">z-axis (out of page): rotation</text>
+<text x="342" y="246" text-anchor="start" font-size="12" font-weight="normal" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">bond vibration: frozen at room T</text>
+<line x1="70" y1="300" x2="120" y2="300" stroke="#0b1f3a" stroke-width="2" marker-end="url(#ahn)"/>
+<line x1="70" y1="300" x2="70" y2="250" stroke="#0b1f3a" stroke-width="2" marker-end="url(#ahn)"/>
+<line x1="70" y1="300" x2="45" y2="320" stroke="#0b1f3a" stroke-width="2" marker-end="url(#ahn)"/>
+<text x="126" y="304" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<text x="70" y="242" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">y</text>
+<text x="38" y="334" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">z</text>
+<text x="80" y="220" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">3 translations</text>
+<text x="560" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">f = 3 + 2 = 5 (rigid)</text>
+<text x="560" y="315" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">γ = 1 + 2/5 = 7/5</text>
+<text x="732" y="354" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

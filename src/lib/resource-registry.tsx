@@ -19,7 +19,8 @@ import { REBUILDING_COPY, isLegacyChapterResourcePublic, isRebuiltResourcePublic
 import PackageAttribution from "@/components/PackageAttribution";
 import type { ChapterPackage } from "@/lib/content-v2/chapter-package";
 import { toLegacyDpp, toLegacyFormulaSheet, toLegacyNotes, toLegacyShortNotes } from "@/lib/content-v2/chapter-view";
-import { getServableRebuiltPackage } from "@/lib/content-v2/rebuilt-packages";
+import { getServableRebuiltPackage, isProvisionalPackage } from "@/lib/content-v2/rebuilt-packages";
+import ProvisionalContentNotice, { PROVISIONAL_LABEL } from "@/components/ProvisionalContentNotice";
 
 // ─────────────────────────────────────────────────────────────────
 // Resource Registry
@@ -120,6 +121,7 @@ export function renderRebuiltResource(key: RebuiltResource, pkg: ChapterPackage,
   }
   return body ? (
     <>
+      {isProvisionalPackage(pkg) ? <ProvisionalContentNotice /> : null}
       {body}
       <PackageAttribution pkg={pkg} />
     </>
@@ -174,7 +176,9 @@ function governed(def: LegacyDef): ResourceDef {
       return notice(slug);
     },
     describe: (chapterName, slug) => {
-      const { decision } = decide(slug);
+      const { decision, pkg } = decide(slug);
+      if (decision === "rebuilt" && pkg && isProvisionalPackage(pkg))
+        return `${def.label} for ${chapterName}, written independently by AjaySahuPhysics (${PROVISIONAL_LABEL}).`;
       if (decision === "rebuilt") return `${def.label} for ${chapterName}, written independently and reviewed for AjaySahuPhysics.`;
       if (decision === "legacy") return def.describe(chapterName, slug);
       return copy.describe(chapterName);

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="t d">
+<title id="t">A rod hanging under its own weight</title>
+<desc id="d">A uniform rod of length L hangs from a ceiling. A thin element of thickness dx is marked at height x above the lower end. The tension at the element equals the weight of the rod below it, ρAgx, so tension grows linearly from zero at the bottom to the full weight at the top. A small graph beside the rod shows tension rising linearly with x.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="600" height="380" fill="#ffffff"/>
+<line x1="140" y1="40" x2="260" y2="40" stroke="#0b1f3a" stroke-width="2"/><line x1="146" y1="40" x2="138" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="158" y1="40" x2="150" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="170" y1="40" x2="162" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="182" y1="40" x2="174" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="194" y1="40" x2="186" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="206" y1="40" x2="198" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="218" y1="40" x2="210" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="230" y1="40" x2="222" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="242" y1="40" x2="234" y2="32" stroke="#5b6675" stroke-width="1"/><line x1="254" y1="40" x2="246" y2="32" stroke="#5b6675" stroke-width="1"/>
+<rect x="186" y="40" width="28" height="280" rx="0" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="186" y="194" width="28" height="12" rx="0" fill="#b8860b" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="222" y="205" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">dx</text>
+<line x1="160" y1="320" x2="160" y2="200" stroke="#1f5fa8" stroke-width="2" marker-end="url(#ahb)" marker-start="url(#ahb)"/>
+<text x="152" y="265" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<line x1="200" y1="194" x2="200" y2="150" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="222" y="160" text-anchor="start" font-size="13" font-weight="normal" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">T = ρAgx</text>
+<line x1="376" y1="290" x2="566" y2="290" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="380" y1="294" x2="380" y2="44" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="568" y="308" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T</text>
+<text x="388" y="40" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
+<line x1="380" y1="290" x2="534.55" y2="80.91" stroke="#b8860b" stroke-width="3"/>
+<text x="534.55" y="70.91" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">W at top</text>
+<text x="300" y="356" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">ΔL = ρgL²/2Y = WL/2AY</text>
+<text x="592" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

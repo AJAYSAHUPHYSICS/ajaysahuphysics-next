@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">Change of velocity in uniform circular motion</title>
+<desc id="d">Left: a particle moves anticlockwise at constant speed from A to B on a circle, its radius turning through Δθ; the velocities at A and B have equal length and are tangent to the circle. Right: the two velocity vectors drawn from a common point make the same angle Δθ; the vector Δv joining their tips points towards the centre of the circle, with magnitude about vΔθ.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="380" fill="#ffffff"/>
+<circle cx="190" cy="190" r="120" fill="none" stroke="#5b6675" stroke-width="1.6"/>
+<circle cx="190" cy="190" r="4" fill="#0b1f3a"/>
+<line x1="190" y1="190" x2="250" y2="86.08" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<line x1="190" y1="190" x2="169.16" y2="71.82" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M204,165.75 A28,28 0 0 0 185.14,162.43" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="194" y="154" text-anchor="middle" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Δθ</text>
+<circle cx="250" cy="86.08" r="5" fill="#0b1f3a"/>
+<circle cx="169.16" cy="71.82" r="5" fill="#0b1f3a"/>
+<text x="258" y="90.08" text-anchor="start" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<text x="165.16" y="89.82" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
+<line x1="250" y1="86.08" x2="185.05" y2="48.58" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
+<text x="185.05" y="40.58" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">A</tspan></text>
+<line x1="169.16" y1="71.82" x2="95.3" y2="84.85" stroke="#2e7d32" stroke-width="2.4" marker-end="url(#ahk)"/>
+<text x="87.3" y="88.85" text-anchor="end" font-size="14" font-weight="bold" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">B</tspan></text>
+<line x1="500" y1="240" x2="413.4" y2="190" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
+<line x1="500" y1="240" x2="401.52" y2="257.36" stroke="#2e7d32" stroke-width="2.4" marker-end="url(#ahk)"/>
+<line x1="413.4" y1="190" x2="401.52" y2="257.36" stroke="#a61b1b" stroke-width="2.6" marker-end="url(#ahr)"/>
+<text x="401.4" y="223.68" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Δv</text>
+<path d="M472.29,224 A32,32 0 0 0 468.49,245.56" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="460" y="238" text-anchor="end" font-size="12" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">Δθ</text>
+<text x="417.4" y="182" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">A</tspan></text>
+<text x="405.52" y="275.36" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">B</tspan></text>
+<text x="500" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Δv points to the centre</text>
+<text x="500" y="92" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">|Δv| ≈ vΔθ ⇒ a = vω = v²/r</text>
+<text x="320" y="345" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">same speed, changing direction ⇒ acceleration towards the centre</text>
+<text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

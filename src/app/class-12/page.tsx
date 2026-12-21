@@ -9,7 +9,7 @@ import { hubRobots } from "@/lib/indexing";
 export const metadata: Metadata = {
   title: "Class 12 Physics",
   description:
-    "Class 12 Physics chapters (electrostatics, current electricity, optics, and modern physics). Notes, formula sheets, practice questions and PYQs are being rebuilt chapter by chapter.",
+    "Class 12 Physics chapters (electrostatics, current electricity, optics, and modern physics). Beta notes, short notes and practice questions for every chapter; formula sheets and PYQs are still being rebuilt.",
   alternates: { canonical: "/class-12" },
   robots: hubRobots("class-12"),
 };
@@ -26,7 +26,7 @@ export default function Class12Page() {
       <PageHero
         eyebrow="Class 12 Physics"
         title="The chapters that carry the most weight in JEE and NEET."
-        description="Electrostatics, current electricity, optics, and modern physics. We're rebuilding notes, formula sheets, practice questions and PYQs for each chapter; they appear as they're reviewed."
+        description="Electrostatics, current electricity, optics, and modern physics. Notes, short notes and practice questions for each chapter are available as a beta edition (AI-reviewed; human academic review pending). Formula sheets and PYQs are still being rebuilt."
       />
 
       <section className="bg-ivory">

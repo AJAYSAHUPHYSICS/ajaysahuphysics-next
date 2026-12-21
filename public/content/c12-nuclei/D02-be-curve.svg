@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="425" viewBox="0 0 660 425" role="img" aria-labelledby="t d">
+<title id="t">Binding energy per nucleon against mass number</title>
+<desc id="d">Graph of binding energy per nucleon (MeV) against mass number A. Light nuclei have low values (²H about 1.1 MeV) rising steeply, with ⁴He (7.1 MeV), ¹²C (7.7 MeV) and ¹⁶O (8.0 MeV) marked. The curve reaches a broad maximum of about 8.8 MeV near A = 56 (iron) and then falls slowly to about 7.6 MeV for uranium near A = 235. Arrows indicate that fusion of light nuclei and fission of heavy nuclei both move towards the higher middle of the curve.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="425" fill="#ffffff"/>
+<line x1="76" y1="330" x2="576" y2="330" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<line x1="80" y1="334" x2="80" y2="24" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="578" y="348" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">A</text>
+<text x="88" y="20" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">b</tspan>/A (MeV)</text>
+<line x1="176" y1="326" x2="176" y2="334" stroke="#0b1f3a" stroke-width="1"/>
+<text x="176" y="348" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">50</text>
+<line x1="272" y1="326" x2="272" y2="334" stroke="#0b1f3a" stroke-width="1"/>
+<text x="272" y="348" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">100</text>
+<line x1="368" y1="326" x2="368" y2="334" stroke="#0b1f3a" stroke-width="1"/>
+<text x="368" y="348" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">150</text>
+<line x1="464" y1="326" x2="464" y2="334" stroke="#0b1f3a" stroke-width="1"/>
+<text x="464" y="348" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">200</text>
+<line x1="560" y1="326" x2="560" y2="334" stroke="#0b1f3a" stroke-width="1"/>
+<text x="560" y="348" text-anchor="middle" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">250</text>
+<line x1="76" y1="272" x2="84" y2="272" stroke="#0b1f3a" stroke-width="1"/>
+<text x="72" y="276" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">2</text>
+<line x1="76" y1="214" x2="84" y2="214" stroke="#0b1f3a" stroke-width="1"/>
+<text x="72" y="218" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">4</text>
+<line x1="76" y1="156" x2="84" y2="156" stroke="#0b1f3a" stroke-width="1"/>
+<text x="72" y="160" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">6</text>
+<line x1="76" y1="98" x2="84" y2="98" stroke="#0b1f3a" stroke-width="1"/>
+<text x="72" y="102" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">8</text>
+<path d="M118.4,95.82 L119.84,94.4 L121.28,93.07 L122.72,91.83 L124.16,90.66 L125.6,89.57 L127.04,88.55 L128.48,87.59 L129.92,86.69 L131.36,85.84 L132.8,85.04 L134.24,84.29 L135.68,83.58 L137.12,82.92 L138.56,82.29 L140,81.7 L141.44,81.14 L142.88,80.61 L144.32,80.12 L145.76,79.65 L147.2,79.21 L148.64,78.79 L150.08,78.4 L151.52,78.03 L152.96,77.68 L154.4,77.36 L155.84,77.05 L157.28,76.76 L158.72,76.49 L160.16,76.23 L161.6,75.99 L163.04,75.77 L164.48,75.56 L165.92,75.36 L167.36,75.18 L168.8,75.01 L170.24,74.85 L171.68,74.71 L173.12,74.57 L174.56,74.45 L176,74.33 L177.44,74.23 L178.88,74.13 L180.32,74.05 L181.76,73.97 L183.2,73.9 L184.64,73.84 L186.08,73.79 L187.52,73.74 L188.96,73.7 L190.4,73.67 L191.84,73.64 L193.28,73.62 L194.72,73.61 L196.16,73.6 L197.6,73.6 L199.04,73.61 L200.48,73.62 L201.92,73.63 L203.36,73.65 L204.8,73.67 L206.24,73.7 L207.68,73.74 L209.12,73.78 L210.56,73.82 L212,73.86 L213.44,73.91 L214.88,73.97 L216.32,74.02 L217.76,74.09 L219.2,74.15 L220.64,74.22 L222.08,74.29 L223.52,74.36 L224.96,74.44 L226.4,74.52 L227.84,74.6 L229.28,74.69 L230.72,74.78 L232.16,74.87 L233.6,74.96 L235.04,75.06 L236.48,75.15 L237.92,75.25 L239.36,75.36 L240.8,75.46 L242.24,75.57 L243.68,75.68 L245.12,75.79 L246.56,75.9 L248,76.02 L249.44,76.13 L250.88,76.25 L252.32,76.37 L253.76,76.49 L255.2,76.62 L256.64,76.74 L258.08,76.87 L259.52,77 L260.96,77.12 L262.4,77.25 L263.84,77.39 L265.28,77.52 L266.72,77.65 L268.16,77.79 L269.6,77.93 L271.04,78.07 L272.48,78.21 L273.92,78.35 L275.36,78.49 L276.8,78.63 L278.24,78.77 L279.68,78.92 L281.12,79.06 L282.56,79.21 L284,79.36 L285.44,79.51 L286.88,79.66 L288.32,79.81 L289.76,79.96 L291.2,80.11 L292.64,80.26 L294.08,80.41 L295.52,80.57 L296.96,80.72 L298.4,80.88 L299.84,81.03 L301.28,81.19 L302.72,81.35 L304.16,81.5 L305.6,81.66 L307.04,81.82 L308.48,81.98 L309.92,82.14 L311.36,82.3 L312.8,82.46 L314.24,82.62 L315.68,82.79 L317.12,82.95 L318.56,83.11 L320,83.28 L321.44,83.44 L322.88,83.6 L324.32,83.77 L325.76,83.93 L327.2,84.1 L328.64,84.26 L330.08,84.43 L331.52,84.6 L332.96,84.76 L334.4,84.93 L335.84,85.1 L337.28,85.27 L338.72,85.43 L340.16,85.6 L341.6,85.77 L343.04,85.94 L344.48,86.11 L345.92,86.28 L347.36,86.45 L348.8,86.62 L350.24,86.79 L351.68,86.96 L353.12,87.13 L354.56,87.3 L356,87.47 L357.44,87.64 L358.88,87.81 L360.32,87.98 L361.76,88.15 L363.2,88.32 L364.64,88.5 L366.08,88.67 L367.52,88.84 L368.96,89.01 L370.4,89.18 L371.84,89.36 L373.28,89.53 L374.72,89.7 L376.16,89.87 L377.6,90.05 L379.04,90.22 L380.48,90.39 L381.92,90.56 L383.36,90.74 L384.8,90.91 L386.24,91.08 L387.68,91.26 L389.12,91.43 L390.56,91.6 L392,91.78 L393.44,91.95 L394.88,92.12 L396.32,92.3 L397.76,92.47 L399.2,92.64 L400.64,92.82 L402.08,92.99 L403.52,93.16 L404.96,93.34 L406.4,93.51 L407.84,93.68 L409.28,93.86 L410.72,94.03 L412.16,94.2 L413.6,94.38 L415.04,94.55 L416.48,94.72 L417.92,94.9 L419.36,95.07 L420.8,95.24 L422.24,95.42 L423.68,95.59 L425.12,95.76 L426.56,95.94 L428,96.11 L429.44,96.28 L430.88,96.46 L432.32,96.63 L433.76,96.8 L435.2,96.98 L436.64,97.15 L438.08,97.32 L439.52,97.49 L440.96,97.67 L442.4,97.84 L443.84,98.01 L445.28,98.18 L446.72,98.36 L448.16,98.53 L449.6,98.7 L451.04,98.87 L452.48,99.04 L453.92,99.22 L455.36,99.39 L456.8,99.56 L458.24,99.73 L459.68,99.9 L461.12,100.08 L462.56,100.25 L464,100.42 L465.44,100.59 L466.88,100.76 L468.32,100.93 L469.76,101.1 L471.2,101.27 L472.64,101.44 L474.08,101.61 L475.52,101.79 L476.96,101.96 L478.4,102.13 L479.84,102.3 L481.28,102.47 L482.72,102.64 L484.16,102.81 L485.6,102.98 L487.04,103.15 L488.48,103.32 L489.92,103.48 L491.36,103.65 L492.8,103.82 L494.24,103.99 L495.68,104.16 L497.12,104.33 L498.56,104.5 L500,104.67 L501.44,104.84 L502.88,105 L504.32,105.17 L505.76,105.34 L507.2,105.51 L508.64,105.68 L510.08,105.84 L511.52,106.01 L512.96,106.18 L514.4,106.35 L515.84,106.51 L517.28,106.68 L518.72,106.85 L520.16,107.01 L521.6,107.18 L523.04,107.35 L524.48,107.51 L525.92,107.68 L527.36,107.85 L528.8,108.01 L530.24,108.18 L531.68,108.34 L533.12,108.51 L534.56,108.68 L536,108.84 L537.44,109.01 L538.88,109.17 L540.32,109.34 L541.76,109.5 L543.2,109.67 L544.64,109.83 L546.08,109.99 L547.52,110.16 L548.96,110.32 L550.4,110.49" fill="none" stroke="#b8860b" stroke-width="2.4"/>
+<path d="M83.84,297.81 L85.76,255.47 L87.68,124.97 L93.44,167.31 L103.04,107.28 L110.72,98.58 L118.4,95.82" fill="none" stroke="#b8860b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="83.84" cy="297.81" r="4" fill="#a61b1b"/>
+<text x="90.84" y="301.81" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">²H</text>
+<circle cx="85.76" cy="255.47" r="4" fill="#a61b1b"/>
+<text x="92.76" y="259.47" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">³He</text>
+<circle cx="87.68" cy="124.97" r="4" fill="#a61b1b"/>
+<text x="92.68" y="141.97" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">⁴He</text>
+<circle cx="93.44" cy="167.31" r="4" fill="#a61b1b"/>
+<text x="100.44" y="171.31" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">⁷Li</text>
+<circle cx="103.04" cy="107.28" r="4" fill="#a61b1b"/>
+<text x="111.04" y="112.28" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">¹²C</text>
+<circle cx="110.72" cy="98.58" r="4" fill="#a61b1b"/>
+<text x="112.72" y="89.58" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">¹⁶O</text>
+<circle cx="187.52" cy="75.09" r="4" fill="#a61b1b"/>
+<text x="187.52" y="63.09" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">⁵⁶Fe</text>
+<circle cx="531.2" cy="109.89" r="4" fill="#a61b1b"/>
+<text x="531.2" y="97.89" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">²³⁵U</text>
+<line x1="106.88" y1="266.2" x2="156.8" y2="129.9" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#ahb)"/>
+<text x="137.6" y="272" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">fusion</text>
+<line x1="517.76" y1="147.3" x2="329.6" y2="147.3" stroke="#a61b1b" stroke-width="1.8" marker-end="url(#ahr)"/>
+<text x="425.6" y="167.6" text-anchor="middle" font-size="12" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">fission</text>
+<text x="330" y="390" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">most tightly bound near A ≈ 56; fission and fusion both move towards the peak</text>
+<text x="652" y="419" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

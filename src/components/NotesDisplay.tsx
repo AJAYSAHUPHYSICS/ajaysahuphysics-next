@@ -3,8 +3,20 @@ import { slugify } from "@/lib/slugify";
 import { estimateReadingMinutes } from "@/lib/reading-time";
 import ReadingTimeBadge from "./ReadingTimeBadge";
 import TableOfContents from "./TableOfContents";
+import { NotePaper, TopicHeading, PartDivider, FormulaBox, KeyPoints, MathText, FigureFrame } from "./notes";
 
+/**
+ * Full chapter notes in the handwritten classroom-notebook style.
+ * Server component. Data mapping (no content is added or rewritten):
+ *   intro            → opening paragraph under a handwritten "Overview" label
+ *   section.heading  → TopicHeading (h3; h4 once a part divider has started)
+ *   heading-only     → PartDivider (toLegacyNotes emits these for package parts)
+ *   section.body     → paragraph
+ *   section.formula  → FormulaBox (label + selectable Unicode expression)
+ *   section.bullets  → KeyPoints
+ */
 export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
+  let figureNo = 0;
   const minutes = estimateReadingMinutes(
     notes.intro,
     notes.sections.map((s) => s.body ?? ""),
@@ -15,59 +27,65 @@ export default function NotesDisplay({ notes }: { notes: ChapterNotes }) {
     label: s.heading,
   }));
 
+  const isDivider = (s: ChapterNotes["sections"][number]) =>
+    !s.body && !s.bullets?.length && !s.formula?.length && !s.figures?.length;
+  const firstDivider = notes.sections.findIndex(isDivider);
+
   return (
-    <div className="rounded-lg border border-navy/10 bg-white p-7 sm:p-9">
+    <NotePaper>
       <div className="mb-4">
         <ReadingTimeBadge minutes={minutes} />
       </div>
 
-      <p className="text-slate leading-relaxed mb-6 text-[15px]">
-        {notes.intro}
-      </p>
+      <div className="mb-7">
+        <p className="font-hand text-[1.6rem] leading-none text-gold-ink mb-1.5" aria-hidden="true">
+          Overview
+        </p>
+        <p>
+          <MathText text={notes.intro} />
+        </p>
+      </div>
 
       <TableOfContents items={tocItems} />
 
-      <div className="space-y-8">
-        {notes.sections.map((section) => (
-          <div key={section.heading} id={slugify(section.heading)} className="scroll-mt-24">
-            <h3 className="font-display text-lg text-navy mb-2.5">
-              {section.heading}
-            </h3>
-            {section.body && (
-              <p className="text-slate leading-relaxed text-[15px] mb-3">
-                {section.body}
-              </p>
-            )}
-            {section.formula && (
-              <div className="bg-ivory border border-gold/30 rounded-md p-4 mb-3 space-y-1.5">
-                {section.formula.map((f) => (
-                  <div
-                    key={f.expression}
-                    className="flex flex-col sm:flex-row sm:items-baseline sm:gap-3"
-                  >
-                    <span className="text-xs font-semibold uppercase tracking-wide text-gold-deep shrink-0">
-                      {f.label}
-                    </span>
-                    <span className="font-mono text-navy text-[15px]">
-                      {f.expression}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-            {section.bullets && (
-              <ul className="space-y-2">
-                {section.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-[15px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
-                    <span className="text-slate leading-relaxed">{b}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
+      <div className="space-y-10">
+        {notes.sections.map((section, i) => {
+          // Figures are numbered in reading order across the chapter.
+          const id = slugify(section.heading);
+          if (isDivider(section)) {
+            return (
+              <PartDivider key={section.heading} id={id}>
+                {section.heading}
+              </PartDivider>
+            );
+          }
+          const level = firstDivider !== -1 && i > firstDivider ? 4 : 3;
+          return (
+            <section key={section.heading} id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24">
+              <TopicHeading id={`${id}-h`} level={level}>
+                {section.heading}
+              </TopicHeading>
+              {section.body && (
+                <p className="mb-3">
+                  <MathText text={section.body} />
+                </p>
+              )}
+              {section.figures?.map((f) => {
+                figureNo += 1;
+                return (
+                  <FigureFrame key={f.src} number={figureNo} caption={f.caption}>
+                    {/* Static export with unoptimised images: a plain <img> is what next/image would emit. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={f.src} alt={f.alt} loading="lazy" decoding="async" />
+                  </FigureFrame>
+                );
+              })}
+              {section.formula && <FormulaBox formulas={section.formula} />}
+              {section.bullets && <KeyPoints points={section.bullets} />}
+            </section>
+          );
+        })}
       </div>
-    </div>
+    </NotePaper>
   );
 }

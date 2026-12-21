@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-labelledby="t d">
+<title id="t">Parallel-axis theorem</title>
+<desc id="d">A flat body with its centre of mass marked. Two parallel axes perpendicular to the page are shown: one through the centre of mass with moment of inertia I_cm, and another a distance d away. The moment of inertia about the second axis is I = I_cm + Md².</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="600" height="320" fill="#ffffff"/>
+<path d="M120,170 C120,90 220,60 300,80 C390,100 430,160 400,220 C370,280 220,290 160,250 C130,230 120,200 120,170 Z" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
+<circle cx="270" cy="170" r="6" fill="#b8860b"/>
+<text x="270" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">CM</text>
+<circle cx="270" cy="170" r="14" fill="none" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="292" y="150" text-anchor="start" font-size="13" font-weight="normal" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">I<tspan baseline-shift="sub" font-size="72%">cm</tspan></text>
+<circle cx="170" cy="120" r="6" fill="#0b1f3a"/>
+<circle cx="170" cy="120" r="14" fill="none" stroke="#0b1f3a" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="150" y="104" text-anchor="end" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<line x1="176" y1="124" x2="264" y2="166" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#ahb)" marker-start="url(#ahb)"/>
+<text x="206" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">d</text>
+<text x="500" y="150" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">axes ⊥ page,</text>
+<text x="500" y="172" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">parallel</text>
+<text x="300" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">I = I<tspan baseline-shift="sub" font-size="72%">cm</tspan> + Md²</text>
+<text x="592" y="314" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

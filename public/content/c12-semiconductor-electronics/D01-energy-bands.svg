@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="365" viewBox="0 0 660 365" role="img" aria-labelledby="t d">
+<title id="t">Energy bands in conductors, semiconductors and insulators</title>
+<desc id="d">Three energy-band diagrams side by side. Conductor: the conduction band and valence band overlap. Semiconductor: a small energy gap of about 1 eV separates the filled valence band from the conduction band, with a few electrons in the conduction band and holes in the valence band. Insulator: a large gap of more than 3 eV separates the bands.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="365" fill="#ffffff"/>
+<line x1="40" y1="290" x2="40" y2="55" stroke="#0b1f3a" stroke-width="1.5" marker-end="url(#ahn)"/>
+<text x="48" y="60" text-anchor="start" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E</text>
+<rect x="80" y="170" width="120" height="90" rx="0" fill="rgba(31,95,168,0.45)" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="80" y="110" width="120" height="80" rx="0" fill="rgba(184,134,11,0.25)" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="140" y="132" text-anchor="middle" font-size="10" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">conduction band</text>
+<text x="140" y="250" text-anchor="middle" font-size="10" font-weight="normal" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif">valence band</text>
+<text x="140" y="305" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">conductor</text>
+<text x="140" y="100" text-anchor="middle" font-size="11" font-weight="normal" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">bands overlap</text>
+<rect x="290" y="200" width="120" height="60" rx="0" fill="rgba(31,95,168,0.45)" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="290" y="100" width="120" height="60" rx="0" fill="rgba(184,134,11,0.25)" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="350" y="122" text-anchor="middle" font-size="10" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">conduction band</text>
+<text x="350" y="250" text-anchor="middle" font-size="10" font-weight="normal" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif">valence band</text>
+<text x="350" y="305" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">semiconductor</text>
+<line x1="312" y1="162" x2="312" y2="198" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="322" y="184" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">g</tspan> ≈ 1 eV</text>
+<circle cx="320" cy="145" r="3.5" fill="#0b1f3a"/>
+<circle cx="320" cy="210" r="4" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<circle cx="360" cy="145" r="3.5" fill="#0b1f3a"/>
+<circle cx="360" cy="210" r="4" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<circle cx="395" cy="145" r="3.5" fill="#0b1f3a"/>
+<circle cx="395" cy="210" r="4" fill="white" stroke="#0b1f3a" stroke-width="1.2"/>
+<rect x="500" y="210" width="120" height="50" rx="0" fill="rgba(31,95,168,0.45)" stroke="#0b1f3a" stroke-width="1.6"/>
+<rect x="500" y="60" width="120" height="50" rx="0" fill="rgba(184,134,11,0.25)" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="560" y="82" text-anchor="middle" font-size="10" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">conduction band</text>
+<text x="560" y="250" text-anchor="middle" font-size="10" font-weight="normal" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif">valence band</text>
+<text x="560" y="305" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">insulator</text>
+<line x1="522" y1="112" x2="522" y2="208" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
+<text x="532" y="164" text-anchor="start" font-size="11" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">g</tspan> &gt; 3 eV</text>
+<text x="330" y="338" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">the size of the gap E<tspan baseline-shift="sub" font-size="72%">g</tspan> between the bands decides how well a solid conducts</text>
+<text x="652" y="359" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

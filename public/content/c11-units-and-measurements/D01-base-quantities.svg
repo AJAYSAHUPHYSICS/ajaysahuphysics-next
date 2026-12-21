@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="380" viewBox="0 0 660 380" role="img" aria-labelledby="t d">
+<title id="t">The seven SI base quantities and units</title>
+<desc id="d">A central circle labelled SI joined by lines to seven boxes arranged around it, one for each base quantity with its unit and symbol: length — metre (m); mass — kilogram (kg); time — second (s); electric current — ampere (A); thermodynamic temperature — kelvin (K); amount of substance — mole (mol); luminous intensity — candela (cd). A caption notes that every other unit is a product of powers of these seven.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="660" height="380" fill="#ffffff"/>
+<line x1="330" y1="136" x2="330" y2="65" stroke="#5b6675" stroke-width="1.2"/>
+<rect x="254" y="19" width="152" height="52" rx="8" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="330" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">length</text>
+<text x="330" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">metre (m)</text>
+<line x1="364.4" y1="152.57" x2="466.82" y2="108.3" stroke="#5b6675" stroke-width="1.2"/>
+<rect x="437.73" y="69.83" width="152" height="52" rx="8" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="513.73" y="90.83" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">mass</text>
+<text x="513.73" y="110.83" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">kilogram (kg)</text>
+<line x1="372.9" y1="189.79" x2="500.61" y2="205.59" stroke="#5b6675" stroke-width="1.2"/>
+<rect x="483.11" y="184.04" width="152" height="52" rx="8" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="559.11" y="205.04" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">time</text>
+<text x="559.11" y="225.04" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">second (s)</text>
+<line x1="349.09" y1="219.64" x2="405.93" y2="283.61" stroke="#5b6675" stroke-width="1.2"/>
+<rect x="355.96" y="275.63" width="152" height="52" rx="8" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="431.96" y="296.63" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">electric current</text>
+<text x="431.96" y="316.63" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">ampere (A)</text>
+<line x1="310.91" y1="219.64" x2="254.07" y2="283.61" stroke="#5b6675" stroke-width="1.2"/>
+<rect x="152.04" y="275.63" width="152" height="52" rx="8" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="228.04" y="296.63" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">temperature</text>
+<text x="228.04" y="316.63" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">kelvin (K)</text>
+<line x1="287.1" y1="189.79" x2="159.39" y2="205.59" stroke="#5b6675" stroke-width="1.2"/>
+<rect x="24.89" y="184.04" width="152" height="52" rx="8" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="100.89" y="205.04" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">amount of substance</text>
+<text x="100.89" y="225.04" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mole (mol)</text>
+<line x1="295.6" y1="152.57" x2="193.18" y2="108.3" stroke="#5b6675" stroke-width="1.2"/>
+<rect x="70.27" y="69.83" width="152" height="52" rx="8" fill="#e8edf3" stroke="#0b1f3a" stroke-width="1.4"/>
+<text x="146.27" y="90.83" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">luminous intensity</text>
+<text x="146.27" y="110.83" text-anchor="middle" font-size="12" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">candela (cd)</text>
+<circle cx="330" cy="180" r="44" fill="#0b1f3a" stroke="#0b1f3a" stroke-width="1.6"/>
+<text x="330" y="188" text-anchor="middle" font-size="24" font-weight="bold" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif">SI</text>
+<text x="330" y="356" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">every other SI unit is a product of powers of these seven</text>
+<text x="652" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>

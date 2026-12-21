@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+<title id="t">Polarisation by reflection at the Brewster angle</title>
+<desc id="d">Unpolarised light strikes a glass surface at the Brewster angle θ_B. The reflected ray carries only dots (vibrations perpendicular to the plane of incidence), so it is completely polarised. The refracted ray, carrying both dots and arrows, is partly polarised. The reflected and refracted rays are at 90° to each other.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b1f3a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8860b"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a61b1b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+</defs>
+<rect width="640" height="400" fill="#ffffff"/>
+<rect x="60" y="190" width="520" height="160" rx="0" fill="rgba(31,95,168,0.12)" stroke="none" stroke-width="1.6"/>
+<line x1="60" y1="190" x2="580" y2="190" stroke="#0b1f3a" stroke-width="2"/>
+<line x1="320" y1="50" x2="320" y2="340" stroke="#5b6675" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="186.87" y1="101.25" x2="317" y2="188" stroke="#a61b1b" stroke-width="2" marker-end="url(#ahr)"/>
+<line x1="320" y1="190" x2="453.13" y2="101.25" stroke="#a61b1b" stroke-width="2" marker-end="url(#ahr)"/>
+<line x1="320" y1="190" x2="408.75" y2="323.13" stroke="#a61b1b" stroke-width="2" marker-end="url(#ahr)"/>
+<circle cx="228.47" cy="128.98" r="3.2" fill="#0b1f3a"/>
+<line x1="214.61" y1="131.76" x2="225.7" y2="115.12" stroke="#0b1f3a" stroke-width="1.8"/>
+<circle cx="261.76" cy="151.17" r="3.2" fill="#0b1f3a"/>
+<line x1="247.89" y1="153.94" x2="258.98" y2="137.3" stroke="#0b1f3a" stroke-width="1.8"/>
+<circle cx="295.04" cy="173.36" r="3.2" fill="#0b1f3a"/>
+<line x1="281.17" y1="176.13" x2="292.26" y2="159.49" stroke="#0b1f3a" stroke-width="1.8"/>
+<circle cx="353.28" cy="167.81" r="3.2" fill="#0b1f3a"/>
+<circle cx="386.56" cy="145.62" r="3.2" fill="#0b1f3a"/>
+<circle cx="419.85" cy="123.44" r="3.2" fill="#0b1f3a"/>
+<circle cx="347.74" cy="231.6" r="3.2" fill="#0b1f3a"/>
+<line x1="333.87" y1="228.83" x2="350.51" y2="217.74" stroke="#0b1f3a" stroke-width="1.8"/>
+<circle cx="369.92" cy="264.88" r="3.2" fill="#0b1f3a"/>
+<line x1="356.06" y1="262.11" x2="372.7" y2="251.02" stroke="#0b1f3a" stroke-width="1.8"/>
+<circle cx="392.11" cy="298.17" r="3.2" fill="#0b1f3a"/>
+<line x1="378.24" y1="295.39" x2="394.88" y2="284.3" stroke="#0b1f3a" stroke-width="1.8"/>
+<path d="M320,140 A50,50 0 0 0 278.4,162.26" fill="none" stroke="#b8860b" stroke-width="1.8"/>
+<text x="294" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ<tspan baseline-shift="sub" font-size="72%">B</tspan></text>
+<path d="M320,230 A40,40 0 0 0 342.19,223.28" fill="none" stroke="#b8860b" stroke-width="1.8"/>
+<text x="338" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
+<text x="461.13" y="101.25" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">reflected: completely polarised</text>
+<text x="416.75" y="323.13" text-anchor="start" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">refracted: partly polarised</text>
+<text x="180.87" y="95.25" text-anchor="end" font-size="12" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">unpolarised</text>
+<path d="M336.64,214.96 A30,30 0 0 0 344.96,173.36" fill="none" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="372" y="206" text-anchor="start" font-size="12" font-weight="bold" fill="#2e7d32" font-family="Segoe UI, Helvetica, Arial, sans-serif">90°</text>
+<text x="320" y="368" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">tan θ<tspan baseline-shift="sub" font-size="72%">B</tspan> = n; reflected ⟂ refracted (θ<tspan baseline-shift="sub" font-size="72%">B</tspan> + r = 90°)</text>
+<text x="632" y="394" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
+</svg>
