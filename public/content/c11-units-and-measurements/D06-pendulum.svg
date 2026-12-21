@@ -21,8 +21,8 @@
 <text x="194.9" y="155.11" text-anchor="start" font-size="15" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">l</text>
 <line x1="211.8" y1="274.21" x2="211.8" y2="316.21" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#ahb)"/>
 <text x="221.8" y="306.21" text-anchor="start" font-size="15" font-weight="bold" font-style="italic" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">g</text>
-<text x="330" y="80" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">assume T = k m^x l^y g^z</text>
-<text x="330" y="112" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">[T] = [M]^x [L]^y [L T⁻²]^z</text>
+<text x="330" y="80" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">assume T = k m<tspan baseline-shift="super" font-size="72%">x</tspan> l<tspan baseline-shift="super" font-size="72%">y</tspan> g<tspan baseline-shift="super" font-size="72%">z</tspan></text>
+<text x="330" y="112" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">[T] = [M]<tspan baseline-shift="super" font-size="72%">x</tspan> [L]<tspan baseline-shift="super" font-size="72%">y</tspan> [L T⁻²]<tspan baseline-shift="super" font-size="72%">z</tspan></text>
 <text x="330" y="144" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">M:  x = 0</text>
 <text x="330" y="176" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">L:  y + z = 0</text>
 <text x="330" y="208" text-anchor="start" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T:  −2z = 1</text>

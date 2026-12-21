@@ -24,6 +24,6 @@
 <text x="164" y="282" text-anchor="middle" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">θ</text>
 <line x1="200" y1="60" x2="80" y2="60" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ahb)"/>
 <text x="140" y="50" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">toward centre</text>
-<text x="380" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">m</tspan>ax² = rg(μ + tan θ)/(1 − μ tan θ)</text>
+<text x="380" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">max</tspan>² = rg(μ + tan θ)/(1 − μ tan θ)</text>
 <text x="632" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

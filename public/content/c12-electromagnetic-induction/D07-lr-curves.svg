@@ -36,8 +36,8 @@
 <line x1="172" y1="310" x2="172" y2="161.62" stroke="#5b6675" stroke-width="1" stroke-dasharray="3 3"/>
 <circle cx="172" cy="161.62" r="4" fill="#0b1f3a"/>
 <circle cx="172" cy="223.6" r="4" fill="#0b1f3a"/>
-<text x="319.2" y="85.65" text-anchor="middle" font-size="13" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">growth: 1 − e^(−t/τ)</text>
-<text x="300.8" y="263.04" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">decay: e^(−t/τ)</text>
+<text x="319.2" y="85.65" text-anchor="middle" font-size="13" font-weight="bold" fill="#b8860b" font-family="Segoe UI, Helvetica, Arial, sans-serif">growth: 1 − e<tspan baseline-shift="super" font-size="72%">−t/τ</tspan></text>
+<text x="300.8" y="263.04" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">decay: e<tspan baseline-shift="super" font-size="72%">−t/τ</tspan></text>
 <text x="320" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">τ = L/R: 63% of the final current after one time constant</text>
 <text x="632" y="374" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

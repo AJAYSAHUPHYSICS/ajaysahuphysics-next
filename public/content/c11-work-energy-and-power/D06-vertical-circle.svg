@@ -20,11 +20,11 @@
 <circle cx="220" cy="300" r="11" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
 <circle cx="220" cy="60" r="11" fill="#cfd8e3" stroke="#0b1f3a" stroke-width="2"/>
 <line x1="234" y1="296" x2="234" y2="238" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
-<text x="240" y="250" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">b</tspan>ottom</text>
+<text x="240" y="250" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">bottom</tspan></text>
 <line x1="220" y1="312" x2="220" y2="358" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
 <text x="228" y="350" text-anchor="start" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
 <line x1="234" y1="64" x2="234" y2="114" stroke="#0b1f3a" stroke-width="2.4" marker-end="url(#ahn)"/>
-<text x="240" y="106" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">t</tspan>op</text>
+<text x="240" y="106" text-anchor="start" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">top</tspan></text>
 <line x1="206" y1="64" x2="206" y2="114" stroke="#a61b1b" stroke-width="2.4" marker-end="url(#ahr)"/>
 <text x="200" y="106" text-anchor="end" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">mg</text>
 <line x1="216" y1="318" x2="150" y2="318" stroke="#b8860b" stroke-width="2.4" marker-end="url(#ahg)"/>
@@ -34,7 +34,7 @@
 <text x="210" y="244" text-anchor="end" font-size="14" font-weight="normal" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">R</text>
 <text x="480" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">Complete circle (string):</text>
 <text x="480" y="146" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">u ≥ √(5gR)</text>
-<text x="480" y="172" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">t</tspan>op ≥ √(gR)</text>
-<text x="480" y="198" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">b</tspan>ottom − T<tspan baseline-shift="sub" font-size="72%">t</tspan>op = 6mg</text>
+<text x="480" y="172" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">v<tspan baseline-shift="sub" font-size="72%">top</tspan> ≥ √(gR)</text>
+<text x="480" y="198" text-anchor="middle" font-size="14" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">T<tspan baseline-shift="sub" font-size="72%">bottom</tspan> − T<tspan baseline-shift="sub" font-size="72%">top</tspan> = 6mg</text>
 <text x="612" y="384" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>

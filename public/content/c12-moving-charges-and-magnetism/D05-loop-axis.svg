@@ -30,7 +30,7 @@
 <text x="520" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">B</text>
 <line x1="180" y1="236" x2="470" y2="236" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
 <text x="325" y="228" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">x</text>
-<text x="470" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B = μ₀IR²/2(R² + x²)^(3/2)</text>
+<text x="470" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">B = μ₀IR²/2(R² + x²)<tspan baseline-shift="super" font-size="72%">3/2</tspan></text>
 <text x="470" y="100" text-anchor="middle" font-size="13" font-weight="normal" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">centre: B = μ₀I/2R</text>
 <text x="340" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">right-hand thumb rule: fingers along I, thumb along B</text>
 <text x="672" y="349" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>

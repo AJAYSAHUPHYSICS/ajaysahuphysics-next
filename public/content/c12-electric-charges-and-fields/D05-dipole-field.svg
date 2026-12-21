@@ -24,15 +24,15 @@
 <text x="390" y="288" text-anchor="middle" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
 <circle cx="520" cy="190" r="5" fill="#0b1f3a"/>
 <line x1="520" y1="190" x2="600" y2="190" stroke="#a61b1b" stroke-width="2.8" marker-end="url(#ahr)"/>
-<text x="560" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">a</tspan>xial = 2kp/r³</text>
+<text x="560" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#a61b1b" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">axial</tspan> = 2kp/r³</text>
 <circle cx="240" cy="72" r="5" fill="#0b1f3a"/>
 <line x1="240" y1="72" x2="170" y2="72" stroke="#1f5fa8" stroke-width="2.8" marker-end="url(#ahb)"/>
-<text x="164" y="76" text-anchor="end" font-size="13" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">e</tspan>q = kp/r³</text>
+<text x="164" y="76" text-anchor="end" font-size="13" font-weight="bold" fill="#1f5fa8" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">eq</tspan> = kp/r³</text>
 <line x1="256" y1="80" x2="256" y2="178" stroke="#0b1f3a" stroke-width="1.2" marker-end="url(#ahn)" marker-start="url(#ahn)"/>
 <text x="264" y="132" text-anchor="start" font-size="14" font-weight="bold" font-style="italic" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">r</text>
 <text x="470" y="96" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">axial field along p</text>
 <text x="470" y="120" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">equatorial field opposite to p</text>
-<text x="470" y="144" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">a</tspan>xial = 2E<tspan baseline-shift="sub" font-size="72%">e</tspan>q at equal r</text>
+<text x="470" y="144" text-anchor="start" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">E<tspan baseline-shift="sub" font-size="72%">axial</tspan> = 2E<tspan baseline-shift="sub" font-size="72%">eq</tspan> at equal r</text>
 <text x="340" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b1f3a" font-family="Segoe UI, Helvetica, Arial, sans-serif">short dipole (r ≫ a): both fields fall off as 1/r³</text>
 <text x="672" y="334" text-anchor="end" font-size="10" fill="#5b6675" font-family="Segoe UI, Helvetica, Arial, sans-serif">AjaySahuPhysics · original diagram · draft for review</text>
 </svg>
