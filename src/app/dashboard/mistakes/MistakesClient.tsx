@@ -3,7 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { MISTAKE_CATEGORIES, getMistakes, setMistakeResolved, subscribeToMistakes, updateMistake, type Mistake, type MistakeCategory } from "@/lib/mistakes";
-import { filterMistakes, mistakeSummary, questionKey, repeatedQuestions, type MistakeFilter } from "@/lib/study-tools";
+import { filterMistakes, isRetiredQuestionRef, mistakeQuestionLabel, mistakeSummary, questionKey, repeatedQuestions, type MistakeFilter } from "@/lib/study-tools";
 import { studyButton, studyCard, studySelect } from "@/components/study/StudyNav";
 
 const EMPTY: Mistake[] = [];
@@ -12,11 +12,18 @@ const categoryLabel = (c?: string) => MISTAKE_CATEGORIES.find((x) => x.key === c
 function MistakeRow({ m, repeats }: { m: Mistake; repeats: number }) {
   const [editing, setEditing] = useState(false);
   const [note, setNote] = useState(m.note);
+  // Saved against a DPP question that has since been replaced: kept as stored, never remapped (see isRetiredQuestionRef).
+  const retired = isRetiredQuestionRef(m);
   return (
     <li className={studyCard}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-semibold text-navy">{m.conceptTag || "Mistake"} <span className="font-normal text-slate">· {m.chapterName} ({m.resourceType.toUpperCase()}{m.questionId ? ` · question ${/^[0-9]+$/.test(m.questionId) ? Number(m.questionId) + 1 : m.questionId}` : ""})</span></p>
+          <p className="font-semibold text-navy">{m.conceptTag || "Mistake"} <span className="font-normal text-slate">· {m.chapterName} ({m.resourceType.toUpperCase()}{m.questionId ? ` · ${mistakeQuestionLabel(m)}` : ""})</span></p>
+          {retired ? (
+            <p className="mt-0.5 text-xs text-slate">
+              From an earlier practice set that is no longer published. Today&apos;s practice questions are new, so this is not the same question. Your entry is kept exactly as you saved it.
+            </p>
+          ) : null}
           <p className="mt-0.5 text-xs text-slate">
             Logged {new Date(m.createdAt).toLocaleDateString()} · {m.difficulty}
             {m.resolvedAt ? ` · resolved ${new Date(m.resolvedAt).toLocaleDateString()}` : " · open"}
@@ -60,7 +67,7 @@ export default function MistakesClient() {
     return (
       <div className={studyCard}>
         <h2 className="font-display text-xl text-navy">No mistakes recorded</h2>
-        <p className="mt-2 text-slate">When you get a practice question wrong, use “Add to mistakes” on that question. Practice questions are being rebuilt; your mistake notebook will fill up as new questions are published. Everything stays in this browser.</p>
+        <p className="mt-2 text-slate">When you get a practice question wrong, use “Add to mistakes” on that question. Beta practice questions are available for every chapter. Everything stays in this browser.</p>
         <Link href="/dashboard" className="mt-4 inline-flex rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-light focus-visible:outline-2 focus-visible:outline-gold">Back to my progress</Link>
       </div>
     );

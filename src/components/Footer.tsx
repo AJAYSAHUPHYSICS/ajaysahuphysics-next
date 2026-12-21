@@ -21,9 +21,9 @@ export default function Footer() {
               Ajay Sahu <span className="text-gold">Physics</span>
             </div>
             <p className="mt-3 text-sm text-white/60 leading-relaxed max-w-sm">
-              Build clarity. Master Physics. Chapter-wise learning resources
-              for Class 11, Class 12, JEE and NEET, being rebuilt from openly
-              licensed and independently written material.
+              Build clarity. Master Physics. Structured Physics notes, formulas
+              and practice material for Class 11, Class 12, JEE and NEET
+              preparation.
             </p>
             <div className="mt-5 gold-rule" />
             <a
