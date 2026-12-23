@@ -16,7 +16,7 @@ import {
   CONSENT_LIMIT_NOTICE, WITHDRAW_CANCELLED_NOTICE, WITHDRAW_CONFIRM,
   isConsentLimitError, planConsentSave, reactivationNotice, withdrawCloudCopy, withdrawalOutcome, withdrawalSaveNotice,
 } from "@/lib/account/cloud-withdrawal";
-import { RECONNECT, backupBeforeReplace } from "@/lib/account/reconnect";
+import { RECONNECT, SYNC_WORDING, backupBeforeReplace } from "@/lib/account/reconnect";
 import {
   EXAM_TARGETS, PROFILE_COLUMNS, SELF_CONSENT_KINDS,
   consentChanges, consentsComplete, currentConsents, profileRow,
@@ -54,9 +54,15 @@ const ENABLE_REASONS: Record<string, string> = {
 function syncMessage(r: SyncResult): string {
   switch (r.status) {
     case "disabled": return "Cloud copies aren't available yet.";
-    case "needs-link-confirmation": return `This device has ${r.localRecords} saved items. Confirm below to add them to your account.`;
-    // O-7: a device whose cloud copy was deleted is never merged automatically; the student chooses below.
-    case "needs-reconnect-choice": return r.cloud === "empty" ? RECONNECT.empty.message(r.localRecords) : RECONNECT.exists.message(r.localRecords, r.cloudRecords);
+    // O-7 and D2: a device that isn't linked to the account's current cloud copy (never linked, or its copy was
+    // deleted or replaced) is never merged automatically; the student chooses below.
+    case "needs-reconnect-choice":
+      if (r.cloud === "empty") return r.situation === "never-linked" ? SYNC_WORDING.neverLinkedNoCopy : RECONNECT.empty.message(r.localRecords);
+      if (r.cloud === "empty-copy") return SYNC_WORDING.fillEmptyCopy.message;
+      if (r.situation === "seed-race") return SYNC_WORDING.seedRace;
+      return r.situation === "never-linked" ? SYNC_WORDING.neverLinkedCopyExists : RECONNECT.exists.message(r.localRecords, r.cloudRecords);
+    case "needs-empty-copy-choice": return SYNC_WORDING.emptyCopy.message;
+    case "payload-too-large": return SYNC_WORDING.payloadTooLarge;
     case "local-changed": return RECONNECT.localChangedNotice;
     case "linked-to-another-account": return "This device's progress is linked to a different account. Nothing was synced.";
     case "not-allowed": return "Cloud copies aren't on for this account yet (they need a verified email address and your consent). Nothing was synced, and nothing on this device was changed.";
@@ -76,7 +82,6 @@ export default function AccountClient() {
   const [cloudReady, setCloudReady] = useState<boolean | null>(null);
   const [deletionEnabled, setDeletionEnabled] = useState<boolean | null>(null);
   const [lastSynced, setLastSynced] = useState<number | null>(null);
-  const [needsLink, setNeedsLink] = useState(false);
   const [profile, setProfile] = useState<ProfileInput>(EMPTY_PROFILE);
   const [hasProfile, setHasProfile] = useState<boolean | null>(null);
   const [consents, setConsents] = useState<ConsentState>(NO_CONSENTS);
@@ -86,9 +91,11 @@ export default function AccountClient() {
   // changed choices (empty for "Delete my cloud copy"). Nothing has been sent while this is set.
   const [pendingWithdrawal, setPendingWithdrawal] = useState<{ otherRows: ConsentInsert[] } | null>(null);
   const keepCopyRef = useRef<HTMLButtonElement>(null);
-  // O-7: this device's cloud copy was deleted; the student chooses how to reconnect (never merged automatically).
+  // O-7 and D2: this device isn't linked to the account's current cloud copy; the student chooses (never merged automatically).
   const [reconnect, setReconnect] = useState<Extract<SyncResult, { status: "needs-reconnect-choice" }> | null>(null);
-  const [reconnectConfirm, setReconnectConfirm] = useState<"upload" | "replace" | null>(null);
+  // No progress here and no cloud copy: an empty copy is created only if the student asks (T-33).
+  const [emptyCopyChoice, setEmptyCopyChoice] = useState(false);
+  const [reconnectConfirm, setReconnectConfirm] = useState<"upload" | "replace" | "empty" | null>(null);
 
   // The confirmation opens with the safe choice focused.
   useEffect(() => {
@@ -239,24 +246,25 @@ export default function AccountClient() {
     setNotice(removed.length ? "This device's progress was removed. Reload any open pages to see the change." : "There was nothing saved on this device.");
   }
 
-  async function runSync(opts: { confirmLink?: boolean; reconnect?: ReconnectChoice } = {}) {
+  async function runSync(opts: { reconnect?: ReconnectChoice } = {}) {
     if (!supabase || !userId) return;
     setBusy(true);
     const r = await syncOnce({ remote: supabaseRemote(supabase, userId), userId, storage: window.localStorage, ...opts });
     setBusy(false);
-    setNeedsLink(r.status === "needs-link-confirmation");
     setReconnect(r.status === "needs-reconnect-choice" ? r : null);
+    setEmptyCopyChoice(r.status === "needs-empty-copy-choice");
     setReconnectConfirm(null);
     setNotice(r.status === "ok" && opts.reconnect?.choice === "use-cloud-copy" ? RECONNECT.replacedNotice : syncMessage(r));
     if (r.status === "ok") setLastSynced(Date.now());
   }
 
-  /** O-7 "Keep cloud sync off on this device" / "Keep this device's local progress and remain unlinked": nothing is called. */
+  /** O-7 "Keep cloud sync off on this device" / "Keep this device's local progress and remain unlinked" / "Keep cloud sync off": nothing is called. */
   function keepDeviceAsIs() {
     const cloud = reconnect?.cloud;
     setReconnect(null);
+    setEmptyCopyChoice(false);
     setReconnectConfirm(null);
-    setNotice(cloud === "exists" ? RECONNECT.exists.keptNotice : RECONNECT.empty.keptNotice);
+    setNotice(cloud === "exists" || cloud === "empty-copy" ? RECONNECT.exists.keptNotice : RECONNECT.empty.keptNotice);
   }
 
   /** O-7 "Replace…", after its confirmation: the backup is downloaded first, read with the snapshot the engine checks. */
@@ -410,7 +418,6 @@ export default function AccountClient() {
             <button type="button" className={btnOutline} disabled={busy} onClick={enableSync}>Turn on cloud copies</button>
             <button type="button" className={btnOutline} disabled={busy} onClick={disableSync}>Turn off cloud copies</button>
             <button type="button" className={btn} disabled={busy} onClick={() => runSync()}>Sync now</button>
-            {needsLink ? <button type="button" className={btnOutline} disabled={busy} onClick={() => runSync({ confirmLink: true })}>Add this device&apos;s progress to my account</button> : null}
           </div>
         )}
         {reconnect ? (
@@ -422,6 +429,13 @@ export default function AccountClient() {
                     <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm("upload")}>{RECONNECT.empty.use}</button>
                     <button type="button" className={btnOutline} disabled={busy} onClick={keepDeviceAsIs}>{RECONNECT.empty.keep}</button>
                   </>
+                ) : reconnect.cloud === "empty-copy" ? (
+                  // Option 2 (owner decision 2026-12-04): the approved message (the notice) is the confirmation; this
+                  // button is the explicit choice. The database refuses it unless the copy is still completely empty.
+                  <>
+                    <button type="button" className={btn} disabled={busy} onClick={() => runSync({ reconnect: { choice: "upload-to-empty-copy" } })}>{SYNC_WORDING.fillEmptyCopy.upload}</button>
+                    <button type="button" className={btnOutline} disabled={busy} onClick={keepDeviceAsIs}>{RECONNECT.exists.keep}</button>
+                  </>
                 ) : (
                   <>
                     <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm("replace")}>{RECONNECT.exists.replace}</button>
@@ -431,13 +445,31 @@ export default function AccountClient() {
               </div>
             ) : (
               <div role="alertdialog" aria-labelledby="reconnect-confirm">
-                <p id="reconnect-confirm" className="text-sm text-navy">{reconnectConfirm === "upload" ? RECONNECT.empty.useConfirm(reconnect.localRecords) : RECONNECT.exists.replaceConfirm}</p>
+                <p id="reconnect-confirm" className="text-sm text-navy">{reconnectConfirm === "upload" ? SYNC_WORDING.seedConfirm : RECONNECT.exists.replaceConfirm}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {reconnectConfirm === "upload" ? (
                     <button type="button" className={btn} disabled={busy} onClick={() => runSync({ reconnect: { choice: "use-this-device" } })}>{RECONNECT.empty.useConfirmButton}</button>
                   ) : (
                     <button type="button" className={btnDanger} disabled={busy} onClick={replaceWithCloudCopy}>{RECONNECT.exists.replaceConfirmButton}</button>
                   )}
+                  <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm(null)}>{RECONNECT.cancel}</button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null}
+        {emptyCopyChoice ? (
+          <div className="mt-4 rounded-md border border-navy/15 p-4" role="group" aria-label="Create a cloud copy">
+            {reconnectConfirm === null ? (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm("empty")}>{SYNC_WORDING.emptyCopy.create}</button>
+                <button type="button" className={btnOutline} disabled={busy} onClick={keepDeviceAsIs}>{SYNC_WORDING.emptyCopy.keep}</button>
+              </div>
+            ) : (
+              <div role="alertdialog" aria-labelledby="empty-copy-confirm">
+                <p id="empty-copy-confirm" className="text-sm text-navy">{SYNC_WORDING.emptyCopy.confirm}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className={btn} disabled={busy} onClick={() => runSync({ reconnect: { choice: "create-empty-copy" } })}>{SYNC_WORDING.emptyCopy.create}</button>
                   <button type="button" className={btnOutline} disabled={busy} onClick={() => setReconnectConfirm(null)}>{RECONNECT.cancel}</button>
                 </div>
               </div>

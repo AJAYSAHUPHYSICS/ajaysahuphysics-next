@@ -45,9 +45,11 @@ function sourceFiles(dir: string): string[] {
 /**
  * Phase 2B adds ONE key, written only when a cloud sync actually runs (never
  * while CLOUD_SYNC_ENABLED is false). It holds the device↔account link and
- * merge fingerprints; the 11 study keys keep their formats.
+ * merge fingerprints; the 11 study keys keep their formats. Stage 4D (T-33)
+ * adds a second, also written only by a running sync: the pending cloud-copy
+ * seed (no study data; removed once the database answers).
  */
-const SYNC_META = { "atlas:sync-meta": "lib/sync/policy.ts" };
+const SYNC_META = { "atlas:sync-meta": "lib/sync/policy.ts", "atlas:sync-pending-seed": "lib/sync/policy.ts" };
 /** The sync layer (policy + adapters) names existing keys to classify and adapt them; that is not a new definition. */
 const SYNC_DIR = "lib/sync/";
 

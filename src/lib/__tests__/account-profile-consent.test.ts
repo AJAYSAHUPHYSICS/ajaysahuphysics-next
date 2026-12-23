@@ -274,6 +274,39 @@ describe("account page wiring", () => {
     expect(src).not.toMatch(/confirmLink: true, reconnect|reconnect: [^}]*confirmLink/);
   });
 
+  it("D2 (T-33): no automatic merge for a never-linked device; the approved texts for every situation", () => {
+    // The old "Add this device's progress to my account" merge path is gone entirely.
+    expect(src).not.toMatch(/confirmLink|needs-link-confirmation|needsLink|Add this device/);
+    // Every situation the engine reports has its approved text (SYNC_WORDING, compared exactly in reconnect.test.ts).
+    const message = src.slice(src.indexOf("function syncMessage"), src.indexOf("export default function AccountClient"));
+    expect(message).toMatch(/r\.situation === "never-linked" \? SYNC_WORDING\.neverLinkedNoCopy : RECONNECT\.empty\.message\(r\.localRecords\)/);
+    expect(message).toMatch(/if \(r\.situation === "seed-race"\) return SYNC_WORDING\.seedRace;/);
+    expect(message).toMatch(/r\.situation === "never-linked" \? SYNC_WORDING\.neverLinkedCopyExists : RECONNECT\.exists\.message\(r\.localRecords, r\.cloudRecords\)/);
+    expect(message).toMatch(/case "needs-empty-copy-choice": return SYNC_WORDING\.emptyCopy\.message;/);
+    expect(message).toMatch(/case "payload-too-large": return SYNC_WORDING\.payloadTooLarge;/);
+    // D6-1 is the confirmation for uploading this device's progress as a new copy.
+    expect(src).toMatch(/\{reconnectConfirm === "upload" \? SYNC_WORDING\.seedConfirm : RECONNECT\.exists\.replaceConfirm\}/);
+  });
+
+  it("T-33: an empty cloud copy is created only after the student's choice AND its confirmation; 'keep' calls nothing", () => {
+    expect(fn("runSync")).toMatch(/setEmptyCopyChoice\(r\.status === "needs-empty-copy-choice"\);/);
+    expect(src).toMatch(/onClick=\{\(\) => setReconnectConfirm\("empty"\)\}>\{SYNC_WORDING\.emptyCopy\.create\}</);
+    expect(src).toMatch(/onClick=\{keepDeviceAsIs\}>\{SYNC_WORDING\.emptyCopy\.keep\}</);
+    expect(src).toMatch(/<p id="empty-copy-confirm"[^>]*>\{SYNC_WORDING\.emptyCopy\.confirm\}<\/p>/);
+    expect(src.match(/choice: "create-empty-copy"/g)).toHaveLength(1);
+    expect(src).toMatch(/onClick=\{\(\) => runSync\(\{ reconnect: \{ choice: "create-empty-copy" \} \}\)\}>\{SYNC_WORDING\.emptyCopy\.create\}</);
+    expect(fn("keepDeviceAsIs")).toMatch(/setEmptyCopyChoice\(false\);/);
+  });
+
+  it("Option 2 (2026-12-04): the empty-copy upload is offered only for the engine's 'empty-copy' answer, with the approved text; 'keep' calls nothing", () => {
+    const message = src.slice(src.indexOf("function syncMessage"), src.indexOf("export default function AccountClient"));
+    expect(message).toMatch(/if \(r\.cloud === "empty-copy"\) return SYNC_WORDING\.fillEmptyCopy\.message;/);
+    // The only place the choice is sent: the approved button, inside the "empty-copy" branch.
+    expect(src.match(/choice: "upload-to-empty-copy"/g)).toHaveLength(1);
+    expect(src).toMatch(/reconnect\.cloud === "empty-copy" \? \([\s\S]{0,400}onClick=\{\(\) => runSync\(\{ reconnect: \{ choice: "upload-to-empty-copy" \} \}\)\}>\{SYNC_WORDING\.fillEmptyCopy\.upload\}<\/button>\s*<button type="button" className=\{btnOutline\} disabled=\{busy\} onClick=\{keepDeviceAsIs\}>\{RECONNECT\.exists\.keep\}</);
+    expect(fn("keepDeviceAsIs")).toMatch(/cloud === "exists" \|\| cloud === "empty-copy" \? RECONNECT\.exists\.keptNotice/);
+  });
+
   it("distinguishes the error states, and claims success only after the server confirmed it (owner review, task 4)", () => {
     // Turning cloud copies back on after a withdrawal: "fresh consent required", from the server's own answer.
     expect(src).toMatch(/const \{ data, error \} = await supabase\.rpc\("enable_sync"\);\s*setBusy\(false\);[\s\S]*?const fresh = reactivationNotice\(\{ data, error \}, consents\["cloud-sync"\]\);\s*setNotice\(fresh \?\? /);

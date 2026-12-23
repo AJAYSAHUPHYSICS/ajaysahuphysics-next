@@ -16,7 +16,7 @@ Technical release notes for the Phase 2 student platform. Legal and privacy revi
   - **Staging:** migrations 1–7 applied (2026-11-27). **8, 9 and 10 are not applied.**
   - **Production:** **none** of the ten applied, in either project.
   - **Migration 10 stays blocked until Stage 4D is implemented and verified** (section 3).
-- **Stage 4D: NOT STARTED** (tracker T-33 lists its seven outstanding items).
+- **Stage 4D: IMPLEMENTED on branch `feat/t33-stage-4d-sync-client` and verified locally (2026-12-04; PGlite with migrations 1–10). Not merged; not verified on staging** (tracker T-33). *(Until 2026-12-04: not started.)* Owner review fixes of 2026-12-04 on the same branch: `push_cloud_rows()` now locks the profile row `FOR NO KEY UPDATE` (was `FOR SHARE`), so the per-student row limits hold when two devices push at once; the staging journey is current with migrations 3, 7 and 8. **Option 2** (owner decision, 2026-12-04): a never-linked device may upload its progress into the account's existing cloud copy only if that copy is **completely empty** (no row, tombstones included, in any of the six cloud-copy tables), through a separate function, `fill_empty_cloud_copy()`, which takes the same profile lock as every other write and checks the generation, the seed id and emptiness itself. Never a merge or an overwrite; the student must choose it explicitly (approved wording); any refusal links nothing and shows the existing choices. The real-PostgreSQL concurrency scenarios (L1–L4, M1–M5) run only in CI and **must pass in the PR's CI**; not run yet. Phase 2 stays RELEASE-INCOMPLETE.
 - **Not done and not authorised:**
   - production Auth configuration (T-10, outstanding);
   - any migration on staging or production;
@@ -157,7 +157,7 @@ Each merge into `main` deploys the site. #7, #10 and #15 belong together: #10 ho
 
 **Deployment order:** ten migrations, in filename order, as listed above. Status (2026-12-03): all ten files are on `main` (8–10 since #30, `ad1f41e`); on staging, 1–7 are applied; 8–10 aren't applied anywhere; production has none. Being on `main` doesn't mean applied.
 
-**Migration 10 and Stage 4D.** The app still writes cloud rows with direct upserts (`src/lib/sync/supabase-remote.ts`); migration 10 revokes them, and no app code calls `seed_cloud_copy()` or `push_cloud_rows()` yet (Stage 4D, not started). So **migration 10 must not be applied to staging or production until Stage 4D is implemented and ready**, and cloud sync must never be switched on with only one of the two in place. The failure would be closed: uploads refused (42501), nothing corrupted, but no working sync. Migrations 8 and 9 don't need Stage 4D. Because `db push` applies every pending migration, a push of 8 and 9 alone must come from a migrations directory that stops at the ninth, with a dry run listing exactly those.
+**Migration 10 and Stage 4D.** The deployed app (`main`) still writes cloud rows with direct upserts (`src/lib/sync/supabase-remote.ts`); migration 10 revokes them. Stage 4D (T-33), which writes only through `seed_cloud_copy()` and `push_cloud_rows()`, is implemented on branch `feat/t33-stage-4d-sync-client` and verified locally (2026-12-04), but not merged and not verified on staging. So **migration 10 must not be applied to staging or production until Stage 4D is implemented and ready**, and cloud sync must never be switched on with only one of the two in place. The failure would be closed: uploads refused (42501), nothing corrupted, but no working sync. Migrations 8 and 9 don't need Stage 4D. Because `db push` applies every pending migration, a push of 8 and 9 alone must come from a migrations directory that stops at the ninth, with a dry run listing exactly those.
 
 They run **after the `delete-account` function is deployed**, with **each one approved separately** and applied consecutively in one maintenance window (section 9, C.2). **Never leave the first two applied without the next two.** That would create the account tables without the deletion gate, while public sign-ups are on (decision B).
 
@@ -431,7 +431,7 @@ The required `ci` check doesn't require branches to be up to date with `main` (F
    - a verified C.1b backup;
    - "Confirm email" on (A);
    - #25 merged (done, `328e87a`);
-   - for migrations 8–10, #30 merged (done, `ad1f41e`) and their staging rehearsal (step 3; not done); for migration 10, Stage 4D implemented and verified (not started);
+   - for migrations 8–10, #30 merged (done, `ad1f41e`) and their staging rehearsal (step 3; not done); for migration 10, Stage 4D implemented and verified (implemented and verified locally on a branch, 2026-12-04; not merged; not verified on staging);
    - the function deployed (C.2.1).
 2. **Production Supabase**, after verifying the project ref:
    1. Deploy `delete-account` with `--use-api` (`verify_jwt` off comes from `supabase/config.toml`; `--no-verify-jwt` is harmless to add) and set `ATLAS_DELETION_SWEEP_SECRET` (no `ATLAS_ALLOWED_ORIGINS`) **before** the migrations. Without the tables, the function can't read the gate, so it refuses requests (503) and changes nothing.

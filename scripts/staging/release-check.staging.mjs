@@ -98,6 +98,11 @@ try {
     const { error } = await anon.rpc(fn);
     check(`anonymous: ${fn}() refused`, !!error, error?.code ?? "allowed!");
   }
+  // The two cloud-write functions (migration 20261130120000): EXECUTE is for signed-in students only.
+  for (const [fn, args] of [["push_cloud_rows", { expected_generation: randomUUID(), cloud_table: "goals", cloud_rows: [] }], ["seed_cloud_copy", { expected_generation: randomUUID(), seed_id: randomUUID(), cloud_copy: {} }], ["fill_empty_cloud_copy", { expected_generation: randomUUID(), seed_id: randomUUID(), cloud_copy: {} }]]) {
+    const { error } = await anon.rpc(fn, args);
+    check(`anonymous: ${fn}() refused`, error?.code === "42501", error?.code ?? "allowed!");
+  }
 
   // ── Authentication ───────────────────────────────────────────
   const A = await user("a");
@@ -146,6 +151,20 @@ try {
     const { error } = await A.c.from(t).insert(studyRow[t]);
     check(`sync: upload to ${t} refused by the server (0 rows stored)`, error?.code === "42501" && (await count(t, A.id)) === 0, error ? `${error.code} ${error.message.slice(0, 60)}` : "accepted!");
   }
+  // Stage 4D (T-33): after migration 20261130120000 the only write path is the two database functions, so the
+  // gate is checked there too: with the switch off they must refuse (a status or an error), and store nothing.
+  const { data: profA } = await A.c.from("profiles").select("cloud_generation").eq("user_id", A.id).maybeSingle();
+  const genA = profA?.cloud_generation ?? randomUUID();
+  for (const t of STUDY) {
+    const { data, error } = await A.c.rpc("push_cloud_rows", { expected_generation: genA, cloud_table: t, cloud_rows: [studyRow[t]] });
+    const refused = !!error || (typeof data?.status === "string" && data.status !== "pushed");
+    check(`sync: push_cloud_rows() into ${t} refused (0 rows stored)`, refused && (await count(t, A.id)) === 0, error ? error.code : String(data?.status));
+  }
+  const copyA = Object.fromEntries(STUDY.map((t) => [t, [studyRow[t]]]));
+  const { data: seedA, error: seedE } = await A.c.rpc("seed_cloud_copy", { expected_generation: genA, seed_id: randomUUID(), cloud_copy: copyA });
+  let storedA = 0;
+  for (const t of STUDY) storedA += await count(t, A.id);
+  check("sync: seed_cloud_copy() refused (0 rows stored)", (!!seedE || (typeof seedA?.status === "string" && seedA.status !== "seeded")) && storedA === 0, seedE ? seedE.code : String(seedA?.status));
   const { data: cfgW, error: cfgE } = await A.c.from("app_config").update({ value: "true" }).eq("key", "adult_sync_permitted").select();
   check("sync: a student can't change a launch switch", !!cfgE || (cfgW ?? []).length === 0, cfgE?.code ?? "");
 

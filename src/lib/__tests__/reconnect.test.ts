@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RECONNECT, backupBeforeReplace } from "@/lib/account/reconnect";
+import { RECONNECT, SYNC_WORDING, backupBeforeReplace } from "@/lib/account/reconnect";
 import { exportDeviceData } from "@/lib/account/local-data";
 import { LOCAL_ONLY_KEYS, SYNCED_KEYS, SYNC_META_KEY } from "@/lib/sync/policy";
 
@@ -24,6 +24,40 @@ describe("the approved choices", () => {
     expect(RECONNECT.exists.replaceConfirm).toBe("Replace this device's saved progress with the cloud copy? A backup file of this device's data will be downloaded first. This website cannot currently restore that backup for you. Your activity history, searches and reading position on this device aren't changed.");
     expect(RECONNECT.replacedNotice).toBe("This device now has the cloud copy. A backup file of its previous data was downloaded first.");
     expect(RECONNECT.empty.message(1)).toMatch(/1 saved item;/);
+  });
+});
+
+describe("Stage 4D (T-33): the owner-approved wording, character for character", () => {
+  it("D6-1 to D6-4 (approved 2026-11-30)", () => {
+    expect(SYNC_WORDING.seedConfirm).toBe("Upload this device's saved progress as your new cloud copy? It may include items deleted on another device that this device hasn't synced since. Nothing will be merged.");
+    expect(SYNC_WORDING.payloadTooLarge).toBe("This device's saved progress is too large to upload as one cloud copy. Nothing was uploaded. Cloud sync remains off on this device.");
+    expect(SYNC_WORDING.seedRace).toBe("Another device created your cloud copy first. Nothing from this device was uploaded or changed. Choose whether to use the cloud copy or keep this device's local progress.");
+    expect(SYNC_WORDING.neverLinkedNoCopy).toBe("This device has saved progress, but your account has no cloud copy yet. You can upload this device's progress as the new cloud copy or keep cloud sync off. Nothing has been uploaded.");
+  });
+
+  it("A and B (approved 2026-12-04)", () => {
+    expect(SYNC_WORDING.neverLinkedCopyExists).toBe("Your account already has a cloud copy, but this device has never synced with it. You can replace this device's local progress with the cloud copy after a backup, or keep this device's local progress and remain unlinked. Nothing will be merged.");
+    expect(SYNC_WORDING.emptyCopy).toEqual({
+      message: "This device has no saved progress, and your account has no cloud copy yet. You can create an empty cloud copy to enable syncing, or keep cloud sync off.",
+      create: "Create an empty cloud copy",
+      keep: "Keep cloud sync off",
+      confirm: "Create an empty cloud copy for this account? No progress will be uploaded.",
+    });
+  });
+
+  it("Option 2: upload into an existing empty cloud copy (approved 2026-12-04)", () => {
+    expect(SYNC_WORDING.fillEmptyCopy).toEqual({
+      message: "Your account has an empty cloud copy. You can upload this device's saved progress as the cloud copy. Nothing will be merged. If another device adds progress first, this upload will be refused.",
+      upload: "Upload this device's progress",
+    });
+  });
+
+  it("uses straight apostrophes only, as approved, and no text claims a merge", () => {
+    const all = [SYNC_WORDING.seedConfirm, SYNC_WORDING.payloadTooLarge, SYNC_WORDING.seedRace, SYNC_WORDING.neverLinkedNoCopy, SYNC_WORDING.neverLinkedCopyExists, ...Object.values(SYNC_WORDING.emptyCopy), ...Object.values(SYNC_WORDING.fillEmptyCopy)];
+    for (const t of all) {
+      expect(t).not.toMatch(/[‘’“”]/);
+      expect(t).not.toMatch(/\b(merged|combined) (with|into)\b/i);
+    }
   });
 });
 

@@ -7,7 +7,7 @@
 -- It restores exactly the state of 20261127000000 (migration 9), whose
 -- protections stay in force: the withdrawal trigger, the withdrawal marker,
 -- the upload guard, the profile-first lock order and the consent cap.
---   * drops seed_cloud_copy(), push_cloud_rows() and atlas_write_cloud_rows();
+--   * drops seed_cloud_copy(), push_cloud_rows(), fill_empty_cloud_copy() and atlas_write_cloud_rows();
 --   * restores begin_cloud_withdrawal(), withdraw_cloud_copies() and
 --     atlas_cloud_withdrawal() with migration 9's bodies, byte for byte
 --     (before the columns they would reference are dropped: PL/pgSQL doesn't
@@ -55,6 +55,7 @@ end $$;
 
 drop function if exists public.seed_cloud_copy(uuid, uuid, jsonb);
 drop function if exists public.push_cloud_rows(uuid, text, jsonb);
+drop function if exists public.fill_empty_cloud_copy(uuid, uuid, jsonb);
 drop function if exists public.atlas_write_cloud_rows(uuid, text, jsonb, boolean);
 
 -- Migration 9's definitions, exactly (20261127000000_withdraw_cloud_copies.sql).

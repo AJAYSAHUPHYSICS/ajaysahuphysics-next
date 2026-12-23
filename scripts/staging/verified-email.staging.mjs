@@ -50,7 +50,7 @@
 // ─────────────────────────────────────────────────────────────────
 import fs from "node:fs";
 import path from "node:path";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { redact, stagingTarget } from "../../supabase/staging/guard.mjs";
 
@@ -125,12 +125,30 @@ const fullConsent = async (S, version) => {
   for (const kind of ["privacy", "cloud-sync"]) results.push((await S.c.from("consents").insert({ kind, version, granted: true })).error);
   return results.filter(Boolean).map((e) => e.message);
 };
-/** Every study-table upload must be refused (42501) with 0 rows stored. */
+/**
+ * Every study-table upload must be refused (42501) with 0 rows stored. After migration 20261130120000 a direct
+ * write is refused for every student (writes go only through the two database functions), so the gate itself is
+ * checked on that path too (Stage 4D, T-33): push_cloud_rows() and seed_cloud_copy() must answer with a refusal
+ * (a status, or an error), never "pushed" or "seeded", and nothing may be stored.
+ */
 const uploadsRefused = async (S, who) => {
   for (const t of STUDY) {
     const { error } = await S.c.from(t).insert(studyRow[t]);
     check(`${who}: upload to ${t} refused by the server (0 rows stored)`, error?.code === "42501" && (await count(t, S.id)) === 0, error ? `${error.code} ${error.message.slice(0, 60)}` : "accepted!");
   }
+  const { data: prof } = await S.c.from("profiles").select("cloud_generation").eq("user_id", S.id).maybeSingle();
+  const generation = prof?.cloud_generation ?? randomUUID();
+  for (const t of STUDY) {
+    const { data, error } = await S.c.rpc("push_cloud_rows", { expected_generation: generation, cloud_table: t, cloud_rows: [studyRow[t]] });
+    const refused = !!error || (typeof data?.status === "string" && data.status !== "pushed");
+    check(`${who}: push_cloud_rows() into ${t} refused (0 rows stored)`, refused && (await count(t, S.id)) === 0, error ? error.code : String(data?.status));
+  }
+  const copy = Object.fromEntries(STUDY.map((t) => [t, [studyRow[t]]]));
+  const { data: sd, error: se } = await S.c.rpc("seed_cloud_copy", { expected_generation: generation, seed_id: randomUUID(), cloud_copy: copy });
+  let stored = 0;
+  for (const t of STUDY) stored += await count(t, S.id);
+  const seedRefused = !!se || (typeof sd?.status === "string" && sd.status !== "seeded");
+  check(`${who}: seed_cloud_copy() refused (0 rows stored)`, seedRefused && stored === 0, se ? se.code : String(sd?.status));
 };
 
 const start = await config();

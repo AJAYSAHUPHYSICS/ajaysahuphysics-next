@@ -106,12 +106,13 @@ describe("schema inventory script: runs and reports", () => {
     for (const m of migrations) await db.exec(m);
     const inv = await run();
     expect(inv.atlas_conflicts.tables).toHaveLength(12);
-    // 26 names are checked; parental_consent_verified is created by the first migration and
-    // dropped by 20261126000000 (no age limit), so 25 exist after all migrations (20261127000000
+    // 27 names are checked; parental_consent_verified is created by the first migration and
+    // dropped by 20261126000000 (no age limit), so 26 exist after all migrations (20261127000000
     // adds withdraw_cloud_copies, begin_cloud_withdrawal, five atlas_* trigger/lock functions and
     // the internal helper atlas_delete_cloud_copy; 20261130120000 adds seed_cloud_copy,
-    // push_cloud_rows and the internal helper atlas_write_cloud_rows).
-    expect(inv.atlas_conflicts.functions).toHaveLength(25);
+    // push_cloud_rows, fill_empty_cloud_copy and the internal helper atlas_write_cloud_rows).
+    expect(inv.atlas_conflicts.functions).toHaveLength(26);
+    expect(inv.atlas_conflicts.functions).toContain("fill_empty_cloud_copy");
     expect(inv.atlas_conflicts.functions).not.toContain("parental_consent_verified");
     expect(inv.atlas_conflicts.functions).toContain("withdraw_cloud_copies");
     expect(inv.atlas_conflicts.indexes).toHaveLength(8);

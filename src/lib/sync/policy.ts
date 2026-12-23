@@ -38,3 +38,11 @@ export const LOCAL_ONLY_KEYS = [
 
 /** The one key the sync engine adds, written only when a sync actually runs. */
 export const SYNC_META_KEY = "atlas:sync-meta";
+
+/**
+ * Stage 4D (T-33): the cloud-copy seed this device has started but not yet seen confirmed. Written just before
+ * seed_cloud_copy() is called, removed once the database's answer is known, so a reply lost to a reload or a
+ * dropped connection is recognised next time (the database records the seed id). Holds no study data: the
+ * account id, the seed id, the generation it was for, and the fingerprints of what was sent.
+ */
+export const SYNC_PENDING_SEED_KEY = "atlas:sync-pending-seed";

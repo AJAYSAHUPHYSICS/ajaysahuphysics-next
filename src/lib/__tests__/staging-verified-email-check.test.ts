@@ -51,6 +51,14 @@ describe("verified-email staging check: safety rules", () => {
     expect(code).not.toMatch(new RegExp(`admin\\s*\\.from\\(\\s*["'](${STUDY})["']\\s*\\)\\s*\\.(insert|upsert|update|delete)`));
     expect(code).toMatch(/error\?\.code === "42501" && \(await count\(t, S\.id\)\) === 0/);
     expect(finallyBlock).toMatch(/check\(`end: \$\{t\} has 0 rows`, !error && n === 0/);
+    // Stage 4D (T-33): the gate is also checked on the only write path, the two functions (a direct write is
+    // refused for every student after migration 20261130120000, so it no longer proves the gate).
+    const refused = helper("uploadsRefused");
+    expect(refused).toMatch(/S\.c\.rpc\("push_cloud_rows", \{ expected_generation: generation, cloud_table: t, cloud_rows: \[studyRow\[t\]\] \}\)/);
+    expect(refused).toMatch(/const refused = !!error \|\| \(typeof data\?\.status === "string" && data\.status !== "pushed"\);/);
+    expect(refused).toMatch(/refused && \(await count\(t, S\.id\)\) === 0/);
+    expect(refused).toMatch(/S\.c\.rpc\("seed_cloud_copy"/);
+    expect(refused).toMatch(/seedRefused && stored === 0/);
   });
 
   it("uses synthetic accounts only (admin API, example.com), and sends no email", () => {

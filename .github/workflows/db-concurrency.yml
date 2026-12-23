@@ -6,7 +6,11 @@ name: DB concurrency
 #     racing each other);
 #   * src/lib/__tests__/db-seed-concurrency.test.ts: migrations 1-10, the same
 #     F-01 scenarios through migration 10's seed_cloud_copy() and
-#     push_cloud_rows(), plus the seeding races (Stage 4C).
+#     push_cloud_rows(), plus the seeding races (Stage 4C); Stage 4D (T-33)
+#     adds L1-L4 (concurrent pushes: no lock cycle, and the per-student row
+#     limits hold, e.g. goals 50) and M1-M5 (fill_empty_cloud_copy(), uploading
+#     into an existing empty copy, racing a push, another fill, a withdrawal
+#     and the account purge).
 # PGlite has one session, so these need a real server: DISPOSABLE PostgreSQL 17
 # service containers that exist only for this job and are discarded with it.
 # Each suite gets its OWN container: the test auth shim creates the cluster-wide

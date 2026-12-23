@@ -132,8 +132,10 @@ describe.runIf(LOCAL)("concurrency (real PostgreSQL, separate sessions): uploads
     const sub = `00000000-0000-4000-8000-${(0xc00 + n).toString(16).padStart(12, "0")}`;
     await owner.q("insert into auth.users (id, email) values ($1, $2)", [sub, `cc${n}@example.test`]);
     const s = await asStudent(sub);
-    await s.q("insert into public.profiles (display_name, age_band) values ('CC', '18-plus')");
-    for (const k of ["terms", "privacy", "cloud-sync"]) await s.q("insert into public.consents (kind, version, granted) values ($1, $2, true)", [k, VERSION]);
+    // As the app does it (migrations 20261126000000 and 20261126100000): no age information, and only the
+    // student's own consents ('privacy' and 'cloud-sync'; no 'terms').
+    await s.q("insert into public.profiles (display_name) values ('CC')");
+    for (const k of ["privacy", "cloud-sync"]) await s.q("insert into public.consents (kind, version, granted) values ($1, $2, true)", [k, VERSION]);
     expect((await s.q("select public.enable_sync() as r")).rows[0].r).toBe("enabled");
     await uploadAll(s, "seed");
     expect(total(await cloudRows(sub)), "SETUP: uploads not stored").toBe(6);
